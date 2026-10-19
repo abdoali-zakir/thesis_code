@@ -146,6 +146,24 @@ def main() -> int:
         L += ["None recorded (every run finished full-batch)."]
     L.append("")
 
+    # --- step 5: bucket / slice tables on the seed-0 predictions (from scripts/temporal/buckets.py)
+    bpath, spath = out_root / "buckets_track_a.csv", out_root / "buckets_track_a_slices.csv"
+    if bpath.is_file() and spath.is_file():
+        import pandas as pd
+        b, s = pd.read_csv(bpath), pd.read_csv(spath)
+        cols = [c for c in ("gnn", "stage1_single_compat", "stage1_single_clean", "stage1_pooled", "lag_lightgbm") if c in set(b["model"])]
+        L += ["## Step 5: history buckets and slices on seed-0 predictions (RMSLE, all ages)", "",
+              "Full tables for every model: `docs/results/buckets_track_a.md`. Stage 1 CSVs hold the seed-0 model only; seed 0 is the "
+              "worst-RMSLE seed for both single variants (0.5604 / 0.5527 vs 5-seed means 0.5414 / 0.5326), so the rows below "
+              "understate the Stage 1 regressors relative to the 5-seed summary above.", ""]
+        for title, df in (("history bucket", b[b["age_stratum"].str.startswith("all")].pivot(index="bucket", columns="model", values="rmsle")),
+                          ("2025 growth tier (outcome-conditioned)", s[s["age_stratum"].str.startswith("all") & (s["family"] == "growth_tier_2025")]
+                           .pivot(index="slice", columns="model", values="rmsle"))):
+            L += [f"| {title} | " + " | ".join(cols) + " |", "|---|" + "---|" * len(cols)]
+            for idx, row in df[cols].iterrows():
+                L.append(f"| {idx} | " + " | ".join(f"{row[c]:.4f}" for c in cols) + " |")
+            L.append("")
+
     md_path.parent.mkdir(parents=True, exist_ok=True)
     md_path.write_text("\n".join(L), encoding="utf-8")
     print(f"Wrote {md_path.relative_to(ROOT)} ({len(runs)} runs)")

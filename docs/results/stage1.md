@@ -98,3 +98,23 @@ Not available: seed lists differ: [0, 1, 2, 3, 4] vs [0] (runs tagged `_cuda` ar
 ### OOM records
 
 None recorded (every run finished full-batch).
+
+## Step 5: history buckets and slices on seed-0 predictions (RMSLE, all ages)
+
+Full tables for every model: `docs/results/buckets_track_a.md`. Stage 1 CSVs hold the seed-0 model only; seed 0 is the worst-RMSLE seed for both single variants (0.5604 / 0.5527 vs 5-seed means 0.5414 / 0.5326), so the rows below understate the Stage 1 regressors relative to the 5-seed summary above.
+
+| history bucket | gnn | stage1_single_compat | stage1_single_clean | stage1_pooled | lag_lightgbm |
+|---|---|---|---|---|---|
+| all buckets | 0.5118 | 0.5604 | 0.5527 | 0.5621 | 0.5188 |
+| early_bloomer | 0.5746 | 0.6154 | 0.6080 | 0.6336 | 0.5998 |
+| late_bloomer | 0.5283 | 0.6396 | 0.6181 | 0.6652 | 0.5376 |
+| no_cites_through_2024 | 0.3996 | 0.4643 | 0.4564 | 0.4315 | 0.3650 |
+| steady | 0.5126 | 0.5994 | 0.5842 | 0.5679 | 0.5403 |
+| sudden | 0.5815 | 0.5140 | 0.4959 | 0.5644 | 0.6511 |
+
+| 2025 growth tier (outcome-conditioned) | gnn | stage1_single_compat | stage1_single_clean | stage1_pooled | lag_lightgbm |
+|---|---|---|---|---|---|
+| growth 0 | 0.4656 | 0.5564 | 0.5404 | 0.5400 | 0.4677 |
+| growth 1 | 0.4159 | 0.4428 | 0.4412 | 0.4915 | 0.4822 |
+| growth 2-5 | 0.6957 | 0.6563 | 0.6667 | 0.6740 | 0.6815 |
+| growth 6+ | 1.1860 | 1.1227 | 1.1384 | 1.0958 | 1.0254 |

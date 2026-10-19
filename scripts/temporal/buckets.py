@@ -63,6 +63,11 @@ AGE_LABEL = {0: "age_1y (pub 2024)", 1: "age_2y (pub 2023)"}
 EXTRA_TRACK_A_CSVS = {
     "lag_lightgbm": (OUT_DIR / "lag_lightgbm_predictions.csv", "predicted_growth_lag"),
     "lag_lightgbm_nolag": (OUT_DIR / "lag_lightgbm_nolag_predictions.csv", "predicted_growth_nolag"),
+    # slice 3: Stage 2a tabular probe (step 1) and Stage 1 GNNs (steps 3-4); seed-0 predictions
+    "stage2a_probe_degree": (OUT_DIR / "stage2a_probe_degree_predictions.csv", "predicted_growth"),
+    "stage1_single_compat": (OUT_DIR / "stage1_single_compat" / "predictions.csv", "predicted_growth"),
+    "stage1_single_clean": (OUT_DIR / "stage1_single_clean" / "predictions.csv", "predicted_growth"),
+    "stage1_pooled": (OUT_DIR / "stage1_pooled" / "predictions.csv", "predicted_growth"),
 }
 
 # Slice families added in slice 2 (kept separate from the history buckets above).
