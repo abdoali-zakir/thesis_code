@@ -32,3 +32,40 @@ debug:
   enabled: false
   n_papers: 5000               # first N papers by file order
   years: [2023, 2024]
+
+# ---------------------------------------------------------------------------------------------
+# Stage 1 training (scripts/temporal/train.py). Thesis B settings from scripts/05_train_gnn.py:
+# hidden 64, author_dim 32, Adam lr 1e-3, full-batch model(data) every epoch, loss = BCE(pos_weight)
+# + masked MSE on growth>0 train rows, best-val-AUC checkpoint restore, will_gain threshold from the
+# val F1 sweep (0.05..0.95). 80 epochs is what the shipped Thesis B checkpoint used (best epoch 51).
+# Checkpoint and threshold selection use the validation cohort, as in Thesis B; this is flagged in
+# every results file and is identical across the variants compared.
+training:
+  hidden: 64
+  author_dim: 32
+  lr: 0.001
+  epochs: 80
+  seeds: [0, 1, 2, 3, 4]
+  device: auto                 # auto | cpu | cuda
+  thesis_b_reference_auc: 0.726
+  reproduction_tolerance: 0.005
+  neighbour_sampling: false    # only after a recorded OOM (models/cdchgn_style/<variant>/oom.json)
+
+variants:
+  single_compat:               # (a) snapshot 2024 + Thesis B's 2025-published shell nodes and their author links
+    snapshots: [2024]
+    shell_nodes: true
+    model: single
+  single_clean:                # (b) snapshot 2024 as built
+    snapshots: [2024]
+    shell_nodes: false
+    model: single
+  pooled:                      # Stage 1: shared encoder, mean-pool over snapshots where the paper exists
+    snapshots: [2020, 2021, 2022, 2023, 2024]
+    shell_nodes: false
+    model: pooled
+    parent: single_clean
+
+output:
+  dir: models/cdchgn_style     # <dir>/stage1_<variant>/{metrics.json, predictions.csv, seed0.pt, runtime.json}
+  results_md: docs/results/stage1.md

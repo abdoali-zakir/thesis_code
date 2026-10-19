@@ -300,3 +300,76 @@ def load_snapshot(cfg: dict, T: int) -> tuple[HeteroData, dict]:
 
 def load_global_index(cfg: dict) -> dict:
     return json.loads((cfg["snapshots"]["out_dir"] / "global_index.json").read_text(encoding="utf-8"))
+
+
+def add_shell_nodes(data: HeteroData, sc: dict, papers: list[dict], gidx: dict) -> tuple[HeteroData, dict]:
+    """
+    Thesis B compatibility: append papers published after T exactly as scripts/05_train_gnn.py keeps
+    them. Zero feature row, NaN label, no mask membership, no outgoing cites edges (citer-year filter),
+    but incoming cites edges from papers <= T and writes edges to their authors (adding authors that
+    have no paper <= T). Used only by the Stage 1 "compat" reproduction variant.
+    """
+    T = sc["T"]
+    paper_gpos = {pid: i for i, pid in enumerate(gidx["paper_ids"])}
+    author_gpos = {aid: i for i, aid in enumerate(gidx["author_ids"])}
+    existing_local = {int(g): i for i, g in enumerate(data["paper"].global_idx.tolist())}
+    # papers absent from the global index (debug builds use a subset) are skipped
+    shell = [p for p in papers if p["year"] > T and p["id"] in paper_gpos]
+    n0 = data["paper"].x.size(0)
+    for k, p in enumerate(shell):
+        existing_local[paper_gpos[p["id"]]] = n0 + k
+    n_shell = len(shell)
+    feat_dim = data["paper"].x.size(1)
+
+    def cat(t, extra):
+        return torch.cat([t, extra], dim=0)
+
+    data["paper"].x = cat(data["paper"].x, torch.zeros(n_shell, feat_dim))
+    data["paper"].y = cat(data["paper"].y, torch.full((n_shell,), float("nan")))
+    data["paper"].year = cat(data["paper"].year, torch.tensor([p["year"] for p in shell], dtype=torch.long))
+    for m in ("train_mask", "val_mask", "lookup_fit_mask"):
+        data["paper"][m] = cat(data["paper"][m], torch.zeros(n_shell, dtype=torch.bool))
+    data["paper"].global_idx = cat(data["paper"].global_idx, torch.tensor([paper_gpos[p["id"]] for p in shell], dtype=torch.long))
+    for name in EXTRA_TENSORS:
+        data["paper"][name] = cat(data["paper"][name], torch.zeros(n_shell, dtype=torch.long))
+
+    # authors: existing local ids first, new ones appended
+    author_local = {int(g): i for i, g in enumerate(data["author"].global_idx.tolist())}
+    new_authors = []
+    w_src, w_dst = [], []
+    for p in shell:
+        pl = existing_local[paper_gpos[p["id"]]]
+        for aid in p["author_ids"]:
+            if aid not in author_gpos:
+                continue
+            g = author_gpos[aid]
+            if g not in author_local:
+                author_local[g] = len(author_local)
+                new_authors.append(g)
+            w_src.append(author_local[g])
+            w_dst.append(pl)
+    data["author"].global_idx = cat(data["author"].global_idx, torch.tensor(new_authors, dtype=torch.long))
+    data["author"].num_nodes = len(author_local)
+    w = data["author", "writes", "paper"].edge_index
+    w_new = torch.tensor([w_src, w_dst], dtype=torch.long).reshape(2, -1)
+    data["author", "writes", "paper"].edge_index = torch.cat([w, w_new], dim=1)
+    data["paper", "written_by", "author"].edge_index = torch.cat([w.flip(0), w_new.flip(0)], dim=1)
+
+    # cites edges from papers <= T to shell papers (Thesis B kept these; the snapshot dropped them)
+    shell_ids = {p["id"] for p in shell}
+    c_src, c_dst = [], []
+    for p in papers:
+        if p["year"] > T or p["id"] not in paper_gpos:
+            continue
+        s = existing_local[paper_gpos[p["id"]]]
+        for ref in p["references"]:
+            if ref in shell_ids:
+                c_src.append(s)
+                c_dst.append(existing_local[paper_gpos[ref]])
+    c = data["paper", "cites", "paper"].edge_index
+    c_new = torch.tensor([c_src, c_dst], dtype=torch.long).reshape(2, -1)
+    data["paper", "cites", "paper"].edge_index = torch.cat([c, c_new], dim=1)
+
+    info = {"shell_papers": n_shell, "shell_authors_added": len(new_authors), "shell_writes_edges": len(w_src),
+            "cites_edges_into_shell": len(c_src), "n_papers": int(data["paper"].x.size(0)), "n_authors": int(data["author"].num_nodes)}
+    return data, info
