@@ -7,3 +7,7 @@ lightgbm>=4.0
 statsmodels>=0.14
 torch>=2.0
 torch-geometric>=2.4
+
+# Thesis C (scripts/temporal, tests)
+pyyaml>=6.0
+pytest>=8.0

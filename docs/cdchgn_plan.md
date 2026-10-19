@@ -1,0 +1,156 @@
+
+# CDCHGN-style temporal citation prediction (Thesis C)
+
+Saved from the approved Cursor plan on 19 Oct 2026. Do not edit the CDCHGN repo. Label this work CDCHGN-style, not a CDCHGN reproduction. Do not use APS/AMiner result.md numbers as baselines.
+
+## Budget
+
+Weekly hours available: **24 hours per week for 3 implementation weeks** (72 hours). That is above 15 hours per week, so CORE and STRETCH marks are not downgraded for the hours rule. The calendar is shorter than the old 5-week sketch. Stretch work that does not fit by 9 Nov is dropped. It is not moved into 10–23 Nov or into the report window.
+
+- Week 1 (20–26 Oct): snapshots, extended leakage tests, RMSLE unit test, bucket table, and lag LightGBM. CORE. No GPU required for the scoring or the lag model
+- Week 2 (27 Oct–2 Nov): Stage 1 full-batch model and a 2-layer GCN on the snapshot-2024 paper–paper graph. Both are CORE. A 2-layer GAT on that same graph runs only if week 2 still has hours, and it is the first item dropped inside this week
+- End of 2 Nov, go/no-go: Stage 1 and the 0.005 AUC reproduction must both be done. If either is not, Stage 3 is dropped and is not started in week 3
+- Week 3 (3–9 Nov): Stage 2a centrality. CORE. Stage 3 weighted aggregation only if the week-2 gate passed. Keyword clustering remains STRETCH and starts only after Stage 3, and only if hours remain
+- 10–23 Nov: unused. No new models, no catch-up stages, no Stage 3 if the gate failed
+- Report window (24 Nov–10 Dec 2026): re-score whatever models exist, and write-up. No new architectures
+
+Laptop VRAM was not readable from this environment. Assume an RTX 2060 Ti with 6–8 GB until `nvidia-smi` says otherwise. Snapshots are cached on disk. Neighbour sampling is not the default. Move a stage to UNSW ICML1 only after a recorded laptop OOM at the Thesis B full-batch setting, or if one seed exceeds 12 hours. ICML1 is a config change: one GPU via CUDA_VISIBLE_DEVICES, artifacts under /data1/Abdoali, sync by git or sshfs, jobs under 24 hours.
+
+## Rewrite, do not port
+
+CDCHGN main.py is DGL, requires CUDA, and expects APS/AMiner pickles that are not here. Reimplement the ideas in thesis_code with PyTorch Geometric. Copy only MALE and RMSLE from THESIS_CODE_BASE/CDCHGN/DGNI/DGNI.py:
+
+- MALE = mean of abs(log1p(pred) - log1p(true))
+- RMSLE = sqrt of mean of (log1p(pred) - log1p(true))^2
+
+Clip predictions at 0. Score the existing LightGBM baseline and GraphSAGE with these metrics too.
+
+## What stays untouched
+
+- scripts/02_subset_dblp.py, scripts/03_load_neo4j.py, scripts/06_true_citation_counts.py
+- scripts/04_train_baseline.py and scripts/05_train_gnn.py stay the Thesis B commands
+- Neo4j Author Explorer and model ids baseline_stageBC and gnn
+- The CDCHGN repository
+
+Training keeps reading data/subset.jsonl and data/true_citation_timeline.json. Do not build snapshots from Neo4j. Those CITES edges have no year and include 2025 citers.
+
+## Labels and split
+
+Ignore the single 2026 timeline event. The 2025 bucket is the official Track A label even though it is much thinner than 2024 (about 29k events vs about 163k). Say that in the report. Track B does not use 2025 as a target.
+
+One-year label at origin T is the citation count in calendar year T+1 only.
+
+This split is a **cohort holdout**, not forward-chaining. A paper's cohort is its publication year. Train cohort is publication year at most 2022. Validation cohort is publication year in {2023, 2024}. We do not roll the training cutoff forward after each origin.
+
+Track A (Stages 1–3). Score the validation cohort at origin 2024. Label is the 2025 bucket. A validation paper's 2025 count is never a training target. Edges at origin 2024 use citer year at most 2024, matching scripts/05_train_gnn.py.
+
+Robustness run, still a cohort check, not a chain: at origin 2023, predict the 2024 citation bucket. Score papers that exist at origin 2023 (publication year at most 2023). Report the 2023 publication cohort separately from the train cohort. Do not fit on those 2024 labels for the papers being scored.
+
+Track B (Stage 4 only). This is still a cohort holdout, not a time cut. Train cohort: publication year at most **2017**. Eval cohort: publication year in **{2018, 2019}**, scored at origin **2019**. For that eval origin, Y1 through Y5 are calendar years 2020 through 2024.
+
+Training rows are stacked `(paper, origin, horizon)` triples for the train cohort only. Drop a row only when its target year is **after 2024**. Earlier target years are allowed. Do not claim that Track B uses only 2020–2024 targets. **There is no masked loss:** a row past 2024 is removed, not zero-weighted. Every row that remains is fully observed, so "no masked loss" stays consistent.
+
+Train targets overlap eval years in calendar time. A 2017 paper can have a 2020 citation count in the training loss in the same year that a 2018 paper's Y1 (origin 2019) is an eval label. The holdout is the paper cohort, not the calendar year. Eval-cohort papers never contribute training rows.
+
+Papers from 2023–2024 did not exist in 2019, so they cannot be the 5-year test. Still report Track A Y1 beside Track B.
+
+At snapshot T, cites and writes include only papers with publication year at most T. Author-level aggregates (coauthor degree, mean citations of an author's papers, author centrality) use only papers and citation events with year at most T. Do not reuse citation_count_by_2024 inside earlier snapshots.
+
+## Leakage tests
+
+tests/test_snapshot_leakage.py must assert all of the following at snapshot T:
+
+- No cites edge whose source paper has publication year greater than T
+- No node (paper or author-incident paper) has publication year greater than T
+- The one-year label equals the timeline bucket T+1
+- Several features rebuilt from subset.jsonl and the timeline, using only papers with year at most T, match the snapshot tensors (age, citation count through T, core-to-core out-references to papers with year at most T, and any author-level aggregate)
+- Scalers and clusterers that are persisted with the snapshot were fit on train-cohort ids only. A test feeds a held-out id and checks it was absent from the fit index
+
+## Metrics and buckets in weeks 1–2
+
+CORE, no GPU. In week 1, score models/predictions_vs_actual.csv and models/gnn_predictions_vs_actual.csv with the copied MALE and RMSLE. A unit test must reproduce the known RMSLE values: baseline **0.525** and GraphSAGE **0.512** (absolute tolerance 0.001, matching the rounded figures already reported). If either value is not reproduced within 0.001, stop. Reconcile the metric definition or the row subset with the saved CSVs before any new result is reported. Start the temporal bucket table in week 1 and finish it in week 2.
+
+Also in weeks 1–2, CORE, no GPU: fit LightGBM on the Track A train cohort at origin 2024 with timeline lag features (citation count in 2024, citation count in 2023, and their ratio), plus the existing tabular features. Leakage check: those lags use only citer years at most 2024. If the paper did not exist in 2023, the 2023 count and the ratio are missing, with an indicator, and are not filled from `citation_count_by_2024`. This model is an additional baseline for Stage 1, beside Thesis B GraphSAGE and the Thesis B two-stage LightGBM. It does not replace scripts/04_train_baseline.py.
+
+Buckets use history through 2024 only, not the 2025 label year:
+
+- Early bloomer: at least 60% of cites with year at most 2024 fall in the first two years after publication
+- Late bloomer: at least 60% fall in 2023–2024
+- Sudden: the largest single year in 2020–2024 is at least twice the median non-zero year in that window
+- Steady: the rest
+
+Report MAE and RMSLE per bucket for every Track A CSV that exists. Re-run this script in the report window when new CSVs appear. Week 3 does not block on it.
+
+## Stage 1 done when
+
+- data/snapshots/2020 through 2024 each hold a PyG HeteroData plus a JSON sidecar
+- The leakage tests above pass
+- Debug config (5k papers, snapshots 2023–2024, 2 epochs, CPU) finishes
+- Hetero GraphSAGE on the 2024 snapshot alone uses Thesis B settings: **hidden 64** and **full-batch** `model(data)`, as in scripts/05_train_gnn.py (verified: `--hidden` default 64, the epoch loop calls `model(data)` with no NeighborLoader). Primary metric is **AUC**. Reproduction tolerance is **0.005 AUC** versus 0.726 on the same validation ids, unless a 5-seed spread of this run is wider, in which case the tolerance is that observed spread
+- Neighbour sampling is introduced only after an OOM is written down (config, hidden, batch mode, error text)
+- The Stage 1 model mean-pools SAGE states across snapshots where the paper exists, trained on Track A, same hidden size and full batch. Its baselines are Thesis B GraphSAGE, Thesis B two-stage LightGBM, and the lag LightGBM
+
+## Young validation cohort
+
+Track A validation papers were published in 2023 or 2024. At the snapshot range 2020–2024 a 2023 paper appears in at most two snapshots (2023 and 2024). A 2024 paper appears in one (2024). Multi-snapshot mean pooling is then a copy of the latest state, or the mean of two states. It is a weak test of temporal pooling for the cohort the thesis reports.
+
+Degree delta is degenerate for the same papers. A 2024 paper is absent at the 2023 snapshot, so degree at T−1 is missing, not zero. Treating it as zero makes delta degree equal in-degree at 2024. **Not verified:** that this in-degree equals `citation_count_by_2024`. The stored feature is a full-DBLP cumulative count (scripts/04_train_baseline.py). Snapshot degree counts only core-to-core cites. Both are "2024-only" for a 2024 paper only if no earlier citer year exists. That was not checked paper by paper.
+
+Stage 2a must handle the undefined case in the feature itself: if the paper is absent at T−1, or degree at T−1 is 0, do not divide. Store delta as missing and set an indicator column to 1. Do not impute delta with `citation_count_by_2024`. The normalised delta (delta / degree at T−1) is undefined in that case and is not used for those papers.
+
+Every Track A table (Stage 1 onward, including GCN, GAT, lag LightGBM, and buckets) reports the primary metric separately for paper age 1 year (published 2024) and paper age 2 years (published 2023), at origin 2024. State the train versus validation feature-distribution mismatch: train papers (published 2022 or earlier) have longer histories and more snapshots than the validation cohort. A gain on the pooled train loss can be invisible on the young validation cohort.
+
+## Later stages
+
+Seeds for every reported run: **0, 1, 2, 3, 4**. One primary metric is fixed before the run. Comparison to the parent is **paired across those seeds** (same seed index). Accept if the mean of the five paired differences on that metric favours the child by more than the standard deviation of those differences. Otherwise record a null and keep the parent. Do not quote a single seed.
+
+Stage 2a (CORE, week 3). Primary metric: **AUC**. Degree-centrality at T minus degree-centrality at T-1, concatenated onto paper features. Baseline is Stage 1.
+
+Before training, compute Pearson correlation between that delta and the citation feature. **Verified:** the feature matrix in scripts/04_train_baseline.py has `citation_count_by_2024` (cumulative count through 2024). There is **no last-year citation feature**. **Unverified:** the numeric correlation, which has not been computed. Correlate delta degree with (i) that cumulative count on the 2024 snapshot and (ii) the single-year bucket at T, which the snapshot code will build. If either correlation is above **0.9**, do not train the raw delta. Switch to delta divided by degree at T−1 only for papers where degree at T−1 is positive, with the missing indicator from the young-cohort rule, or to an author-level centrality that is T-limited. If those are also above 0.9, skip the training run and record the expected null. Expect a null, or a very high correlation, on the 2024 publication slice even if older papers look different. The age-1 versus age-2 stratification is required in the Stage 2a table.
+
+PageRank is not in this stage.
+
+Stage 3 (STRETCH, week 3, only if the 2 Nov gate passed, after 2a is recorded, before any keyword work). Primary metric: **AUC**. First version is aggregation with edge weight `exp(-alpha * age)`, where age is `T - citer_year`, alpha in {0.1, 0.5, 1.0}. Author edges stay unweighted SAGE. Choose alpha on a tuning slice of about 10% of Track A train-cohort ids, drawn once and saved in the config. Do not look at the 2023–2024 validation cohort while choosing alpha. Freeze that alpha, then run the five-seed paired test against the parent on the validation cohort.
+
+**Verified:** installed `SAGEConv.forward` takes `(x, edge_index, size)` only. `message` returns `x_j` and does not read an edge weight (`venv/.../torch_geometric/nn/conv/sage_conv.py`). The first version is therefore a small weighted-mean message pass, not a flag on the existing SAGEConv. Effort: about **8–12 hours**. Custom recency attention (GATv2 or TransformerConv) is a follow-up of about **1–2 days**, and it starts only if the weighted-mean version shows a paired AUC lift. It is the first attention work to drop.
+
+Stage 2 keywords (STRETCH, after Stage 3, first item to cut). Primary metric: **AUC**. Embed keyword strings with all-MiniLM-L6-v2, KMeans at k=20 and k=50, fit only on train-cohort papers with publication year at most T. Stage 2b title/abstract embeddings start only after a recorded Stage 2 lift.
+
+Stage 4 head (STRETCH). Primary metric: **RMSLE** on the eval cohort (publication years 2018–2019) at origin 2019. Five outputs. Drop a training row only when its target year is after 2024. Also report Track A Y1 so the young-cohort holdout remains.
+
+Extra baselines. A 2-layer GCN on the snapshot-2024 paper–paper graph is CORE in week 2. A 2-layer GAT on that same graph is week 2 only if hours remain. No HGT. Primary metric for both: **AUC**, paired against single-snapshot SAGE, and reported for age 1 and age 2. The lag LightGBM is the other CORE baseline. Thesis B LightGBM and Thesis B GraphSAGE stay in the comparison.
+
+## Files
+
+New: configs/cdchgn_style/*.yaml, scripts/temporal/{snapshots,leakage,metrics,centrality,keywords,models,buckets,train}.py, scripts/07_build_snapshots.py, tests/test_snapshot_leakage.py, tests/test_rmsle_thesis_b.py.
+
+Modified only behind a registry file: backend/data_store.py, ModelToggle.jsx, MetricCards.jsx, MethodologyNote.jsx. If models/cdchgn_style/registry.json is missing, the demo stays on baseline_stageBC and gnn.
+
+## Cut order and risks
+
+If a stage loses its paired test, report the null and keep the parent. Cut first: Stage 2b, keyword clustering, custom recency attention, GAT, weighted-mean Stage 3, Stage 4 head. GCN is CORE and is not on that list. Stage 3 is also dropped automatically if the 2 Nov gate fails. The schedule still runs Stage 3 before keyword clustering when the gate passes. Never cut leakage tests, the 0.005 AUC reproduction check, the lag LightGBM, MALE/RMSLE on existing CSVs, or the bucket table.
+
+Risks: thin 2025 labels on Track A, unverified 6–8 GB VRAM, leakage if Neo4j or citation_count_by_2024 is reused, KMeans and embedding versions, and stretch stages in a 3-week budget. Mitigations are the leakage tests, the debug config, full-batch until a recorded OOM, pinned yaml, and the cut order.
+
+## Commands
+
+python scripts/07_build_snapshots.py --config configs/cdchgn_style/stage1.yaml
+
+python -m pytest tests/test_snapshot_leakage.py tests/test_rmsle_thesis_b.py
+
+python scripts/temporal/buckets.py --holdout track_a
+
+python scripts/temporal/train.py --config configs/cdchgn_style/lag_lightgbm.yaml
+
+python scripts/temporal/train.py --config configs/cdchgn_style/stage1.yaml
+
+Same train command with stage2a.yaml, stage3.yaml, stage2.yaml, stage4.yaml. Later stages refuse to run until the parent metrics.json exists.
+
+## Verification notes for this revision
+
+- Point 4, verified in scripts/05_train_gnn.py: default `--hidden` is 64, and each epoch runs `cls_logit, reg_pred = model(data)` on the full graph. No neighbour sampler is present. The 0.005 tolerance is a new bar, not something the current script checks. Seed-to-seed AUC spread of Thesis B was not re-measured here.
+- Point 7, verified: features are `paper_age_years`, `citation_count_by_2024`, `num_authors`, `num_references_this_paper_makes`, `expected_growth_for_age`, and venue one-hots. Cumulative count through 2024 is not a last-year delta. The correlation itself is unverified until the snapshot script computes it.
+- Point 9, verified: this environment's PyG SAGEConv cannot apply `exp(-alpha * age)` as an edge weight. Effort above is for a separate weighted aggregator, not a one-line SAGEConv change.
+- VRAM and the CUDA wheel were not verified in this session. The 2025 and 2026 event counts come from an earlier timeline pass.
+- Young-cohort equality of a 2024 paper's in-degree with `citation_count_by_2024` was not computed. The two quantities use different citer sets (core-to-core edges versus the full-DBLP timeline).
+- Counts of validation papers with exactly one versus two snapshots were not re-counted from subset.jsonl in this revision. The "at most two" bound follows from publication year and the 2020–2024 snapshot range.
