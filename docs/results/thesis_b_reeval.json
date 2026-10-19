@@ -1,0 +1,19 @@
+{
+  "n_val": 12885,
+  "gnn": {
+    "auc_recomputed": 0.726253945870634,
+    "auc_in_checkpoint": 0.726253945870634,
+    "auc_from_csv": 0.726253945870634,
+    "max_abs_prob_dev_vs_csv": 1.1102230246251565e-16,
+    "model_name": "TwoStageHeteroGNN",
+    "hidden": 64,
+    "author_dim": 32
+  },
+  "baseline_stageB": {
+    "auc_recomputed": 0.7269506580166482,
+    "auc_in_pickle": 0.7269506580166482,
+    "auc_from_csv": 0.7269506580166482,
+    "max_abs_prob_dev_vs_csv": 1.1102230246251565e-16,
+    "model_name": "LGBMClassifier"
+  }
+}
