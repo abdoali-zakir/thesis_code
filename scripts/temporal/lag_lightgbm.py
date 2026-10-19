@@ -213,7 +213,7 @@ def main() -> int:
     # --- seeds ----------------------------------------------------------------------------
     seeds = [int(s) for s in cfg["seeds"]]
     per_seed, per_seed_nolag, importances = [], [], []
-    seed0 = None
+    seed0 = seed0_nolag = None
     for seed in seeds:
         clf, reg, prob, wg, growth = fit_two_stage(X_tr, y_tr, X_va, cfg["model"], seed)
         res = stratified(y_va, prob, growth, ages_va, strata)
@@ -225,6 +225,8 @@ def main() -> int:
         if cfg.get("ablation_without_lags"):
             _, _, prob2, wg2, growth2 = fit_two_stage(X_tr_tab, y_tr, X_va_tab, cfg["model"], seed)
             per_seed_nolag.append(stratified(y_va, prob2, growth2, ages_va, strata))
+            if seed == seeds[0]:
+                seed0_nolag = (prob2, wg2, growth2)
 
     summ = summarize(per_seed)
     summ_nolag = summarize(per_seed_nolag) if per_seed_nolag else None
@@ -271,6 +273,16 @@ def main() -> int:
         "predicted_growth_lag": growth0,
         "paper_age_years": ages_va,
     }).to_csv(pred_csv, index=False)
+    if per_seed_nolag and cfg["output"].get("ablation_predictions_csv"):
+        p2, w2, g2 = seed0_nolag
+        pd.DataFrame({
+            "paper_id": [r["paper_id"] for r in val_rows],
+            "actual_growth": y_va,
+            "predicted_will_gain_nolag": w2,
+            "predicted_prob_nolag": p2,
+            "predicted_growth_nolag": g2,
+            "paper_age_years": ages_va,
+        }).to_csv(out_dir / cfg["output"]["ablation_predictions_csv"], index=False)
 
     metrics = {
         "config": str(args.config.relative_to(ROOT)) if args.config.is_relative_to(ROOT) else str(args.config),

@@ -59,6 +59,20 @@ SUDDEN_RATIO = 2.0
 BUCKET_ORDER = ["early_bloomer", "late_bloomer", "sudden", "steady", "no_cites_through_2024"]
 AGE_LABEL = {0: "age_1y (pub 2024)", 1: "age_2y (pub 2023)"}
 
+# Additional Track A prediction CSVs produced by scripts/temporal (scored if present).
+EXTRA_TRACK_A_CSVS = {
+    "lag_lightgbm": (OUT_DIR / "lag_lightgbm_predictions.csv", "predicted_growth_lag"),
+    "lag_lightgbm_nolag": (OUT_DIR / "lag_lightgbm_nolag_predictions.csv", "predicted_growth_nolag"),
+}
+
+# Slice families added in slice 2 (kept separate from the history buckets above).
+#   growth_tier_2025     actual 2025 growth in {0, 1, 2-5, 6+}. OUTCOME-CONDITIONED: this slices on the
+#                        label, so it is a diagnostic of where the error lives, not a deployable split.
+#   cites_2024           zero vs non-zero citations received in calendar year 2024 (history, not label)
+#   accel_tercile_age2   age-2 papers only: terciles of (cites in 2024 - cites in 2023); edges reported
+GROWTH_TIER_EDGES = [-np.inf, 0, 1, 5, np.inf]
+GROWTH_TIER_LABELS = ["growth 0", "growth 1", "growth 2-5", "growth 6+"]
+
 
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -198,6 +212,66 @@ def multi_rule_diagnostic(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
+def add_slices(df: pd.DataFrame, timeline: dict[str, dict[int, int]]) -> tuple[pd.DataFrame, dict]:
+    """Attach the slice-2 columns. Returns (df, info) where info records tercile edges."""
+    df = df.copy()
+    df["growth_tier_2025"] = pd.cut(df["actual_growth"], GROWTH_TIER_EDGES, labels=GROWTH_TIER_LABELS).astype(str)
+    c24 = np.array([(timeline.get(p) or {}).get(ORIGIN, 0) for p in df.paper_id], dtype=float)
+    c23 = np.array([(timeline.get(p) or {}).get(ORIGIN - 1, 0) for p in df.paper_id], dtype=float)
+    df["cites_2024"] = np.where(c24 > 0, "cites_2024 > 0", "cites_2024 = 0")
+    df["accel"] = c24 - c23
+    df["accel_tercile_age2"] = "n/a (age 1)"
+    info = {}
+    m = df["paper_age_years"] == 1
+    if m.sum() >= 3:
+        q1, q2 = np.quantile(df.loc[m, "accel"], [1 / 3, 2 / 3])
+        edges = sorted({-np.inf, q1, q2, np.inf})
+        labels = ["accel low", "accel mid", "accel high"][: len(edges) - 1]
+        if len(edges) - 1 == 2:
+            labels = ["accel low", "accel high"]
+        df.loc[m, "accel_tercile_age2"] = pd.cut(df.loc[m, "accel"], edges, labels=labels, include_lowest=True).astype(str)
+        info["accel_tercile_edges_age2"] = {
+            "q1_3": float(q1), "q2_3": float(q2),
+            "bins": [f"{labels[i]}: ({edges[i]}, {edges[i + 1]}]" for i in range(len(labels))],
+        }
+    return df, info
+
+
+def slice_table(df: pd.DataFrame, model: str) -> pd.DataFrame:
+    rows = []
+    families = {
+        "growth_tier_2025": GROWTH_TIER_LABELS,
+        "cites_2024": ["cites_2024 = 0", "cites_2024 > 0"],
+        "accel_tercile_age2": ["accel low", "accel mid", "accel high"],
+    }
+    strata = [s for s in AGE_LABEL.values() if s in set(df.age_stratum)] + ["all ages"]
+    for fam, levels in families.items():
+        for stratum in strata:
+            if fam == "accel_tercile_age2" and stratum != "age_2y (pub 2023)":
+                continue
+            sub = df if stratum == "all ages" else df[df.age_stratum == stratum]
+            for lv in levels:
+                g = sub[sub[fam] == lv]
+                rows.append({"model": model, "family": fam, "age_stratum": stratum, "slice": lv, **metrics_block(g)})
+    return pd.DataFrame(rows)
+
+
+def fmt_slices(t: pd.DataFrame) -> str:
+    out = []
+    for fam, sub in t.groupby("family", sort=False):
+        title = {"growth_tier_2025": "Actual 2025 growth tier (outcome-conditioned diagnostic)",
+                 "cites_2024": "Citations received in calendar 2024: zero vs non-zero",
+                 "accel_tercile_age2": "Age-2 papers: acceleration tercile (cites 2024 minus cites 2023)"}[fam]
+        out.append(f"\n**{title}**\n")
+        out.append("| age stratum | slice | n | MAE | RMSLE | mean actual |\n|---|---|---:|---:|---:|---:|")
+        for _, r in sub.iterrows():
+            if r.n == 0:
+                out.append(f"| {r.age_stratum} | {r['slice']} | 0 | - | - | - |")
+            else:
+                out.append(f"| {r.age_stratum} | {r['slice']} | {r.n} | {r.mae:.4f} | {r.rmsle:.4f} | {r.mean_actual:.3f} |")
+    return "\n".join(out)
+
+
 def fmt_table(t: pd.DataFrame) -> str:
     lines = ["| age stratum | bucket | n | MAE | RMSLE | mean actual |", "|---|---|---:|---:|---:|---:|"]
     for _, r in t.iterrows():
@@ -222,7 +296,7 @@ def main() -> int:
         print(f"ERROR: timeline not found: {args.timeline}", file=sys.stderr)
         return 1
 
-    jobs: list[tuple[str, Path, str]] = [(n, Path(p), c) for n, (p, c) in THESIS_B_CSVS.items() if Path(p).is_file()]
+    jobs: list[tuple[str, Path, str]] = [(n, Path(p), c) for n, (p, c) in {**THESIS_B_CSVS, **EXTRA_TRACK_A_CSVS}.items() if Path(p).is_file()]
     if args.csv:
         cols = args.pred_col or []
         names = args.name or []
@@ -238,11 +312,14 @@ def main() -> int:
     print(f"Timeline: {args.timeline}")
     timeline = load_timeline(args.timeline)
 
-    all_tables, all_diags, md = [], [], []
+    all_tables, all_diags, all_slices, md = [], [], [], []
     md.append(f"# Track A temporal buckets (origin {ORIGIN}, history through {ORIGIN} only)\n")
     md.append("Rules in order: early_bloomer, late_bloomer, sudden, steady; zero-history papers kept separate. "
               "age_1y = published 2024, age_2y = published 2023. Predictions clipped at 0. "
               "See scripts/temporal/buckets.py for definitions.\n")
+    md.append("Slice families (slice 2): actual-2025-growth tier is outcome-conditioned (it splits on the label) and is a "
+              "diagnostic only; cites_2024 is history (calendar-2024 citations, zero vs non-zero); the acceleration "
+              "tercile is for age-2 papers only, on cites_2024 minus cites_2023, with edges reported per table.\n")
 
     for model, csv_path, pred_col in jobs:
         print(f"\n=== {model}  ({csv_path.name}, {pred_col}) ===")
@@ -257,16 +334,25 @@ def main() -> int:
 
         t = bucket_table(df, model)
         d = multi_rule_diagnostic(df)
+        df, slice_info = add_slices(df, timeline)
+        s = slice_table(df, model)
         all_tables.append(t)
         all_diags.append(d.assign(model=model))
+        all_slices.append(s)
         print(fmt_table(t))
         print("\nrule diagnostic (independent rule hits):")
         print(fmt_diag(d))
+        print(fmt_slices(s))
+        if slice_info:
+            print(f"\nacceleration tercile edges (age 2): {slice_info['accel_tercile_edges_age2']['bins']}")
         rel = csv_path.relative_to(ROOT) if csv_path.is_relative_to(ROOT) else csv_path
         md.append(f"\n## {model}\n\nCSV `{rel}`, column `{pred_col}`.\n")
         md.append(fmt_table(t))
         md.append("\nIndependent rule hits (a paper can satisfy several; the first in rule order wins):\n")
         md.append(fmt_diag(d))
+        md.append(fmt_slices(s))
+        if slice_info:
+            md.append(f"\nAcceleration tercile edges (age 2): {', '.join(slice_info['accel_tercile_edges_age2']['bins'])}\n")
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     args.doc_dir.mkdir(parents=True, exist_ok=True)
@@ -274,6 +360,7 @@ def main() -> int:
     out_md = args.doc_dir / f"buckets_{args.holdout}.md"
     pd.concat(all_tables, ignore_index=True).to_csv(out_csv, index=False)
     pd.concat(all_diags, ignore_index=True).to_csv(args.out_dir / f"buckets_{args.holdout}_rule_hits.csv", index=False)
+    pd.concat(all_slices, ignore_index=True).to_csv(args.out_dir / f"buckets_{args.holdout}_slices.csv", index=False)
     out_md.write_text("\n".join(md) + "\n", encoding="utf-8")
     print(f"\nSaved {out_csv}\nSaved {out_md}")
     return 0

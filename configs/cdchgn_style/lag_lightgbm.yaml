@@ -61,5 +61,6 @@ report:
 output:
   dir: models/cdchgn_style
   predictions_csv: lag_lightgbm_predictions.csv   # seed 0 predictions, Thesis B column layout
+  ablation_predictions_csv: lag_lightgbm_nolag_predictions.csv   # seed 0, tabular-only ablation
   metrics_json: lag_lightgbm_metrics.json
   results_md: docs/results/lag_lightgbm.md
