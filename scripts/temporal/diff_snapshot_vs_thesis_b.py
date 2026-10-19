@@ -120,7 +120,8 @@ def main() -> int:
     Xb = b_data["paper"].x.numpy()[ib]
     Xs = s_data["paper"].x.numpy()[is_]
     L.append("## Feature columns on the common papers\n")
-    L.append(f"Columns identical and in the same order: **{fn_b == fn_s}**. Thesis B: {fn_b}\n")
+    L.append(f"Columns identical and in the same order after the sidecar name map {sc.get('thesis_b_column_map')}: "
+             f"**{fn_b == snap.to_thesis_b_names(fn_s)}**. Thesis B: {fn_b}; snapshot: {fn_s}\n")
     L.append("| column | n differing rows | max abs diff | note |\n|---|---:|---:|---|")
     notes = {
         "citation_count_by_2024": f"both: cumulative count of timeline events with year <= {T}, full-DBLP citers (not core in-degree)",
@@ -144,7 +145,7 @@ def main() -> int:
         L.append(f"- {m}: Thesis B {int(mb.sum()):,}, snapshot {int(ms.sum()):,}, disagreements {int((mb != ms).sum()):,}")
 
     # --- source of citation_count_by_2024 vs core in-degree ------------------------------------
-    j = fn_s.index("citation_count_by_2024")
+    j = fn_s.index(snap.SNAPSHOT_FROM_THESIS_B["citation_count_by_2024"])
     cum = Xs[:, j]
     indeg = s_data["paper"].core_in_deg_T.numpy()[is_]
     yrs_c = s_data["paper"].year.numpy()[is_]

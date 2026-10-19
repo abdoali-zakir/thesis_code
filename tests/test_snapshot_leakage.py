@@ -132,7 +132,8 @@ def test_label_is_timeline_bucket_T_plus_1(cfg, T):
     assert sc["label_year"] == T + 1
     np.testing.assert_array_equal(data["paper"].y.numpy(), expect)
     # and the label is NOT the cumulative count and NOT the count at T
-    cum = data["paper"].x[:, sc["feature_names"].index("citation_count_by_2024")].numpy()
+    assert "citation_count_by_2024" not in sc["feature_names"], "old origin-bound column name in snapshot"
+    cum = data["paper"].x[:, sc["feature_names"].index("citation_count_through_T")].numpy()
     assert not np.array_equal(data["paper"].y.numpy(), cum)
     assert not np.array_equal(data["paper"].y.numpy(), data["paper"].cites_year_T.numpy().astype(np.float32))
 
@@ -165,7 +166,8 @@ def test_features_match_raw_rebuild(debug_snapshots, raw, T):
     X = data["paper"].x.numpy()
     assert X.shape[0] == len(kept)
     np.testing.assert_array_equal(X[:, fn.index("paper_age_years")], age)
-    np.testing.assert_array_equal(X[:, fn.index("citation_count_by_2024")], cnt)
+    np.testing.assert_array_equal(X[:, fn.index("citation_count_through_T")], cnt)
+    assert sc["thesis_b_column_map"] == {"citation_count_by_2024": "citation_count_through_T"}
     np.testing.assert_array_equal(X[:, fn.index("num_authors")], n_auth)
     np.testing.assert_array_equal(X[:, fn.index("num_references_this_paper_makes")], n_refs)
     np.testing.assert_array_equal(data["paper"].core_out_refs_T.numpy(), core_out)

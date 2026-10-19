@@ -3,7 +3,8 @@ Yearly graph snapshots for Thesis C (docs/cdchgn_plan.md, Stage 1).
 
 Snapshot T (one directory under data/snapshots/<T>/):
   graph.pt       PyG HeteroData
-                   paper.x               Thesis B feature matrix evaluated at T (same column names)
+                   paper.x               Thesis B feature matrix evaluated at T; Thesis B's
+                                         citation_count_by_2024 is named citation_count_through_T
                    paper.y               label = citation count in calendar year T+1
                    paper.year            publication year
                    paper.train_mask      pub year <= T - 2
@@ -40,6 +41,19 @@ from torch_geometric.data import HeteroData
 ROOT = Path(__file__).resolve().parent.parent.parent
 
 EXTRA_TENSORS = ["cites_year_T", "core_in_deg_T", "core_out_refs_T"]
+
+# Snapshot column names differ from Thesis B only where the Thesis B name hard-codes the origin year.
+# The reproduction script maps back with THESIS_B_FROM_SNAPSHOT when it needs Thesis B names.
+SNAPSHOT_FROM_THESIS_B = {"citation_count_by_2024": "citation_count_through_T"}
+THESIS_B_FROM_SNAPSHOT = {v: k for k, v in SNAPSHOT_FROM_THESIS_B.items()}
+
+
+def to_snapshot_names(names: list[str]) -> list[str]:
+    return [SNAPSHOT_FROM_THESIS_B.get(n, n) for n in names]
+
+
+def to_thesis_b_names(names: list[str]) -> list[str]:
+    return [THESIS_B_FROM_SNAPSHOT.get(n, n) for n in names]
 
 
 def _import(name: str, rel: str):
@@ -143,7 +157,8 @@ def build_snapshot(T: int, papers: list[dict], timeline: dict, bl, cfg: dict, gi
             "year": p["year"],
             "venue": p["venue"],
             "paper_age_years": T - p["year"],
-            "citation_count_by_2024": count_through(timeline, p["id"], T),   # column name kept, value is "through T"
+            # row key must match what bl.build_feature_matrix (unmodified Thesis B) reads; renamed below
+            "citation_count_by_2024": count_through(timeline, p["id"], T),
             "num_authors": p["num_authors"],
             "num_references_this_paper_makes": p["num_references"],
             "actual_growth": year_count(timeline, p["id"], T + 1),
@@ -154,6 +169,7 @@ def build_snapshot(T: int, papers: list[dict], timeline: dict, bl, cfg: dict, gi
     bl.apply_expected_growth(rows, age_lookup, fallback)
     venue_categories = sorted({p["venue"] for p in papers if p["venue"]})   # global list, not time-dependent
     X, feature_names = bl.build_feature_matrix(rows, venue_categories)
+    feature_names = to_snapshot_names(feature_names)
 
     y = np.array([r["actual_growth"] for r in rows], dtype=np.float32)
     train_mask = years <= train_max
@@ -222,11 +238,12 @@ def build_snapshot(T: int, papers: list[dict], timeline: dict, bl, cfg: dict, gi
         "dropped_refs_to_core_papers_published_after_T": dropped_cited_after_T,
         "feature_names": feature_names,
         "feature_notes": {
-            "citation_count_by_2024": f"column name kept for Thesis B compatibility; value is cumulative citations through {T}",
+            "citation_count_through_T": f"cumulative timeline citations with year <= {T}; Thesis B calls this column citation_count_by_2024 (see thesis_b_column_map)",
             "paper_age_years": f"{T} - publication year",
             "expected_growth_for_age": f"mean {T + 1} bucket by age over lookup_fit_mask papers only (train cohort)",
             "num_references_this_paper_makes": "all reference ids in the record (Thesis B definition); core_out_refs_T is the core-only count",
         },
+        "thesis_b_column_map": SNAPSHOT_FROM_THESIS_B,
         "extra_tensors": EXTRA_TENSORS,
         "venue_categories": venue_categories,
         "age_lookup": {str(k): v for k, v in sorted(age_lookup.items())},

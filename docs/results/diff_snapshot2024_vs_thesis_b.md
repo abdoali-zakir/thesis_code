@@ -33,7 +33,7 @@ Duplicate cites edges: Thesis B 0, snapshot 0.
 
 ## Feature columns on the common papers
 
-Columns identical and in the same order: **True**. Thesis B: ['paper_age_years', 'citation_count_by_2024', 'num_authors', 'num_references_this_paper_makes', 'expected_growth_for_age', 'venue__applied mathematics and computation', 'venue__european journal of operational research', 'venue__expert systems with applications', 'venue__information sciences', 'venue__neurocomputing']
+Columns identical and in the same order after the sidecar name map {'citation_count_by_2024': 'citation_count_through_T'}: **True**. Thesis B: ['paper_age_years', 'citation_count_by_2024', 'num_authors', 'num_references_this_paper_makes', 'expected_growth_for_age', 'venue__applied mathematics and computation', 'venue__european journal of operational research', 'venue__expert systems with applications', 'venue__information sciences', 'venue__neurocomputing']; snapshot: ['paper_age_years', 'citation_count_through_T', 'num_authors', 'num_references_this_paper_makes', 'expected_growth_for_age', 'venue__applied mathematics and computation', 'venue__european journal of operational research', 'venue__expert systems with applications', 'venue__information sciences', 'venue__neurocomputing']
 
 | column | n differing rows | max abs diff | note |
 |---|---:|---:|---|
