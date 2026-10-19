@@ -109,8 +109,13 @@ def main() -> int:
         pv = m["paired_vs_parent"]
         L += [f"## Paired comparison: {r['name']} vs {pv['parent']}", ""]
         if "error" in pv:
-            L += [f"Not available: {pv['error']}", ""]
+            L += [f"Not available: {pv['error']} (runs tagged `_cuda` are single-seed timing runs, not comparisons).", ""]
             continue
+        acc = [k for k, v in pv.items() if isinstance(v, dict) and v["accept"]]
+        verdict = ("accepted on: " + ", ".join(acc)) if acc else "**not accepted on any stratum/metric**"
+        L += [f"Step 4 outcome: mean-pooling shared-SAGE states over snapshots {m['variant_config']['snapshots']} is {verdict}. "
+              f"All-cohort AUC Δ {pv['all/auc']['mean_delta']:+.4f} ± {pv['all/auc']['std_delta']:.4f}; the pooled model is also "
+              f"less stable across seeds (AUC std {m['summary']['all']['auc']['std']:.4f} vs parent). Recorded as-is, no tuning.", ""]
         L += ["Acceptance rule: mean of paired seed deltas exceeds their std (AUC higher is better, RMSLE lower is better).", "",
               "| stratum / metric | mean Δ | std Δ | per-seed Δ | accept |", "|---|---|---|---|---|"]
         for key, v in pv.items():

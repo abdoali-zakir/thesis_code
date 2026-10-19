@@ -9,10 +9,29 @@ Selection caveat (as in Thesis B): checkpoint and threshold are chosen on the sa
 
 | run | device | snapshots | shell nodes | AUC all | AUC age_1y (pub 2024) | AUC age_2y (pub 2023) | RMSLE all | gap vs 0.726 | within tol |
 |---|---|---|---|---|---|---|---|---|---|
+| pooled | cpu | [2020, 2021, 2022, 2023, 2024] | False | 0.7060 ± 0.0130 | 0.6965 ± 0.0154 | 0.7028 ± 0.0036 | 0.5877 ± 0.0304 | -0.0200 | no |
+| pooled_cuda | cuda | [2020, 2021, 2022, 2023, 2024] | False | 0.7148 ± 0.0000 | 0.7092 ± 0.0000 | 0.7021 ± 0.0000 | 0.5624 ± 0.0000 | -0.0112 | no |
 | single_clean | cpu | [2024] | False | 0.7206 ± 0.0045 | 0.7050 ± 0.0054 | 0.7205 ± 0.0054 | 0.5326 ± 0.0195 | -0.0054 | no |
+| single_clean_cuda | cuda | [2024] | False | 0.7158 ± 0.0000 | 0.6988 ± 0.0000 | 0.7140 ± 0.0000 | 0.5541 ± 0.0000 | -0.0102 | no |
 | single_compat | cpu | [2024] | True | 0.7207 ± 0.0033 | 0.7053 ± 0.0045 | 0.7205 ± 0.0042 | 0.5414 ± 0.0183 | -0.0053 | no |
 
 ## Per-seed AUC (all / age_1y / age_2y), RMSLE, best epoch
+
+### pooled
+
+| seed | AUC all | AUC age_1y | AUC age_2y | RMSLE | MALE | best epoch | train s |
+|---|---|---|---|---|---|---|---|
+| 0 | 0.7148 | 0.7092 | 0.7021 | 0.5621 | 0.3823 | 52 | 301 |
+| 1 | 0.7065 | 0.6913 | 0.7051 | 0.5712 | 0.4080 | 53 | 291 |
+| 2 | 0.7143 | 0.7088 | 0.7031 | 0.5773 | 0.4046 | 50 | 295 |
+| 3 | 0.7108 | 0.7007 | 0.7065 | 0.5886 | 0.4399 | 54 | 293 |
+| 4 | 0.6835 | 0.6722 | 0.6971 | 0.6393 | 0.4953 | 75 | 289 |
+
+### pooled_cuda
+
+| seed | AUC all | AUC age_1y | AUC age_2y | RMSLE | MALE | best epoch | train s |
+|---|---|---|---|---|---|---|---|
+| 0 | 0.7148 | 0.7092 | 0.7021 | 0.5624 | 0.3830 | 52 | 49 |
 
 ### single_clean
 
@@ -23,6 +42,12 @@ Selection caveat (as in Thesis B): checkpoint and threshold are chosen on the sa
 | 2 | 0.7197 | 0.7046 | 0.7166 | 0.5222 | 0.3488 | 64 | 94 |
 | 3 | 0.7269 | 0.7120 | 0.7271 | 0.5110 | 0.3382 | 68 | 96 |
 | 4 | 0.7177 | 0.7013 | 0.7243 | 0.5539 | 0.3979 | 79 | 99 |
+
+### single_clean_cuda
+
+| seed | AUC all | AUC age_1y | AUC age_2y | RMSLE | MALE | best epoch | train s |
+|---|---|---|---|---|---|---|---|
+| 0 | 0.7158 | 0.6988 | 0.7140 | 0.5541 | 0.3896 | 76 | 13 |
 
 ### single_compat
 
@@ -41,11 +66,33 @@ Selection caveat (as in Thesis B): checkpoint and threshold are chosen on the sa
 - Estimated shell effect = (a) − (b) = **+0.0000** AUC (per-seed deltas: +0.0014, -0.0007, -0.0003, -0.0014, +0.0012).
 - Thesis B's 0.7263 is a single seed-42 run; its best seed here (seed 3, AUC 0.7255) reaches it, the 5-seed mean does not. Node ordering differs from scripts/05 (snapshot order + appended shell nodes, global author ids), so the seed-42 RNG stream is not reproducible bit-for-bit.
 
+## Paired comparison: pooled vs single_clean
+
+Step 4 outcome: mean-pooling shared-SAGE states over snapshots [2020, 2021, 2022, 2023, 2024] is **not accepted on any stratum/metric**. All-cohort AUC Δ -0.0146 ± 0.0129; the pooled model is also less stable across seeds (AUC std 0.0130 vs parent). Recorded as-is, no tuning.
+
+Acceptance rule: mean of paired seed deltas exceeds their std (AUC higher is better, RMSLE lower is better).
+
+| stratum / metric | mean Δ | std Δ | per-seed Δ | accept |
+|---|---|---|---|---|
+| all/auc | -0.0146 | 0.0129 | -0.0009, -0.0166, -0.0053, -0.0162, -0.0342 | no |
+| all/rmsle | +0.0552 | 0.0298 | +0.0094, +0.0483, +0.0551, +0.0777, +0.0854 | no |
+| age_1y (pub 2024)/auc | -0.0086 | 0.0161 | +0.0106, -0.0171, +0.0042, -0.0113, -0.0291 | no |
+| age_1y (pub 2024)/rmsle | +0.0646 | 0.0419 | -0.0014, +0.0581, +0.0646, +0.1035, +0.0979 | no |
+| age_2y (pub 2023)/auc | -0.0177 | 0.0062 | -0.0118, -0.0154, -0.0135, -0.0206, -0.0271 | no |
+| age_2y (pub 2023)/rmsle | +0.0448 | 0.0181 | +0.0208, +0.0380, +0.0451, +0.0496, +0.0707 | no |
+
+## Paired comparison: pooled_cuda vs single_clean
+
+Not available: seed lists differ: [0, 1, 2, 3, 4] vs [0] (runs tagged `_cuda` are single-seed timing runs, not comparisons).
+
 ## Runtime and memory
 
 | run | device | torch | threads | s/epoch | s/seed | peak CUDA MiB |
 |---|---|---|---|---|---|---|
+| pooled | cpu | 2.13.0+cpu | 6 | 3.65 | 301, 291, 295, 293, 289 | - |
+| pooled_cuda | NVIDIA GeForce RTX 2050 | 2.11.0+cu128 | 6 | 0.60 | 49 | 1529 |
 | single_clean | cpu | 2.13.0+cpu | 6 | 1.18 | 98, 90, 94, 96, 99 | - |
+| single_clean_cuda | NVIDIA GeForce RTX 2050 | 2.11.0+cu128 | 6 | 0.16 | 13 | 541 |
 | single_compat | cpu | 2.13.0+cpu | 8 | 1.14 | 91, 89, 96, 91, 92 | - |
 
 ### OOM records
