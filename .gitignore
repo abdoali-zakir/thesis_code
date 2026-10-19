@@ -5,3 +5,5 @@ data/
 *.jsonl
 .env
 models/
+node_modules/
+.cache/
