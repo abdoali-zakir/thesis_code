@@ -60,15 +60,27 @@ BUCKET_ORDER = ["early_bloomer", "late_bloomer", "sudden", "steady", "no_cites_t
 AGE_LABEL = {0: "age_1y (pub 2024)", 1: "age_2y (pub 2023)"}
 
 # Additional Track A prediction CSVs produced by scripts/temporal (scored if present).
+# A sibling `*_all_seeds.csv` (or `predictions_all_seeds.csv`) is preferred when it exists; tables then
+# report mean ± std of MAE/RMSLE across seeds. Thesis B CSVs are single shipped runs (std 0).
 EXTRA_TRACK_A_CSVS = {
     "lag_lightgbm": (OUT_DIR / "lag_lightgbm_predictions.csv", "predicted_growth_lag"),
     "lag_lightgbm_nolag": (OUT_DIR / "lag_lightgbm_nolag_predictions.csv", "predicted_growth_nolag"),
-    # slice 3: Stage 2a tabular probe (step 1) and Stage 1 GNNs (steps 3-4); seed-0 predictions
     "stage2a_probe_degree": (OUT_DIR / "stage2a_probe_degree_predictions.csv", "predicted_growth"),
-    "stage1_single_compat": (OUT_DIR / "stage1_single_compat" / "predictions.csv", "predicted_growth"),
+    "stage2a_probe_author": (OUT_DIR / "stage2a_probe_author_predictions.csv", "predicted_growth"),
+    "stage2a_probe_degree_author": (OUT_DIR / "stage2a_probe_degree_author_predictions.csv", "predicted_growth"),
+    "stage1_single_compat": (OUT_DIR / "stage1_single_compat_valsel" / "predictions.csv", "predicted_growth"),
     "stage1_single_clean": (OUT_DIR / "stage1_single_clean" / "predictions.csv", "predicted_growth"),
     "stage1_pooled": (OUT_DIR / "stage1_pooled" / "predictions.csv", "predicted_growth"),
 }
+
+
+def all_seeds_path(path: Path) -> Path:
+    """Prefer the all-seeds file written next to a seed-0 predictions CSV."""
+    if path.name == "predictions.csv":
+        alt = path.with_name("predictions_all_seeds.csv")
+    else:
+        alt = path.with_name(path.stem + "_all_seeds.csv")
+    return alt if alt.is_file() else path
 
 # Slice families added in slice 2 (kept separate from the history buckets above).
 #   growth_tier_2025     actual 2025 growth in {0, 1, 2-5, 6+}. OUTCOME-CONDITIONED: this slices on the
@@ -164,7 +176,7 @@ def load_predictions(csv_path: Path, pred_col: str, subset_path: Path) -> pd.Dat
     df = pd.read_csv(csv_path)
     if pred_col not in df.columns:
         raise KeyError(f"{csv_path}: no column {pred_col!r}")
-    keep = ["paper_id", "actual_growth", pred_col] + (["paper_age_years"] if "paper_age_years" in df.columns else [])
+    keep = ["paper_id", "actual_growth", pred_col] + [c for c in ("paper_age_years", "seed") if c in df.columns]
     df = df[keep].rename(columns={pred_col: "pred"})
     df["pred"] = pd.to_numeric(df["pred"], errors="coerce").fillna(0.0).clip(lower=0.0)
     if "paper_age_years" in df.columns:
@@ -190,6 +202,24 @@ def metrics_block(g: pd.DataFrame) -> dict:
     }
 
 
+def across_seeds(g: pd.DataFrame) -> dict:
+    """MAE and RMSLE as mean ± std over seeds. `n` is the paper count of one seed."""
+    empty = {"n": 0, "n_seeds": 0, "mae": float("nan"), "mae_std": float("nan"),
+             "rmsle": float("nan"), "rmsle_std": float("nan"), "mean_actual": float("nan")}
+    if len(g) == 0:
+        return empty
+    parts = [sub for _, sub in g.groupby("seed")] if "seed" in g.columns else [g]
+    blocks = [metrics_block(sub) for sub in parts]
+    ns = {b["n"] for b in blocks}
+    if len(ns) != 1:
+        raise ValueError(f"seeds disagree on row count: {sorted(ns)}")
+    mae = np.array([b["mae"] for b in blocks], dtype=float)
+    rms = np.array([b["rmsle"] for b in blocks], dtype=float)
+    std = (lambda a: float(np.std(a, ddof=1))) if len(blocks) > 1 else (lambda a: 0.0)
+    return {"n": blocks[0]["n"], "n_seeds": len(blocks), "mae": float(np.mean(mae)), "mae_std": std(mae),
+            "rmsle": float(np.mean(rms)), "rmsle_std": std(rms), "mean_actual": blocks[0]["mean_actual"]}
+
+
 def bucket_table(df: pd.DataFrame, model: str) -> pd.DataFrame:
     rows = []
     strata = [s for s in AGE_LABEL.values() if s in set(df.age_stratum)] + ["all ages"]
@@ -197,7 +227,7 @@ def bucket_table(df: pd.DataFrame, model: str) -> pd.DataFrame:
         sub = df if stratum == "all ages" else df[df.age_stratum == stratum]
         for b in BUCKET_ORDER + ["all buckets"]:
             g = sub if b == "all buckets" else sub[sub.bucket == b]
-            rows.append({"model": model, "age_stratum": stratum, "bucket": b, **metrics_block(g)})
+            rows.append({"model": model, "age_stratum": stratum, "bucket": b, **across_seeds(g)})
     return pd.DataFrame(rows)
 
 
@@ -257,8 +287,14 @@ def slice_table(df: pd.DataFrame, model: str) -> pd.DataFrame:
             sub = df if stratum == "all ages" else df[df.age_stratum == stratum]
             for lv in levels:
                 g = sub[sub[fam] == lv]
-                rows.append({"model": model, "family": fam, "age_stratum": stratum, "slice": lv, **metrics_block(g)})
+                rows.append({"model": model, "family": fam, "age_stratum": stratum, "slice": lv, **across_seeds(g)})
     return pd.DataFrame(rows)
+
+
+def _pm(mean: float, std: float, n_seeds: int) -> str:
+    if n_seeds <= 1:
+        return f"{mean:.4f}"
+    return f"{mean:.4f} ± {std:.4f}"
 
 
 def fmt_slices(t: pd.DataFrame) -> str:
@@ -268,22 +304,24 @@ def fmt_slices(t: pd.DataFrame) -> str:
                  "cites_2024": "Citations received in calendar 2024: zero vs non-zero",
                  "accel_tercile_age2": "Age-2 papers: acceleration tercile (cites 2024 minus cites 2023)"}[fam]
         out.append(f"\n**{title}**\n")
-        out.append("| age stratum | slice | n | MAE | RMSLE | mean actual |\n|---|---|---:|---:|---:|---:|")
+        out.append("| age stratum | slice | n | seeds | MAE | RMSLE | mean actual |\n|---|---|---:|---:|---:|---:|---:|")
         for _, r in sub.iterrows():
             if r.n == 0:
-                out.append(f"| {r.age_stratum} | {r['slice']} | 0 | - | - | - |")
+                out.append(f"| {r.age_stratum} | {r['slice']} | 0 | {int(r.n_seeds)} | - | - | - |")
             else:
-                out.append(f"| {r.age_stratum} | {r['slice']} | {r.n} | {r.mae:.4f} | {r.rmsle:.4f} | {r.mean_actual:.3f} |")
+                out.append(f"| {r.age_stratum} | {r['slice']} | {int(r.n)} | {int(r.n_seeds)} | {_pm(r.mae, r.mae_std, r.n_seeds)} | "
+                           f"{_pm(r.rmsle, r.rmsle_std, r.n_seeds)} | {r.mean_actual:.3f} |")
     return "\n".join(out)
 
 
 def fmt_table(t: pd.DataFrame) -> str:
-    lines = ["| age stratum | bucket | n | MAE | RMSLE | mean actual |", "|---|---|---:|---:|---:|---:|"]
+    lines = ["| age stratum | bucket | n | seeds | MAE | RMSLE | mean actual |", "|---|---|---:|---:|---:|---:|---:|"]
     for _, r in t.iterrows():
         if r.n == 0:
-            lines.append(f"| {r.age_stratum} | {r.bucket} | 0 | - | - | - |")
+            lines.append(f"| {r.age_stratum} | {r.bucket} | 0 | {int(r.n_seeds)} | - | - | - |")
         else:
-            lines.append(f"| {r.age_stratum} | {r.bucket} | {r.n} | {r.mae:.4f} | {r.rmsle:.4f} | {r.mean_actual:.3f} |")
+            lines.append(f"| {r.age_stratum} | {r.bucket} | {int(r.n)} | {int(r.n_seeds)} | {_pm(r.mae, r.mae_std, r.n_seeds)} | "
+                         f"{_pm(r.rmsle, r.rmsle_std, r.n_seeds)} | {r.mean_actual:.3f} |")
     return "\n".join(lines)
 
 
@@ -301,7 +339,7 @@ def main() -> int:
         print(f"ERROR: timeline not found: {args.timeline}", file=sys.stderr)
         return 1
 
-    jobs: list[tuple[str, Path, str]] = [(n, Path(p), c) for n, (p, c) in {**THESIS_B_CSVS, **EXTRA_TRACK_A_CSVS}.items() if Path(p).is_file()]
+    jobs: list[tuple[str, Path, str]] = [(n, all_seeds_path(Path(p)), c) for n, (p, c) in {**THESIS_B_CSVS, **EXTRA_TRACK_A_CSVS}.items() if Path(p).is_file()]
     if args.csv:
         cols = args.pred_col or []
         names = args.name or []
@@ -325,6 +363,8 @@ def main() -> int:
     md.append("Slice families (slice 2): actual-2025-growth tier is outcome-conditioned (it splits on the label) and is a "
               "diagnostic only; cites_2024 is history (calendar-2024 citations, zero vs non-zero); the acceleration "
               "tercile is for age-2 papers only, on cites_2024 minus cites_2023, with edges reported per table.\n")
+    md.append("Where a CSV has one row per seed, MAE and RMSLE are the mean ± std across seeds (n is the paper count "
+              "of one seed). A single shipped run (Thesis B, or a model with only seed 0 saved) has no ±.\n")
 
     for model, csv_path, pred_col in jobs:
         print(f"\n=== {model}  ({csv_path.name}, {pred_col}) ===")
@@ -338,7 +378,7 @@ def main() -> int:
         df["flag_none"] = [sum(h.values()) == 0 for h in hists]
 
         t = bucket_table(df, model)
-        d = multi_rule_diagnostic(df)
+        d = multi_rule_diagnostic(df.drop_duplicates("paper_id"))
         df, slice_info = add_slices(df, timeline)
         s = slice_table(df, model)
         all_tables.append(t)

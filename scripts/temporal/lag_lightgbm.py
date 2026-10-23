@@ -67,7 +67,7 @@ def lgb_params(block: dict, seed: int) -> dict:
         "bagging_fraction": block.get("bagging_fraction", 1.0),
         "bagging_freq": block.get("bagging_freq", 0),
         "random_state": seed,
-        "n_jobs": -1,
+        "n_jobs": 2,   # this laptop has 6 GB RAM; -1 (one thread per core) swaps and does not finish
         "verbose": -1,
     }
     if block.get("class_weight"):
@@ -213,20 +213,23 @@ def main() -> int:
     # --- seeds ----------------------------------------------------------------------------
     seeds = [int(s) for s in cfg["seeds"]]
     per_seed, per_seed_nolag, importances = [], [], []
-    seed0 = seed0_nolag = None
+    frames, frames_nolag = [], []
+    pids = [r["paper_id"] for r in val_rows]
     for seed in seeds:
         clf, reg, prob, wg, growth = fit_two_stage(X_tr, y_tr, X_va, cfg["model"], seed)
         res = stratified(y_va, prob, growth, ages_va, strata)
         per_seed.append(res)
         importances.append(clf.feature_importances_.astype(float))
+        frames.append(pd.DataFrame({"paper_id": pids, "seed": seed, "actual_growth": y_va,
+                                    "predicted_will_gain_lag": wg, "predicted_prob_lag": prob,
+                                    "predicted_growth_lag": growth, "paper_age_years": ages_va}))
         print(f"seed {seed}: AUC all={res['all']['auc']:.4f} " + " ".join(f"{lab}={res[lab]['auc']:.4f}" for lab in strata.values() if lab in res))
-        if seed == seeds[0]:
-            seed0 = (prob, wg, growth)
         if cfg.get("ablation_without_lags"):
             _, _, prob2, wg2, growth2 = fit_two_stage(X_tr_tab, y_tr, X_va_tab, cfg["model"], seed)
             per_seed_nolag.append(stratified(y_va, prob2, growth2, ages_va, strata))
-            if seed == seeds[0]:
-                seed0_nolag = (prob2, wg2, growth2)
+            frames_nolag.append(pd.DataFrame({"paper_id": pids, "seed": seed, "actual_growth": y_va,
+                                              "predicted_will_gain_nolag": wg2, "predicted_prob_nolag": prob2,
+                                              "predicted_growth_nolag": growth2, "paper_age_years": ages_va}))
 
     summ = summarize(per_seed)
     summ_nolag = summarize(per_seed_nolag) if per_seed_nolag else None
@@ -263,26 +266,16 @@ def main() -> int:
     # --- outputs --------------------------------------------------------------------------
     out_dir = cfg["output"]["dir"]
     out_dir.mkdir(parents=True, exist_ok=True)
-    prob0, wg0, growth0 = seed0
     pred_csv = out_dir / cfg["output"]["predictions_csv"]
-    pd.DataFrame({
-        "paper_id": [r["paper_id"] for r in val_rows],
-        "actual_growth": y_va,
-        "predicted_will_gain_lag": wg0,
-        "predicted_prob_lag": prob0,
-        "predicted_growth_lag": growth0,
-        "paper_age_years": ages_va,
-    }).to_csv(pred_csv, index=False)
-    if per_seed_nolag and cfg["output"].get("ablation_predictions_csv"):
-        p2, w2, g2 = seed0_nolag
-        pd.DataFrame({
-            "paper_id": [r["paper_id"] for r in val_rows],
-            "actual_growth": y_va,
-            "predicted_will_gain_nolag": w2,
-            "predicted_prob_nolag": p2,
-            "predicted_growth_nolag": g2,
-            "paper_age_years": ages_va,
-        }).to_csv(out_dir / cfg["output"]["ablation_predictions_csv"], index=False)
+    all_lag = pd.concat(frames, ignore_index=True)
+    all_lag[all_lag.seed == seeds[0]].drop(columns=["seed"]).to_csv(pred_csv, index=False)
+    all_seeds_csv = pred_csv.with_name(pred_csv.stem + "_all_seeds.csv")
+    all_lag.to_csv(all_seeds_csv, index=False)
+    if frames_nolag and cfg["output"].get("ablation_predictions_csv"):
+        abl = out_dir / cfg["output"]["ablation_predictions_csv"]
+        all_nolag = pd.concat(frames_nolag, ignore_index=True)
+        all_nolag[all_nolag.seed == seeds[0]].drop(columns=["seed"]).to_csv(abl, index=False)
+        all_nolag.to_csv(abl.with_name(abl.stem + "_all_seeds.csv"), index=False)
 
     metrics = {
         "config": str(args.config.relative_to(ROOT)) if args.config.is_relative_to(ROOT) else str(args.config),

@@ -77,7 +77,7 @@ Features above the 0.9 gate (|corr| on all papers): none.
 
 | feature | importance |
 |---|---:|
-| citation_count_by_2024 | 583.2 |
+| citation_count_through_T | 583.2 |
 | core_in_deg_over_count | 533.2 |
 | auth_n_coauthors_mean | 524.6 |
 | paper_age_years | 479.4 |

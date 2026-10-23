@@ -133,17 +133,19 @@ def main() -> int:
         "degree_author": (np.hstack([X_tab, X_lag, X_deg, X_auth]), fn + LAG_FEATURE_NAMES + DEGREE_NAMES + AUTHOR_NAMES),
     }
     seeds = [int(s) for s in cfg["seeds"]]
-    results, preds0, importances = {}, {}, {}
+    val_pids = [p for p, m in zip(pids, va) if m]
+    results, preds_all, importances = {}, {}, {}
     for variant in cfg["variants"]:
         X, names = blocks[variant]
-        per_seed = []
-        imps = []
+        per_seed, imps, frames = [], [], []
         for seed in seeds:
             clf, _, prob, wg, growth = fit_two_stage(X[tr], y[tr], X[va], cfg["model"], seed)
             per_seed.append(stratified(y[va], prob, growth, ages[va], strata))
             imps.append(clf.feature_importances_.astype(float))
-            if seed == seeds[0]:
-                preds0[variant] = (prob, wg, growth)
+            frames.append(pd.DataFrame({"paper_id": val_pids, "seed": seed, "actual_growth": y[va],
+                                        "predicted_will_gain": wg, "predicted_prob": prob,
+                                        "predicted_growth": growth, "paper_age_years": ages[va]}))
+        preds_all[variant] = frames
         results[variant] = {"per_seed": per_seed, "summary": summarize(per_seed), "feature_names": names}
         importances[variant] = sorted(zip(names, np.mean(imps, axis=0)), key=lambda t: -t[1])
         print(f"{variant:14s} AUC " + " ".join(f"{s}={results[variant]['summary'][s]['auc']['mean']:.4f}±{results[variant]['summary'][s]['auc']['std']:.4f}" for s in results[variant]["summary"]))
@@ -169,11 +171,11 @@ def main() -> int:
     # outputs
     out_dir = ROOT / cfg["output"]["dir"]
     out_dir.mkdir(parents=True, exist_ok=True)
-    val_pids = [p for p, m in zip(pids, va) if m]
-    for variant, (prob, wg, growth) in preds0.items():
-        pd.DataFrame({"paper_id": val_pids, "actual_growth": y[va],
-                      "predicted_will_gain": wg, "predicted_prob": prob, "predicted_growth": growth,
-                      "paper_age_years": ages[va]}).to_csv(out_dir / f"{cfg['output']['predictions_csv_prefix']}{variant}_predictions.csv", index=False)
+    for variant, frames in preds_all.items():
+        all_df = pd.concat(frames, ignore_index=True)
+        stem = f"{cfg['output']['predictions_csv_prefix']}{variant}_predictions"
+        all_df[all_df.seed == seeds[0]].drop(columns=["seed"]).to_csv(out_dir / f"{stem}.csv", index=False)
+        all_df.to_csv(out_dir / f"{stem}_all_seeds.csv", index=False)
 
     md = [f"# Stage 2a tabular probe (snapshot {T}, CPU)\n",
           f"Parent = lag LightGBM rebuilt from snapshot tensors. Seeds {seeds}. Primary metric AUC; accept a child if "
