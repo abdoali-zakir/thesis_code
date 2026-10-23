@@ -190,6 +190,19 @@ def main() -> int:
         per_seed_tables(tm, L)
         for r in tm:
             paired_section(r, L)
+        lag_path = out_root / "lag_lightgbm_mature_metrics.json"
+        gnn = by.get("single_clean_mature", {}).get("metrics")
+        if lag_path.is_file() and gnn:
+            from scripts.temporal.train import paired
+            lag = json.loads(lag_path.read_text(encoding="utf-8"))
+            same = lag.get("holdout_sha256_16") == gnn["data"]["cohort"]["holdout"]["sha256_16"]
+            pv = {"parent": "stage1_single_clean_mature", **paired(lag["per_seed"], gnn["per_seed"])}
+            L += [f"### Lag LightGBM on the same holdout (sha match: {'yes' if same else 'NO'})", "",
+                  f"Train {lag['n_train']:,}, tuning slice held out of the fit {lag['n_tune_held_out']:,}, val {lag['n_val']:,}. "
+                  f"AUC {lag['summary']['all']['auc']['mean']:.4f} ± {lag['summary']['all']['auc']['std']:.4f}, "
+                  f"RMSLE {lag['summary']['all']['rmsle']['mean']:.4f} ± {lag['summary']['all']['rmsle']['std']:.4f}.", ""]
+            paired_section({"name": "lag_lightgbm_mature", "cohort": "track_a_mature", "selection": "n/a (no checkpoint)",
+                            "metrics": {"paired_vs_parent": pv}}, L)
 
     # ---------------- runtime / OOM
     L += ["## Runtime and memory", "", "| run | device | torch | threads | s/epoch | s/seed | peak CUDA MiB |", "|---|---|---|---|---|---|---|"]
