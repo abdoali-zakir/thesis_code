@@ -161,6 +161,17 @@ def main() -> int:
               f"best seed reaches {max(p['all']['auc'] for p in k['per_seed']):.4f}.",
               f"- Estimated shell effect (a) − (b) = **{ca['mean'] - ka['mean']:+.4f}** AUC.", ""]
 
+    if "concat" in by and "paired_vs_parent" in by["concat"].get("metrics", {}) and "error" not in by["concat"]["metrics"]["paired_vs_parent"]:
+        pv = by["concat"]["metrics"]["paired_vs_parent"]
+        auc, rms = pv["all/auc"], pv["all/rmsle"]
+        a2 = "age_2y (pub 2023)/rmsle"
+        L += ["### Step 3: variant 1b, concatenate [h_T, mean of earlier-snapshot states, missing flag]", "",
+              "One variant only, five seeds, tuning-slice checkpoint selection, paired against `single_clean`. "
+              f"Primary AUC Δ {auc['mean_delta']:+.4f} ± {auc['std_delta']:.4f} (accept={auc['accept']}); "
+              f"all-cohort RMSLE Δ {rms['mean_delta']:+.4f} ± {rms['std_delta']:.4f} (accept={rms['accept']}). "
+              f"The only accepted cell is age-2 RMSLE ({pv[a2]['mean_delta']:+.4f} ± {pv[a2]['std_delta']:.4f}). "
+              "AUC is the primary metric, so the parent is kept.", ""]
+
     L += ["### Per-seed (Track A)", ""]
     per_seed_tables(ta, L)
     for r in ta:

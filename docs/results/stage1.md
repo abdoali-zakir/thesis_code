@@ -28,6 +28,7 @@ Cohorts:
 
 | run | selection | device | snapshots | AUC all | AUC age_1y (pub 2024) | AUC age_2y (pub 2023) | RMSLE all | gap vs 0.726 |
 |---|---|---|---|---|---|---|---|---|
+| concat | tune | cuda | [2020, 2021, 2022, 2023, 2024] | 0.6919 ± 0.0327 | 0.6662 ± 0.0477 | 0.7199 ± 0.0138 | 0.5466 ± 0.0132 | -0.0341 |
 | pooled | tune | cuda | [2020, 2021, 2022, 2023, 2024] | 0.6895 ± 0.0137 | 0.6799 ± 0.0188 | 0.6928 ± 0.0088 | 0.6346 ± 0.0222 | -0.0365 |
 | single_clean | tune | cuda | [2024] | 0.7151 ± 0.0091 | 0.6924 ± 0.0191 | 0.7207 ± 0.0035 | 0.5383 ± 0.0139 | -0.0109 |
 
@@ -46,7 +47,21 @@ Note: the val-selected runs trained on all 74,872 training papers with the Thesi
 - (b) `single_clean`: AUC **0.7206 ± 0.0045**, gap -0.0054. Both miss the 0.005 tolerance by 0.0003 but lie within one seed std; best seed reaches 0.7269.
 - Estimated shell effect (a) − (b) = **+0.0000** AUC.
 
+### Step 3: variant 1b, concatenate [h_T, mean of earlier-snapshot states, missing flag]
+
+One variant only, five seeds, tuning-slice checkpoint selection, paired against `single_clean`. Primary AUC Δ -0.0232 ± 0.0382 (accept=False); all-cohort RMSLE Δ +0.0083 ± 0.0217 (accept=False). The only accepted cell is age-2 RMSLE (-0.0147 ± 0.0114). AUC is the primary metric, so the parent is kept.
+
 ### Per-seed (Track A)
+
+#### concat (track_a, selection=tune)
+
+| seed | AUC all | AUC age_1y (pub 2024) | AUC age_2y (pub 2023) | RMSLE | MALE | best epoch | val-oracle epoch (AUC) | train s |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0.6702 | 0.6457 | 0.6966 | 0.5601 | 0.3546 | 80 | 58 (0.6738) | 57 |
+| 1 | 0.7049 | 0.6683 | 0.7234 | 0.5322 | 0.3235 | 77 | 50 (0.7166) | 49 |
+| 2 | 0.6479 | 0.6005 | 0.7193 | 0.5590 | 0.3423 | 75 | 32 (0.6797) | 49 |
+| 3 | 0.7056 | 0.6879 | 0.7308 | 0.5474 | 0.3320 | 74 | 37 (0.7181) | 49 |
+| 4 | 0.7308 | 0.7287 | 0.7292 | 0.5345 | 0.3275 | 80 | 74 (0.7321) | 49 |
 
 #### pooled (track_a, selection=tune)
 
@@ -110,6 +125,19 @@ Note: the val-selected runs trained on all 74,872 training papers with the Thesi
 | 3 | 0.7255 | 0.7120 | 0.7251 | 0.5263 | 0.3610 | 69 | = best epoch | 91 |
 | 4 | 0.7189 | 0.7040 | 0.7242 | 0.5609 | 0.4030 | 80 | = best epoch | 92 |
 
+### Paired: concat vs stage1_single_clean (track_a, selection=tune)
+
+Acceptance rule: mean of paired seed deltas exceeds their std (AUC higher is better, RMSLE lower is better). Accepted on: `age_2y (pub 2023)/rmsle`
+
+| stratum / metric | mean Δ | std Δ | per-seed Δ | accept |
+|---|---|---|---|---|
+| all/auc | -0.0232 | 0.0382 | -0.0501, +0.0049, -0.0741, -0.0143, +0.0176 | no |
+| all/rmsle | +0.0083 | 0.0217 | +0.0122, -0.0087, +0.0292, +0.0281, -0.0191 | no |
+| age_1y (pub 2024)/auc | -0.0262 | 0.0556 | -0.0597, +0.0090, -0.1033, -0.0130, +0.0361 | no |
+| age_1y (pub 2024)/rmsle | +0.0288 | 0.0372 | +0.0352, +0.0065, +0.0740, +0.0498, -0.0213 | no |
+| age_2y (pub 2023)/auc | -0.0008 | 0.0124 | -0.0219, +0.0076, -0.0023, +0.0064, +0.0061 | no |
+| age_2y (pub 2023)/rmsle | -0.0147 | 0.0114 | -0.0132, -0.0254, -0.0221, +0.0038, -0.0166 | **yes** |
+
 ### Paired: pooled vs stage1_single_clean (track_a, selection=tune)
 
 Acceptance rule: mean of paired seed deltas exceeds their std (AUC higher is better, RMSLE lower is better). **Not accepted on any stratum/metric.**
@@ -144,6 +172,7 @@ Acceptance rule: mean of paired seed deltas exceeds their std (AUC higher is bet
 
 | run | device | torch | threads | s/epoch | s/seed | peak CUDA MiB |
 |---|---|---|---|---|---|---|
+| concat | NVIDIA GeForce RTX 2050 | 2.11.0+cu128 | 6 | 0.61 | 57, 49, 49, 49, 49 | 1502 |
 | pooled | NVIDIA GeForce RTX 2050 | 2.11.0+cu128 | 6 | 0.57 | 47, 47, 47, 46, 46 | 1509 |
 | pooled_cuda_valsel | NVIDIA GeForce RTX 2050 | 2.11.0+cu128 | 6 | 0.60 | 49 | 1529 |
 | pooled_valsel | cpu | 2.13.0+cpu | 6 | 3.65 | 301, 291, 295, 293, 289 | - |

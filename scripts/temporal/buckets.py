@@ -71,6 +71,7 @@ EXTRA_TRACK_A_CSVS = {
     "stage1_single_compat": (OUT_DIR / "stage1_single_compat_valsel" / "predictions.csv", "predicted_growth"),
     "stage1_single_clean": (OUT_DIR / "stage1_single_clean" / "predictions.csv", "predicted_growth"),
     "stage1_pooled": (OUT_DIR / "stage1_pooled" / "predictions.csv", "predicted_growth"),
+    "stage1_concat": (OUT_DIR / "stage1_concat" / "predictions.csv", "predicted_growth"),
 }
 
 
