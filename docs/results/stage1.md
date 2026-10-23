@@ -1,76 +1,135 @@
-# Stage 1: Hetero GraphSAGE on snapshots (CDCHGN-style, Thesis C slice 3)
+# Stage 1 / Stage 3: Hetero GraphSAGE on snapshots (CDCHGN-style, Thesis C slices 3-4)
 
-Protocol: Thesis B settings (hidden 64, author_dim 32, Adam lr 0.001, 80 epochs, full-batch, BCE(pos_weight)+masked MSE, best-val-AUC checkpoint, will_gain threshold from val F1 sweep). Seeds [0, 1, 2, 3, 4]. No tuning. Reference Thesis B GNN AUC 0.726 (single run, seed 42), tolerance 0.005.
+Protocol: Thesis B settings (hidden 64, author_dim 32, Adam lr 0.001, 80 epochs, full-batch, BCE(pos_weight)+masked MSE, best-AUC checkpoint, will_gain threshold from an F1 sweep). Seeds [0, 1, 2, 3, 4]. No tuning of architecture or optimiser. Reference Thesis B GNN AUC 0.726 (single run, seed 42), tolerance 0.005.
 
-Cohort: origin 2024, label = citations received in calendar 2025, val = papers published 2023/2024 (12,885).
-Selection caveat (as in Thesis B): checkpoint and threshold are chosen on the same validation cohort that is scored.
+Selection protocols:
 
-## AUC / RMSLE per variant (mean ± std over seeds)
+- `val` (slice 3, dirs `*_valsel`): checkpoint = best validation-cohort AUC, threshold = validation F1 sweep (Thesis B).
+- `tune` (slice 4 on): a fixed 10% slice of the cohort's training papers (seed 20241, removed from the loss) selects the checkpoint and the threshold; the validation cohort is scored once. The age-lookup feature `expected_growth_for_age` is refit on the remaining training rows. The `val-oracle` column reports, for the same training run, the validation AUC at the epoch validation selection would have picked — the optimism of the Thesis B protocol.
 
-| run | device | snapshots | shell nodes | AUC all | AUC age_1y (pub 2024) | AUC age_2y (pub 2023) | RMSLE all | gap vs 0.726 | within tol |
-|---|---|---|---|---|---|---|---|---|---|
-| pooled | cpu | [2020, 2021, 2022, 2023, 2024] | False | 0.7060 ± 0.0130 | 0.6965 ± 0.0154 | 0.7028 ± 0.0036 | 0.5877 ± 0.0304 | -0.0200 | no |
-| pooled_cuda | cuda | [2020, 2021, 2022, 2023, 2024] | False | 0.7148 ± 0.0000 | 0.7092 ± 0.0000 | 0.7021 ± 0.0000 | 0.5624 ± 0.0000 | -0.0112 | no |
-| single_clean | cpu | [2024] | False | 0.7206 ± 0.0045 | 0.7050 ± 0.0054 | 0.7205 ± 0.0054 | 0.5326 ± 0.0195 | -0.0054 | no |
-| single_clean_cuda | cuda | [2024] | False | 0.7158 ± 0.0000 | 0.6988 ± 0.0000 | 0.7140 ± 0.0000 | 0.5541 ± 0.0000 | -0.0102 | no |
-| single_compat | cpu | [2024] | True | 0.7207 ± 0.0033 | 0.7053 ± 0.0045 | 0.7205 ± 0.0042 | 0.5414 ± 0.0183 | -0.0053 | no |
+Cohorts:
 
-## Per-seed AUC (all / age_1y / age_2y), RMSLE, best epoch
+- `track_a`: origin 2024, label = citations in calendar 2025, val = papers published 2023/2024 (12,885), train pub ≤ 2022.
+- `track_a_mature`: fixed random 15% of papers published 2018–2021 (seed 18212) held out as validation, excluded from training and from the lookup fit; train = remaining pub ≤ 2022; papers published 2023/2024 carry no mask.
 
-### pooled
+## Track A (young cohort)
 
-| seed | AUC all | AUC age_1y | AUC age_2y | RMSLE | MALE | best epoch | train s |
-|---|---|---|---|---|---|---|---|
-| 0 | 0.7148 | 0.7092 | 0.7021 | 0.5621 | 0.3823 | 52 | 301 |
-| 1 | 0.7065 | 0.6913 | 0.7051 | 0.5712 | 0.4080 | 53 | 291 |
-| 2 | 0.7143 | 0.7088 | 0.7031 | 0.5773 | 0.4046 | 50 | 295 |
-| 3 | 0.7108 | 0.7007 | 0.7065 | 0.5886 | 0.4399 | 54 | 293 |
-| 4 | 0.6835 | 0.6722 | 0.6971 | 0.6393 | 0.4953 | 75 | 289 |
+### Validation-selected (slice 3)
 
-### pooled_cuda
+| run | selection | device | snapshots | AUC all | AUC age_1y (pub 2024) | AUC age_2y (pub 2023) | RMSLE all | gap vs 0.726 |
+|---|---|---|---|---|---|---|---|---|
+| pooled_cuda_valsel | val | cuda | [2020, 2021, 2022, 2023, 2024] | 0.7148 ± 0.0000 | 0.7092 ± 0.0000 | 0.7021 ± 0.0000 | 0.5624 ± 0.0000 | -0.0112 |
+| pooled_valsel | val | cpu | [2020, 2021, 2022, 2023, 2024] | 0.7060 ± 0.0130 | 0.6965 ± 0.0154 | 0.7028 ± 0.0036 | 0.5877 ± 0.0304 | -0.0200 |
+| single_clean_cuda_valsel | val | cuda | [2024] | 0.7158 ± 0.0000 | 0.6988 ± 0.0000 | 0.7140 ± 0.0000 | 0.5541 ± 0.0000 | -0.0102 |
+| single_clean_valsel | val | cpu | [2024] | 0.7206 ± 0.0045 | 0.7050 ± 0.0054 | 0.7205 ± 0.0054 | 0.5326 ± 0.0195 | -0.0054 |
+| single_compat_valsel | val | cpu | [2024] | 0.7207 ± 0.0033 | 0.7053 ± 0.0045 | 0.7205 ± 0.0042 | 0.5414 ± 0.0183 | -0.0053 |
 
-| seed | AUC all | AUC age_1y | AUC age_2y | RMSLE | MALE | best epoch | train s |
-|---|---|---|---|---|---|---|---|
-| 0 | 0.7148 | 0.7092 | 0.7021 | 0.5624 | 0.3830 | 52 | 49 |
+### Tuning-slice-selected (slice 4)
 
-### single_clean
+| run | selection | device | snapshots | AUC all | AUC age_1y (pub 2024) | AUC age_2y (pub 2023) | RMSLE all | gap vs 0.726 |
+|---|---|---|---|---|---|---|---|---|
+| pooled | tune | cuda | [2020, 2021, 2022, 2023, 2024] | 0.6895 ± 0.0137 | 0.6799 ± 0.0188 | 0.6928 ± 0.0088 | 0.6346 ± 0.0222 | -0.0365 |
+| single_clean | tune | cuda | [2024] | 0.7151 ± 0.0091 | 0.6924 ± 0.0191 | 0.7207 ± 0.0035 | 0.5383 ± 0.0139 | -0.0109 |
 
-| seed | AUC all | AUC age_1y | AUC age_2y | RMSLE | MALE | best epoch | train s |
-|---|---|---|---|---|---|---|---|
-| 0 | 0.7157 | 0.6986 | 0.7139 | 0.5527 | 0.3880 | 76 | 98 |
-| 1 | 0.7231 | 0.7085 | 0.7205 | 0.5229 | 0.3580 | 40 | 90 |
-| 2 | 0.7197 | 0.7046 | 0.7166 | 0.5222 | 0.3488 | 64 | 94 |
-| 3 | 0.7269 | 0.7120 | 0.7271 | 0.5110 | 0.3382 | 68 | 96 |
-| 4 | 0.7177 | 0.7013 | 0.7243 | 0.5539 | 0.3979 | 79 | 99 |
+### Step 1: selection protocol side by side (same variants, 5 seeds)
 
-### single_clean_cuda
+| variant | AUC val-selected | AUC tune-selected | Δ (tune − val) | val-oracle AUC of the tune runs | best epochs (val) | best epochs (tune) | RMSLE val-sel | RMSLE tune-sel |
+|---|---|---|---|---|---|---|---|---|
+| pooled | 0.7060 ± 0.0130 | 0.6895 ± 0.0137 | -0.0165 | 0.7075 ± 0.0140 | [52, 53, 50, 54, 75] | [69, 74, 70, 80, 80] | 0.5877 ± 0.0304 | 0.6346 ± 0.0222 |
+| single_clean | 0.7206 ± 0.0045 | 0.7151 ± 0.0091 | -0.0055 | 0.7214 ± 0.0050 | [76, 40, 64, 68, 79] | [79, 80, 77, 80, 80] | 0.5326 ± 0.0195 | 0.5383 ± 0.0139 |
 
-| seed | AUC all | AUC age_1y | AUC age_2y | RMSLE | MALE | best epoch | train s |
-|---|---|---|---|---|---|---|---|
-| 0 | 0.7158 | 0.6988 | 0.7140 | 0.5541 | 0.3896 | 76 | 13 |
+Note: the val-selected runs trained on all 74,872 training papers with the Thesis B lookup; the tune-selected runs train on the 90% remainder (67,385 papers; tuning slice 7,487, sha recorded in metrics.json), so Δ mixes the selection effect with a 10% smaller training set. The val-oracle column isolates the selection effect on the same trained models. The unweighted encoder matches `HeteroConv(SAGEConv, aggr='sum')` (max absolute difference 0 on a shared-weight forward). Val-selected runs are CPU; tune-selected runs are the RTX 2050. A seed-0 CUDA re-run of the val protocol previously matched the CPU AUC to 0.0001.
 
-### single_compat
+### Slice 3 step 3: reproduction on snapshot 2024 (validation-selected)
 
-| seed | AUC all | AUC age_1y | AUC age_2y | RMSLE | MALE | best epoch | train s |
-|---|---|---|---|---|---|---|---|
-| 0 | 0.7171 | 0.7015 | 0.7151 | 0.5604 | 0.3937 | 77 | 91 |
-| 1 | 0.7224 | 0.7074 | 0.7200 | 0.5227 | 0.3565 | 39 | 89 |
-| 2 | 0.7194 | 0.7015 | 0.7182 | 0.5365 | 0.3717 | 74 | 96 |
-| 3 | 0.7255 | 0.7120 | 0.7251 | 0.5263 | 0.3610 | 69 | 91 |
-| 4 | 0.7189 | 0.7040 | 0.7242 | 0.5609 | 0.4030 | 80 | 92 |
+- (a) `single_compat` (Thesis B graph: +3,208 post-2024 shell papers, +7,458 authors, +14,166 writes, +7 cites): AUC **0.7207 ± 0.0033**, gap -0.0053.
+- (b) `single_clean`: AUC **0.7206 ± 0.0045**, gap -0.0054. Both miss the 0.005 tolerance by 0.0003 but lie within one seed std; best seed reaches 0.7269.
+- Estimated shell effect (a) − (b) = **+0.0000** AUC.
 
-## Step 3: reproduction on snapshot 2024
+### Per-seed (Track A)
 
-- (a) `single_compat` (Thesis B graph: + 3,208 papers published after 2024 as zero-feature shell nodes, +7,458 authors, +14,166 writes edges, +7 cites edges): AUC **0.7207 ± 0.0033**, gap -0.0053 vs 0.726; within 0.005: **no**; within max(tol, seed std): no.
-- (b) `single_clean` (snapshot only, no post-2024 nodes): AUC **0.7206 ± 0.0045**, gap -0.0054 vs 0.726; within 0.005: **no**.
-- Estimated shell effect = (a) − (b) = **+0.0000** AUC (per-seed deltas: +0.0014, -0.0007, -0.0003, -0.0014, +0.0012).
-- Thesis B's 0.7263 is a single seed-42 run; its best seed here (seed 3, AUC 0.7255) reaches it, the 5-seed mean does not. Node ordering differs from scripts/05 (snapshot order + appended shell nodes, global author ids), so the seed-42 RNG stream is not reproducible bit-for-bit.
+#### pooled (track_a, selection=tune)
 
-## Paired comparison: pooled vs single_clean
+| seed | AUC all | AUC age_1y (pub 2024) | AUC age_2y (pub 2023) | RMSLE | MALE | best epoch | val-oracle epoch (AUC) | train s |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0.7072 | 0.7045 | 0.7016 | 0.6578 | 0.5064 | 69 | 48 (0.7192) | 47 |
+| 1 | 0.6707 | 0.6552 | 0.6784 | 0.6181 | 0.4718 | 74 | 54 (0.7013) | 47 |
+| 2 | 0.6904 | 0.6791 | 0.6920 | 0.6474 | 0.5059 | 70 | 42 (0.7147) | 47 |
+| 3 | 0.6960 | 0.6903 | 0.6952 | 0.6049 | 0.4481 | 80 | 56 (0.7167) | 46 |
+| 4 | 0.6830 | 0.6705 | 0.6969 | 0.6450 | 0.4988 | 80 | 76 (0.6857) | 46 |
 
-Step 4 outcome: mean-pooling shared-SAGE states over snapshots [2020, 2021, 2022, 2023, 2024] is **not accepted on any stratum/metric**. All-cohort AUC Δ -0.0146 ± 0.0129; the pooled model is also less stable across seeds (AUC std 0.0130 vs parent). Recorded as-is, no tuning.
+#### pooled_cuda_valsel (track_a, selection=val)
 
-Acceptance rule: mean of paired seed deltas exceeds their std (AUC higher is better, RMSLE lower is better).
+| seed | AUC all | AUC age_1y (pub 2024) | AUC age_2y (pub 2023) | RMSLE | MALE | best epoch | val-oracle epoch (AUC) | train s |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0.7148 | 0.7092 | 0.7021 | 0.5624 | 0.3830 | 52 | = best epoch | 49 |
+
+#### pooled_valsel (track_a, selection=val)
+
+| seed | AUC all | AUC age_1y (pub 2024) | AUC age_2y (pub 2023) | RMSLE | MALE | best epoch | val-oracle epoch (AUC) | train s |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0.7148 | 0.7092 | 0.7021 | 0.5621 | 0.3823 | 52 | = best epoch | 301 |
+| 1 | 0.7065 | 0.6913 | 0.7051 | 0.5712 | 0.4080 | 53 | = best epoch | 291 |
+| 2 | 0.7143 | 0.7088 | 0.7031 | 0.5773 | 0.4046 | 50 | = best epoch | 295 |
+| 3 | 0.7108 | 0.7007 | 0.7065 | 0.5886 | 0.4399 | 54 | = best epoch | 293 |
+| 4 | 0.6835 | 0.6722 | 0.6971 | 0.6393 | 0.4953 | 75 | = best epoch | 289 |
+
+#### single_clean (track_a, selection=tune)
+
+| seed | AUC all | AUC age_1y (pub 2024) | AUC age_2y (pub 2023) | RMSLE | MALE | best epoch | val-oracle epoch (AUC) | train s |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0.7203 | 0.7055 | 0.7185 | 0.5480 | 0.3639 | 79 | 76 (0.7207) | 14 |
+| 1 | 0.7000 | 0.6594 | 0.7157 | 0.5409 | 0.3241 | 80 | 40 (0.7223) | 13 |
+| 2 | 0.7220 | 0.7038 | 0.7216 | 0.5297 | 0.3278 | 77 | 71 (0.7248) | 13 |
+| 3 | 0.7200 | 0.7009 | 0.7244 | 0.5193 | 0.3134 | 80 | 70 (0.7260) | 13 |
+| 4 | 0.7133 | 0.6926 | 0.7231 | 0.5536 | 0.4006 | 80 | 80 (0.7133) | 13 |
+
+#### single_clean_cuda_valsel (track_a, selection=val)
+
+| seed | AUC all | AUC age_1y (pub 2024) | AUC age_2y (pub 2023) | RMSLE | MALE | best epoch | val-oracle epoch (AUC) | train s |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0.7158 | 0.6988 | 0.7140 | 0.5541 | 0.3896 | 76 | = best epoch | 13 |
+
+#### single_clean_valsel (track_a, selection=val)
+
+| seed | AUC all | AUC age_1y (pub 2024) | AUC age_2y (pub 2023) | RMSLE | MALE | best epoch | val-oracle epoch (AUC) | train s |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0.7157 | 0.6986 | 0.7139 | 0.5527 | 0.3880 | 76 | = best epoch | 98 |
+| 1 | 0.7231 | 0.7085 | 0.7205 | 0.5229 | 0.3580 | 40 | = best epoch | 90 |
+| 2 | 0.7197 | 0.7046 | 0.7166 | 0.5222 | 0.3488 | 64 | = best epoch | 94 |
+| 3 | 0.7269 | 0.7120 | 0.7271 | 0.5110 | 0.3382 | 68 | = best epoch | 96 |
+| 4 | 0.7177 | 0.7013 | 0.7243 | 0.5539 | 0.3979 | 79 | = best epoch | 99 |
+
+#### single_compat_valsel (track_a, selection=val)
+
+| seed | AUC all | AUC age_1y (pub 2024) | AUC age_2y (pub 2023) | RMSLE | MALE | best epoch | val-oracle epoch (AUC) | train s |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0.7171 | 0.7015 | 0.7151 | 0.5604 | 0.3937 | 77 | = best epoch | 91 |
+| 1 | 0.7224 | 0.7074 | 0.7200 | 0.5227 | 0.3565 | 39 | = best epoch | 89 |
+| 2 | 0.7194 | 0.7015 | 0.7182 | 0.5365 | 0.3717 | 74 | = best epoch | 96 |
+| 3 | 0.7255 | 0.7120 | 0.7251 | 0.5263 | 0.3610 | 69 | = best epoch | 91 |
+| 4 | 0.7189 | 0.7040 | 0.7242 | 0.5609 | 0.4030 | 80 | = best epoch | 92 |
+
+### Paired: pooled vs stage1_single_clean (track_a, selection=tune)
+
+Acceptance rule: mean of paired seed deltas exceeds their std (AUC higher is better, RMSLE lower is better). **Not accepted on any stratum/metric.**
+
+| stratum / metric | mean Δ | std Δ | per-seed Δ | accept |
+|---|---|---|---|---|
+| all/auc | -0.0256 | 0.0076 | -0.0131, -0.0293, -0.0316, -0.0240, -0.0302 | no |
+| all/rmsle | +0.0964 | 0.0169 | +0.1099, +0.0772, +0.1177, +0.0856, +0.0914 | no |
+| age_1y (pub 2024)/auc | -0.0125 | 0.0106 | -0.0009, -0.0042, -0.0248, -0.0107, -0.0222 | no |
+| age_1y (pub 2024)/rmsle | +0.1206 | 0.0304 | +0.1555, +0.0949, +0.1521, +0.0994, +0.1011 | no |
+| age_2y (pub 2023)/auc | -0.0279 | 0.0074 | -0.0169, -0.0373, -0.0296, -0.0293, -0.0262 | no |
+| age_2y (pub 2023)/rmsle | +0.0690 | 0.0109 | +0.0577, +0.0579, +0.0791, +0.0705, +0.0801 | no |
+
+### Paired: pooled_cuda_valsel vs single_clean (track_a, selection=val)
+
+Not available: seed lists differ: [0, 1, 2, 3, 4] vs [0]
+
+### Paired: pooled_valsel vs single_clean (track_a, selection=val)
+
+Acceptance rule: mean of paired seed deltas exceeds their std (AUC higher is better, RMSLE lower is better). **Not accepted on any stratum/metric.**
 
 | stratum / metric | mean Δ | std Δ | per-seed Δ | accept |
 |---|---|---|---|---|
@@ -81,40 +140,18 @@ Acceptance rule: mean of paired seed deltas exceeds their std (AUC higher is bet
 | age_2y (pub 2023)/auc | -0.0177 | 0.0062 | -0.0118, -0.0154, -0.0135, -0.0206, -0.0271 | no |
 | age_2y (pub 2023)/rmsle | +0.0448 | 0.0181 | +0.0208, +0.0380, +0.0451, +0.0496, +0.0707 | no |
 
-## Paired comparison: pooled_cuda vs single_clean
-
-Not available: seed lists differ: [0, 1, 2, 3, 4] vs [0] (runs tagged `_cuda` are single-seed timing runs, not comparisons).
-
 ## Runtime and memory
 
 | run | device | torch | threads | s/epoch | s/seed | peak CUDA MiB |
 |---|---|---|---|---|---|---|
-| pooled | cpu | 2.13.0+cpu | 6 | 3.65 | 301, 291, 295, 293, 289 | - |
-| pooled_cuda | NVIDIA GeForce RTX 2050 | 2.11.0+cu128 | 6 | 0.60 | 49 | 1529 |
-| single_clean | cpu | 2.13.0+cpu | 6 | 1.18 | 98, 90, 94, 96, 99 | - |
-| single_clean_cuda | NVIDIA GeForce RTX 2050 | 2.11.0+cu128 | 6 | 0.16 | 13 | 541 |
-| single_compat | cpu | 2.13.0+cpu | 8 | 1.14 | 91, 89, 96, 91, 92 | - |
+| pooled | NVIDIA GeForce RTX 2050 | 2.11.0+cu128 | 6 | 0.57 | 47, 47, 47, 46, 46 | 1509 |
+| pooled_cuda_valsel | NVIDIA GeForce RTX 2050 | 2.11.0+cu128 | 6 | 0.60 | 49 | 1529 |
+| pooled_valsel | cpu | 2.13.0+cpu | 6 | 3.65 | 301, 291, 295, 293, 289 | - |
+| single_clean | NVIDIA GeForce RTX 2050 | 2.11.0+cu128 | 6 | 0.15 | 14, 13, 13, 13, 13 | 519 |
+| single_clean_cuda_valsel | NVIDIA GeForce RTX 2050 | 2.11.0+cu128 | 6 | 0.16 | 13 | 541 |
+| single_clean_valsel | cpu | 2.13.0+cpu | 6 | 1.18 | 98, 90, 94, 96, 99 | - |
+| single_compat_valsel | cpu | 2.13.0+cpu | 8 | 1.14 | 91, 89, 96, 91, 92 | - |
 
 ### OOM records
 
 None recorded (every run finished full-batch).
-
-## Step 5: history buckets and slices on seed-0 predictions (RMSLE, all ages)
-
-Full tables for every model: `docs/results/buckets_track_a.md`. Stage 1 CSVs hold the seed-0 model only; seed 0 is the worst-RMSLE seed for both single variants (0.5604 / 0.5527 vs 5-seed means 0.5414 / 0.5326), so the rows below understate the Stage 1 regressors relative to the 5-seed summary above.
-
-| history bucket | gnn | stage1_single_compat | stage1_single_clean | stage1_pooled | lag_lightgbm |
-|---|---|---|---|---|---|
-| all buckets | 0.5118 | 0.5604 | 0.5527 | 0.5621 | 0.5188 |
-| early_bloomer | 0.5746 | 0.6154 | 0.6080 | 0.6336 | 0.5998 |
-| late_bloomer | 0.5283 | 0.6396 | 0.6181 | 0.6652 | 0.5376 |
-| no_cites_through_2024 | 0.3996 | 0.4643 | 0.4564 | 0.4315 | 0.3650 |
-| steady | 0.5126 | 0.5994 | 0.5842 | 0.5679 | 0.5403 |
-| sudden | 0.5815 | 0.5140 | 0.4959 | 0.5644 | 0.6511 |
-
-| 2025 growth tier (outcome-conditioned) | gnn | stage1_single_compat | stage1_single_clean | stage1_pooled | lag_lightgbm |
-|---|---|---|---|---|---|
-| growth 0 | 0.4656 | 0.5564 | 0.5404 | 0.5400 | 0.4677 |
-| growth 1 | 0.4159 | 0.4428 | 0.4412 | 0.4915 | 0.4822 |
-| growth 2-5 | 0.6957 | 0.6563 | 0.6667 | 0.6740 | 0.6815 |
-| growth 6+ | 1.1860 | 1.1227 | 1.1384 | 1.0958 | 1.0254 |

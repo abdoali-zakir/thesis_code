@@ -38,8 +38,13 @@ debug:
 # hidden 64, author_dim 32, Adam lr 1e-3, full-batch model(data) every epoch, loss = BCE(pos_weight)
 # + masked MSE on growth>0 train rows, best-val-AUC checkpoint restore, will_gain threshold from the
 # val F1 sweep (0.05..0.95). 80 epochs is what the shipped Thesis B checkpoint used (best epoch 51).
-# Checkpoint and threshold selection use the validation cohort, as in Thesis B; this is flagged in
-# every results file and is identical across the variants compared.
+#
+# Selection protocol (slice 4, step 1):
+#   selection: val   Thesis B: checkpoint = best validation-cohort AUC, threshold = validation F1 sweep.
+#                    Slice 3 results (models/cdchgn_style/stage1_*_valsel) used this.
+#   selection: tune  checkpoint and threshold chosen on a fixed 10% tuning slice carved out of the
+#                    cohort's training papers (cohorts.tune_fraction / tune_seed); the validation
+#                    cohort is scored once, after training. Default from slice 4 on.
 training:
   hidden: 64
   author_dim: 32
@@ -47,9 +52,28 @@ training:
   epochs: 80
   seeds: [0, 1, 2, 3, 4]
   device: auto                 # auto | cpu | cuda
+  selection: tune              # tune | val
   thesis_b_reference_auc: 0.726
   reproduction_tolerance: 0.005
   neighbour_sampling: false    # only after a recorded OOM (models/cdchgn_style/<variant>/oom.json)
+
+# Cohorts (scripts/temporal/cohorts.py). Id lists are a deterministic function of these seeds over
+# the sorted eligible paper ids; resolved lists are written to <dir> and hashed into metrics.json.
+cohorts:
+  dir: data/snapshots/cohorts
+  tune_fraction: 0.10
+  tune_seed: 20241
+  track_a: {}                  # snapshot masks: train pub <= T-2, val pub in {T-1, T}
+  track_a_mature:              # step 4: mature-cohort holdout, origin 2024, label 2025
+    holdout_pub_years: [2018, 2019, 2020, 2021]
+    holdout_fraction: 0.15
+    holdout_seed: 18212
+    # train = pub <= 2022 minus holdout (tuning slice carved from it); pub 2023/2024 papers unmasked
+
+# Stage 3 (step 5): cites edges weighted exp(-alpha * (T - citing paper year)) inside a weighted-mean
+# aggregation; alpha chosen on the tuning slice from the grid, parent single_clean.
+stage3:
+  alpha_grid: [0.1, 0.5, 1.0]
 
 variants:
   single_compat:               # (a) snapshot 2024 + Thesis B's 2025-published shell nodes and their author links
@@ -65,6 +89,42 @@ variants:
     shell_nodes: false
     model: pooled
     parent: single_clean
+  concat:                      # step 3, variant 1b: [h_T, mean of earlier-snapshot states, missing flag]
+    snapshots: [2020, 2021, 2022, 2023, 2024]
+    shell_nodes: false
+    model: concat
+    parent: single_clean
+  decay:                       # step 5, Stage 3 on snapshot 2024: exp(-alpha*age) weighted-mean cites aggregation
+    snapshots: [2024]
+    shell_nodes: false
+    model: single
+    cites_decay: true          # alpha fixed per run via --alpha (selection script picks it on the tuning slice)
+    parent: single_clean
+  # --- mature cohort (step 4) ------------------------------------------------------------------
+  single_clean_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: single
+    cohort: track_a_mature
+  pooled_mature:
+    snapshots: [2020, 2021, 2022, 2023, 2024]
+    shell_nodes: false
+    model: pooled
+    cohort: track_a_mature
+    parent: single_clean_mature
+  concat_mature:
+    snapshots: [2020, 2021, 2022, 2023, 2024]
+    shell_nodes: false
+    model: concat
+    cohort: track_a_mature
+    parent: single_clean_mature
+  decay_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: single
+    cites_decay: true
+    cohort: track_a_mature
+    parent: single_clean_mature
 
 output:
   dir: models/cdchgn_style     # <dir>/stage1_<variant>/{metrics.json, predictions.csv, seed0.pt, runtime.json}
