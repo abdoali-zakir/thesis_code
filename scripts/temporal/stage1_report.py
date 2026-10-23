@@ -204,6 +204,27 @@ def main() -> int:
             paired_section({"name": "lag_lightgbm_mature", "cohort": "track_a_mature", "selection": "n/a (no checkpoint)",
                             "metrics": {"paired_vs_parent": pv}}, L)
 
+    alpha_path = out_root / "stage3_alpha.json"
+    if alpha_path.is_file():
+        rec = json.loads(alpha_path.read_text(encoding="utf-8"))
+        grid = ", ".join(f"{r['alpha']} → tune AUC {r['mean_tune_auc']:.4f}" for r in sorted(rec["grid"], key=lambda r: r["alpha"]))
+        L += ["## Step 5: Stage 3, exp(-alpha * age) on snapshot-2024 cites edges", "",
+              "Age on a cites edge is T minus the citing paper's publication year. The snapshot stores reference edges, "
+              "not a separate citation-event year, so that publication year is the citer year. Author edges stay unweighted SAGE. "
+              f"Alpha was chosen from the tuning slice only ({grid}). Frozen alpha **{rec['chosen_alpha']}**. "
+              "Validation AUC was not an input to that choice.", ""]
+        for key, label in ((f"decay_alpha{rec['chosen_alpha']}", "Track A"),
+                           (f"decay_mature_alpha{rec['chosen_alpha']}", "mature cohort")):
+            run = by.get(key)
+            pv = (run or {}).get("metrics", {}).get("paired_vs_parent")
+            if not run or not pv or "error" in pv:
+                L += [f"- {label}: paired result not available.", ""]
+                continue
+            auc, rms = pv["all/auc"], pv["all/rmsle"]
+            L += [f"- {label}, paired against `{pv['parent']}`: AUC Δ {auc['mean_delta']:+.4f} ± {auc['std_delta']:.4f} "
+                  f"(accept={auc['accept']}), RMSLE Δ {rms['mean_delta']:+.4f} ± {rms['std_delta']:.4f} (accept={rms['accept']}). "
+                  "Primary metric is AUC, so the parent is kept.", ""]
+
     # ---------------- runtime / OOM
     L += ["## Runtime and memory", "", "| run | device | torch | threads | s/epoch | s/seed | peak CUDA MiB |", "|---|---|---|---|---|---|---|"]
     for r in runs:

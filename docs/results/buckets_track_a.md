@@ -787,3 +787,74 @@ Independent rule hits (a paper can satisfy several; the first in rule order wins
 
 Acceleration tercile edges (age 2): accel low: (-inf, 0.0], accel mid: (0.0, 2.0], accel high: (2.0, inf]
 
+
+## stage1_decay
+
+CSV `models/cdchgn_style/stage1_decay_alpha0.1/predictions_all_seeds.csv`, column `predicted_growth`.
+
+| age stratum | bucket | n | seeds | MAE | RMSLE | mean actual |
+|---|---|---:|---:|---:|---:|---:|
+| age_1y (pub 2024) | early_bloomer | 2702 | 5 | 0.9931 ± 0.0279 | 0.6582 ± 0.0209 | 1.118 |
+| age_1y (pub 2024) | late_bloomer | 91 | 5 | 0.6348 ± 0.0169 | 0.5462 ± 0.0146 | 0.593 |
+| age_1y (pub 2024) | sudden | 7 | 5 | 0.8607 ± 0.2064 | 0.4866 ± 0.0656 | 1.429 |
+| age_1y (pub 2024) | steady | 16 | 5 | 0.8610 ± 0.0963 | 0.6553 ± 0.0480 | 0.438 |
+| age_1y (pub 2024) | no_cites_through_2024 | 4081 | 5 | 0.2468 ± 0.0033 | 0.3662 ± 0.0019 | 0.243 |
+| age_1y (pub 2024) | all buckets | 6897 | 5 | 0.5464 ± 0.0110 | 0.5043 ± 0.0103 | 0.592 |
+| age_2y (pub 2023) | early_bloomer | 4908 | 5 | 0.8972 ± 0.0288 | 0.5876 ± 0.0164 | 1.004 |
+| age_2y (pub 2023) | late_bloomer | 0 | 0 | - | - | - |
+| age_2y (pub 2023) | sudden | 6 | 5 | 0.9886 ± 0.2920 | 0.7178 ± 0.1238 | 0.167 |
+| age_2y (pub 2023) | steady | 48 | 5 | 0.4490 ± 0.0546 | 0.4579 ± 0.0348 | 0.271 |
+| age_2y (pub 2023) | no_cites_through_2024 | 1026 | 5 | 0.2105 ± 0.0000 | 0.3298 ± 0.0000 | 0.211 |
+| age_2y (pub 2023) | all buckets | 5988 | 5 | 0.7761 ± 0.0237 | 0.5512 ± 0.0142 | 0.861 |
+| all ages | early_bloomer | 7610 | 5 | 0.9313 ± 0.0275 | 0.6136 ± 0.0175 | 1.044 |
+| all ages | late_bloomer | 91 | 5 | 0.6348 ± 0.0169 | 0.5462 ± 0.0146 | 0.593 |
+| all ages | sudden | 13 | 5 | 0.9198 ± 0.1727 | 0.6074 ± 0.0695 | 0.846 |
+| all ages | steady | 64 | 5 | 0.5520 ± 0.0637 | 0.5145 ± 0.0376 | 0.312 |
+| all ages | no_cites_through_2024 | 5107 | 5 | 0.2395 ± 0.0026 | 0.3592 ± 0.0015 | 0.237 |
+| all ages | all buckets | 12885 | 5 | 0.6531 ± 0.0164 | 0.5266 ± 0.0118 | 0.717 |
+
+Independent rule hits (a paper can satisfy several; the first in rule order wins):
+
+| age stratum | n | zero history | early | late | sudden | early and late |
+|---|---:|---:|---:|---:|---:|---:|
+| age_1y (pub 2024) | 6897 | 4081 | 2702 | 2793 | 12 | 2702 |
+| age_2y (pub 2023) | 5988 | 1026 | 4908 | 4908 | 115 | 4908 |
+
+**Actual 2025 growth tier (outcome-conditioned diagnostic)**
+
+| age stratum | slice | n | seeds | MAE | RMSLE | mean actual |
+|---|---|---:|---:|---:|---:|---:|
+| age_1y (pub 2024) | growth 0 | 4638 | 5 | 0.1028 ± 0.0247 | 0.2340 ± 0.0295 | 0.000 |
+| age_1y (pub 2024) | growth 1 | 1323 | 5 | 0.8621 ± 0.0361 | 0.6172 ± 0.0148 | 1.000 |
+| age_1y (pub 2024) | growth 2-5 | 876 | 5 | 1.9867 ± 0.0650 | 0.9929 ± 0.0350 | 2.586 |
+| age_1y (pub 2024) | growth 6+ | 60 | 5 | 6.8402 ± 0.0434 | 1.4635 ± 0.0473 | 8.283 |
+| age_2y (pub 2023) | growth 0 | 3276 | 5 | 0.4406 ± 0.0574 | 0.4906 ± 0.0311 | 0.000 |
+| age_2y (pub 2023) | growth 1 | 1499 | 5 | 0.7344 ± 0.0638 | 0.5111 ± 0.0286 | 1.000 |
+| age_2y (pub 2023) | growth 2-5 | 1131 | 5 | 1.4462 ± 0.0405 | 0.6951 ± 0.0378 | 2.655 |
+| age_2y (pub 2023) | growth 6+ | 82 | 5 | 5.6978 ± 0.0992 | 1.0414 ± 0.0240 | 7.976 |
+| all ages | growth 0 | 7914 | 5 | 0.2426 ± 0.0368 | 0.3631 ± 0.0279 | 0.000 |
+| all ages | growth 1 | 2822 | 5 | 0.7943 ± 0.0501 | 0.5634 ± 0.0206 | 1.000 |
+| all ages | growth 2-5 | 2007 | 5 | 1.6822 ± 0.0482 | 0.8382 ± 0.0347 | 2.625 |
+| all ages | growth 6+ | 142 | 5 | 6.1805 ± 0.0695 | 1.2375 ± 0.0319 | 8.106 |
+
+**Citations received in calendar 2024: zero vs non-zero**
+
+| age stratum | slice | n | seeds | MAE | RMSLE | mean actual |
+|---|---|---:|---:|---:|---:|---:|
+| age_1y (pub 2024) | cites_2024 = 0 | 4117 | 5 | 0.2483 ± 0.0035 | 0.3673 ± 0.0020 | 0.244 |
+| age_1y (pub 2024) | cites_2024 > 0 | 2780 | 5 | 0.9878 ± 0.0272 | 0.6565 ± 0.0203 | 1.108 |
+| age_2y (pub 2023) | cites_2024 = 0 | 1312 | 5 | 0.2536 ± 0.0082 | 0.3627 ± 0.0050 | 0.236 |
+| age_2y (pub 2023) | cites_2024 > 0 | 4676 | 5 | 0.9227 ± 0.0282 | 0.5934 ± 0.0162 | 1.036 |
+| all ages | cites_2024 = 0 | 5429 | 5 | 0.2496 ± 0.0034 | 0.3662 ± 0.0020 | 0.242 |
+| all ages | cites_2024 > 0 | 7456 | 5 | 0.9469 ± 0.0268 | 0.6177 ± 0.0173 | 1.063 |
+
+**Age-2 papers: acceleration tercile (cites 2024 minus cites 2023)**
+
+| age stratum | slice | n | seeds | MAE | RMSLE | mean actual |
+|---|---|---:|---:|---:|---:|---:|
+| age_2y (pub 2023) | accel low | 2049 | 5 | 0.4567 ± 0.0157 | 0.4624 ± 0.0093 | 0.418 |
+| age_2y (pub 2023) | accel mid | 1956 | 5 | 0.6647 ± 0.0366 | 0.5571 ± 0.0157 | 0.582 |
+| age_2y (pub 2023) | accel high | 1983 | 5 | 1.2160 ± 0.0234 | 0.6248 ± 0.0195 | 1.595 |
+
+Acceleration tercile edges (age 2): accel low: (-inf, 0.0], accel mid: (0.0, 2.0], accel high: (2.0, inf]
+

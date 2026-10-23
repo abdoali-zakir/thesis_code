@@ -73,6 +73,11 @@ EXTRA_TRACK_A_CSVS = {
     "stage1_pooled": (OUT_DIR / "stage1_pooled" / "predictions.csv", "predicted_growth"),
     "stage1_concat": (OUT_DIR / "stage1_concat" / "predictions.csv", "predicted_growth"),
 }
+# Stage 3 decay run chosen on the tuning slice (models/cdchgn_style/stage3_alpha.json).
+_alpha_path = OUT_DIR / "stage3_alpha.json"
+if _alpha_path.is_file():
+    _alpha = json.loads(_alpha_path.read_text(encoding="utf-8"))["chosen_alpha"]
+    EXTRA_TRACK_A_CSVS["stage1_decay"] = (OUT_DIR / f"stage1_decay_alpha{_alpha}" / "predictions.csv", "predicted_growth")
 
 
 def all_seeds_path(path: Path) -> Path:
