@@ -11,3 +11,4 @@ torch-geometric>=2.4
 # Thesis C (scripts/temporal, tests)
 pyyaml>=6.0
 pytest>=8.0
+sentence-transformers>=3.3  # tabular keyword probe only

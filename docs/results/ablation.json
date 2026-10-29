@@ -1712,13 +1712,149 @@
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
       },
       "status": "ran"
+    },
+    {
+      "stage": "keyword_k20",
+      "cohort": "track_a",
+      "parent": "lag_lightgbm",
+      "metric": "auc",
+      "mean_delta": 0.001104935286272779,
+      "std_delta": 0.00496970109883774,
+      "accepted": false,
+      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "auc_age_1y": {
+        "mean": 0.7145126646879018,
+        "std": 0.005919026538214136
+      },
+      "auc_age_2y": {
+        "mean": 0.739441952467395,
+        "std": 0.0015852195371176658
+      },
+      "auc_by_stratum": {
+        "all": {
+          "mean": 0.7341164704235794,
+          "std": 0.003146619787080656
+        },
+        "age_1y (pub 2024)": {
+          "mean": 0.7145126646879018,
+          "std": 0.005919026538214136
+        },
+        "age_2y (pub 2023)": {
+          "mean": 0.739441952467395,
+          "std": 0.0015852195371176658
+        }
+      },
+      "status": "ran"
+    },
+    {
+      "stage": "keyword_k50",
+      "cohort": "track_a",
+      "parent": "lag_lightgbm",
+      "metric": "auc",
+      "mean_delta": 0.002495850713008374,
+      "std_delta": 0.0033264759996311944,
+      "accepted": false,
+      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "auc_age_1y": {
+        "mean": 0.7217222910380423,
+        "std": 0.0076162778398497395
+      },
+      "auc_age_2y": {
+        "mean": 0.7381216661083918,
+        "std": 0.001981782362918571
+      },
+      "auc_by_stratum": {
+        "all": {
+          "mean": 0.7355073858503149,
+          "std": 0.002467538198492842
+        },
+        "age_1y (pub 2024)": {
+          "mean": 0.7217222910380423,
+          "std": 0.0076162778398497395
+        },
+        "age_2y (pub 2023)": {
+          "mean": 0.7381216661083918,
+          "std": 0.001981782362918571
+        }
+      },
+      "status": "ran"
+    },
+    {
+      "stage": "keyword_k20",
+      "cohort": "track_a_mature",
+      "parent": "lag_lightgbm",
+      "metric": "auc",
+      "mean_delta": 0.0006161801225383013,
+      "std_delta": 0.0028056739520308763,
+      "accepted": false,
+      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "auc_age_1y": null,
+      "auc_age_2y": null,
+      "auc_by_stratum": {
+        "all": {
+          "mean": 0.7914924117721542,
+          "std": 0.0024903931994697346
+        },
+        "pub 2018": {
+          "mean": 0.804996445432837,
+          "std": 0.004815346613868331
+        },
+        "pub 2019": {
+          "mean": 0.8063490827949457,
+          "std": 0.004092822748370831
+        },
+        "pub 2020": {
+          "mean": 0.7826607669616519,
+          "std": 0.0022479777213913242
+        },
+        "pub 2021": {
+          "mean": 0.7575557504384867,
+          "std": 0.002533980577064119
+        }
+      },
+      "status": "ran"
+    },
+    {
+      "stage": "keyword_k50",
+      "cohort": "track_a_mature",
+      "parent": "lag_lightgbm",
+      "metric": "auc",
+      "mean_delta": -0.0012087156733793457,
+      "std_delta": 0.0009360953954964512,
+      "accepted": false,
+      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "auc_age_1y": null,
+      "auc_age_2y": null,
+      "auc_by_stratum": {
+        "all": {
+          "mean": 0.7896675159762365,
+          "std": 0.0002966259761283575
+        },
+        "pub 2018": {
+          "mean": 0.7997812574053482,
+          "std": 0.0012749336073814015
+        },
+        "pub 2019": {
+          "mean": 0.8107859162969305,
+          "std": 0.0027922377592977292
+        },
+        "pub 2020": {
+          "mean": 0.7786194690265488,
+          "std": 0.0024480083280964673
+        },
+        "pub 2021": {
+          "mean": 0.753548609371085,
+          "std": 0.0018142097298140946
+        }
+      },
+      "status": "ran"
     }
   ],
   "descoped": [
     {
       "stage": "keyword clustering",
       "status": "descoped",
-      "reason": "Plan: starts only after a recorded Stage 3 AUC lift. Stage 3 AUC was not accepted (+0.0097 \u00b1 0.0130 on Track A). A 3-hour tabular probe is a separate step and replaces this row only if it finishes."
+      "reason": "The keyword-clustering stage stays descoped: the plan starts it only after a recorded Stage 3 AUC lift, and that lift was not accepted. A separate 3-hour tabular probe (MiniLM embeddings, KMeans k=20 and k=50, added to lag LightGBM) did run; see the keyword_k20 and keyword_k50 rows."
     },
     {
       "stage": "recency attention",

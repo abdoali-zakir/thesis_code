@@ -78,9 +78,16 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 
 ## Descoped
 
-- **keyword clustering.** Plan: starts only after a recorded Stage 3 AUC lift. Stage 3 AUC was not accepted (+0.0097 ± 0.0130 on Track A). A 3-hour tabular probe is a separate step and replaces this row only if it finishes.
+- **keyword clustering.** The stage stays descoped: the plan starts it only after a recorded Stage 3 AUC lift, and that lift was not accepted. The time-boxed tabular probe below did run and was not accepted on AUC.
 
 - **recency attention.** GATv2 or TransformerConv on citation age. The plan runs it only after the weighted-mean Stage 3 (stage3_recency, alpha 0.1) shows a paired AUC lift. That lift was not accepted.
 
 - **five-horizon head.** Stage 4 stretch: five outputs at origin 2019 for papers published 2018-2019. On the cut list, and 10-23 Nov is unused, so it is not carried into the report window.
+
+## Keyword probe (tabular, added to lag LightGBM)
+
+- track_a k=20: AUC 0.7341 ± 0.0031, RMSLE 0.5165 ± 0.0021, vs lag +0.0011 ± 0.0050 (not accepted)
+- track_a k=50: AUC 0.7355 ± 0.0025, RMSLE 0.5182 ± 0.0024, vs lag +0.0025 ± 0.0033 (not accepted)
+- track_a_mature k=20: AUC 0.7915 ± 0.0025, RMSLE 0.5336 ± 0.0009, vs lag +0.0006 ± 0.0028 (not accepted)
+- track_a_mature k=50: AUC 0.7897 ± 0.0003, RMSLE 0.5351 ± 0.0021, vs lag -0.0012 ± 0.0009 (not accepted)
 
