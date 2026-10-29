@@ -1,0 +1,331 @@
+#!/usr/bin/env python3
+"""Headline table and ablation record for the CDCHGN-style runs.
+
+Reads trainer metrics (5-seed mean, std, paired acceptance) and the Thesis B CSVs.
+Adds a paired-bootstrap 95% CI on seed-0 probabilities for the main comparisons.
+
+Writes models/cdchgn_style/ablation.json (gitignored with the rest of models/) and a
+tracked copy at docs/results/ablation.json so the demo page has static data, plus
+docs/results/headline.md.
+
+    ./venv/bin/python scripts/temporal/headline.py
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from sklearn.metrics import roc_auc_score
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(ROOT))
+
+from scripts.temporal.metrics import root_mean_squared_log_error  # noqa: E402
+from scripts.temporal.paired_bootstrap import fast_auc  # noqa: E402
+from scripts.temporal.train import paired  # noqa: E402
+
+OUT_JSON = ROOT / "models" / "cdchgn_style" / "ablation.json"
+OUT_JSON_TRACKED = ROOT / "docs" / "results" / "ablation.json"
+OUT_MD = ROOT / "docs" / "results" / "headline.md"
+STYLE = ROOT / "models" / "cdchgn_style"
+N_BOOT = 2000
+BOOT_SEED = 0
+
+# id, metrics path or None, csv, prob column, growth column, stage2a variant or ""
+TRACK_A = [
+    ("baseline_stageBC", None, ROOT / "models" / "predictions_vs_actual.csv", "predicted_prob_stageB", "predicted_growth_stageC", ""),
+    ("gnn", None, ROOT / "models" / "gnn_predictions_vs_actual.csv", "predicted_prob_gnn", "predicted_growth_gnn", ""),
+    ("lag_lightgbm", STYLE / "lag_lightgbm_metrics.json", STYLE / "lag_lightgbm_predictions.csv", "predicted_prob_lag", "predicted_growth_lag", ""),
+    ("stage1_single_clean", STYLE / "stage1_single_clean" / "metrics.json", STYLE / "stage1_single_clean" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("stage1_pooled", STYLE / "stage1_pooled" / "metrics.json", STYLE / "stage1_pooled" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("stage1_concat", STYLE / "stage1_concat" / "metrics.json", STYLE / "stage1_concat" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("stage3_recency", STYLE / "stage1_decay_alpha0.1" / "metrics.json", STYLE / "stage1_decay_alpha0.1" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("gcn", STYLE / "stage1_gcn" / "metrics.json", STYLE / "stage1_gcn" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("stage2a_degree", STYLE / "stage2a_probe_metrics.json", STYLE / "stage2a_probe_degree_predictions.csv", "predicted_prob", "predicted_growth", "degree"),
+]
+MATURE = [
+    ("lag_lightgbm", STYLE / "lag_lightgbm_mature_metrics.json", STYLE / "lag_lightgbm_mature_predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("stage1_single_clean", STYLE / "stage1_single_clean_mature" / "metrics.json", STYLE / "stage1_single_clean_mature" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("stage1_pooled", STYLE / "stage1_pooled_mature" / "metrics.json", STYLE / "stage1_pooled_mature" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("stage1_concat", STYLE / "stage1_concat_mature" / "metrics.json", STYLE / "stage1_concat_mature" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("stage3_recency", STYLE / "stage1_decay_mature_alpha0.1" / "metrics.json", STYLE / "stage1_decay_mature_alpha0.1" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("gcn", STYLE / "stage1_gcn_mature" / "metrics.json", STYLE / "stage1_gcn_mature" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+]
+PAIRS = {
+    "track_a": [
+        ("lag_lightgbm", "gnn"),
+        ("lag_lightgbm", "baseline_stageBC"),
+        ("stage1_single_clean", "gnn"),
+        ("stage1_pooled", "stage1_single_clean"),
+        ("stage1_concat", "stage1_single_clean"),
+        ("stage3_recency", "stage1_single_clean"),
+        ("gcn", "stage1_single_clean"),
+        ("stage2a_degree", "lag_lightgbm"),
+    ],
+    "track_a_mature": [
+        ("lag_lightgbm", "stage1_single_clean"),
+        ("stage1_pooled", "stage1_single_clean"),
+        ("stage1_concat", "stage1_single_clean"),
+        ("stage3_recency", "stage1_single_clean"),
+        ("gcn", "stage1_single_clean"),
+    ],
+}
+AGE = {"age_1y (pub 2024)": 0, "age_2y (pub 2023)": 1}
+
+
+def _ms(block: dict, metric: str) -> dict:
+    m = block[metric]
+    if isinstance(m, dict):
+        return {"mean": float(m["mean"]), "std": float(m["std"])}
+    return {"mean": float(m), "std": 0.0}
+
+
+def from_metrics(path: Path, variant: str) -> dict:
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if variant:
+        summary = raw["results"][variant]["summary"]
+        seeds = raw["seeds"]
+        cells = dict(raw["paired_vs_parent"][variant])
+        cells["parent"] = "lag_lightgbm"
+        per_seed = raw["results"][variant]["per_seed"]
+    else:
+        summary = raw["summary"]
+        seeds = raw.get("seeds", [0])
+        cells = raw.get("paired_vs_parent")
+        per_seed = raw.get("per_seed")
+    strata = {}
+    for name, block in summary.items():
+        if isinstance(block, dict) and "auc" in block:
+            strata[name] = {"auc": _ms(block, "auc"), "rmsle": _ms(block, "rmsle")}
+    return {"n_seeds": len(seeds) if isinstance(seeds, list) else 1, "strata": strata, "paired": cells, "per_seed": per_seed}
+
+
+def from_csv(path: Path, prob: str, growth: str) -> dict:
+    df = pd.read_csv(path)
+    y = df["actual_growth"].to_numpy(dtype=float)
+    p = df[prob].to_numpy(dtype=float)
+    g = np.clip(df[growth].to_numpy(dtype=float), 0, None)
+    ages = df["paper_age_years"].to_numpy(dtype=int)
+    yb = (y > 0).astype(int)
+
+    def one(mask):
+        return {
+            "auc": {"mean": float(roc_auc_score(yb[mask], p[mask])), "std": 0.0},
+            "rmsle": {"mean": float(root_mean_squared_log_error(g[mask], y[mask])), "std": 0.0},
+        }
+
+    strata = {"all": one(np.ones(len(df), dtype=bool))}
+    for lab, age in AGE.items():
+        m = ages == age
+        if m.any() and yb[m].min() != yb[m].max():
+            strata[lab] = one(m)
+    return {"n_seeds": 1, "strata": strata, "paired": None, "per_seed": None}
+
+
+def load_cohort(rows: list, cohort: str) -> dict:
+    out = {}
+    for mid, metrics, csv, prob, growth, variant in rows:
+        if not csv.is_file():
+            print(f"  skip {cohort}/{mid}: missing {csv.name}")
+            continue
+        if metrics and metrics.is_file():
+            rec = from_metrics(metrics, variant)
+        else:
+            rec = from_csv(csv, prob, growth)
+        rec["cohort"] = cohort
+        rec["csv"] = str(csv.relative_to(ROOT))
+        rec["prob_col"] = prob
+        out[mid] = rec
+    return out
+
+
+def bootstrap_pairs(models: dict, pairs: list[tuple[str, str]], cohort: str) -> dict:
+    frames = {}
+    for mid in {m for pair in pairs for m in pair}:
+        if mid not in models:
+            continue
+        df = pd.read_csv(ROOT / models[mid]["csv"], usecols=["paper_id", "actual_growth", "paper_age_years", models[mid]["prob_col"]])
+        frames[mid] = df.rename(columns={models[mid]["prob_col"]: "prob"})
+    out = {}
+    rng = np.random.default_rng(BOOT_SEED)
+    for child, parent in pairs:
+        if child not in frames or parent not in frames:
+            continue
+        merged = frames[child].merge(frames[parent], on="paper_id", suffixes=("_c", "_p"))
+        y = (merged["actual_growth_c"].to_numpy() > 0).astype(int)
+        sc = merged["prob_c"].to_numpy(dtype=float)
+        sp = merged["prob_p"].to_numpy(dtype=float)
+        ages = merged["paper_age_years_c"].to_numpy(dtype=int)
+        strata = {"all": np.ones(len(merged), dtype=bool)}
+        if cohort == "track_a":
+            for lab, age in AGE.items():
+                strata[lab] = ages == age
+        else:
+            for age in sorted({int(a) for a in ages.tolist()}):
+                strata[f"pub {2024 - age}"] = ages == age
+        cell = {}
+        for lab, mask in strata.items():
+            idx_pool = np.where(mask)[0]
+            if len(idx_pool) < 20 or int(y[mask].min()) == int(y[mask].max()):
+                continue
+            point = float(roc_auc_score(y[mask], sc[mask]) - roc_auc_score(y[mask], sp[mask]))
+            diffs = np.empty(N_BOOT)
+            for b in range(N_BOOT):
+                idx = rng.choice(idx_pool, size=len(idx_pool), replace=True)
+                diffs[b] = fast_auc(y[idx], sc[idx]) - fast_auc(y[idx], sp[idx])
+            cell[lab] = {
+                "delta_auc": point,
+                "boot_se": float(np.std(diffs, ddof=1)),
+                "ci95": [float(np.percentile(diffs, 2.5)), float(np.percentile(diffs, 97.5))],
+                "n_boot": N_BOOT,
+                "note": "seed-0 or the single shipped run; resamples papers, not training seeds",
+            }
+        out[f"{child} - {parent}"] = cell
+        print(f"  boot {cohort} {child} - {parent}: {cell['all']['delta_auc']:+.4f} {cell['all']['ci95']}")
+    return out
+
+
+def five_seed_pair(child: dict, parent: dict, parent_id: str) -> dict | None:
+    stored = child.get("paired")
+    if isinstance(stored, dict) and "all/auc" in stored:
+        parent_name = stored.get("parent") or parent_id
+        if parent_id in str(parent_name):
+            return stored
+    if child.get("per_seed") and parent.get("per_seed"):
+        cells = paired(child["per_seed"], parent["per_seed"])
+        cells["parent"] = parent_id
+        return cells
+    return None
+
+
+def fmt(ms: dict) -> str:
+    if ms["std"] == 0:
+        return f"{ms['mean']:.4f}"
+    return f"{ms['mean']:.4f} ± {ms['std']:.4f}"
+
+
+def main() -> int:
+    print("Loading Track A")
+    track_a = load_cohort(TRACK_A, "track_a")
+    print("Loading mature")
+    mature = load_cohort(MATURE, "track_a_mature")
+    print(f"Bootstrap, {N_BOOT} resamples")
+    boot = {
+        "track_a": bootstrap_pairs(track_a, PAIRS["track_a"], "track_a"),
+        "track_a_mature": bootstrap_pairs(mature, PAIRS["track_a_mature"], "track_a_mature"),
+    }
+    cohorts = {"track_a": track_a, "track_a_mature": mature}
+    rows = []
+    for cohort, models in cohorts.items():
+        for child_id, parent_id in PAIRS[cohort]:
+            child = models.get(child_id)
+            parent = models.get(parent_id)
+            if not child:
+                continue
+            rec = five_seed_pair(child, parent or {}, parent_id) if parent else None
+            b_all = boot[cohort].get(f"{child_id} - {parent_id}", {}).get("all")
+            age1 = (child["strata"].get("age_1y (pub 2024)") or {}).get("auc")
+            age2 = (child["strata"].get("age_2y (pub 2023)") or {}).get("auc")
+            if rec is None:
+                rows.append({
+                    "stage": child_id, "cohort": cohort, "parent": parent_id, "metric": "auc",
+                    "mean_delta": None if not b_all else b_all["delta_auc"], "std_delta": None,
+                    "accepted": None,
+                    "acceptance": "Thesis B is one shipped run, so this row is the seed-0 bootstrap, not the five-seed test.",
+                    "auc_age_1y": age1, "auc_age_2y": age2, "bootstrap_all": b_all, "status": "ran",
+                })
+                continue
+            cell = rec["all/auc"]
+            rows.append({
+                "stage": child_id, "cohort": cohort, "parent": rec.get("parent") or parent_id,
+                "metric": "auc", "mean_delta": cell["mean_delta"], "std_delta": cell["std_delta"],
+                "accepted": cell["accept"],
+                "acceptance": "mean of the five paired seed deltas exceeds their std",
+                "auc_age_1y": age1, "auc_age_2y": age2,
+                "auc_by_stratum": {k: v["auc"] for k, v in child["strata"].items()},
+                "bootstrap_all": b_all, "status": "ran",
+            })
+
+    descoped = [
+        {"stage": "keyword clustering", "status": "descoped",
+         "reason": "Plan: starts only after a recorded Stage 3 AUC lift. Stage 3 AUC was not accepted (+0.0097 ± 0.0130 on Track A). A 3-hour tabular probe is a separate step and replaces this row only if it finishes."},
+        {"stage": "recency attention", "status": "descoped",
+         "reason": "GATv2 or TransformerConv on citation age. The plan runs it only after the weighted-mean Stage 3 (stage3_recency, alpha 0.1) shows a paired AUC lift. That lift was not accepted."},
+        {"stage": "five-horizon head", "status": "descoped",
+         "reason": "Stage 4 stretch: five outputs at origin 2019 for papers published 2018-2019. On the cut list, and 10-23 Nov is unused, so it is not carried into the report window."},
+    ]
+    payload = {
+        "primary_metric": "auc",
+        "seeds": [0, 1, 2, 3, 4],
+        "bootstrap": {"n": N_BOOT, "seed": BOOT_SEED, "what": "paper resample of seed-0 or single-run probabilities"},
+        "models": {c: {k: {"n_seeds": v["n_seeds"], "strata": v["strata"]} for k, v in models.items()} for c, models in cohorts.items()},
+        "bootstrap_comparisons": boot,
+        "rows": rows,
+        "descoped": descoped,
+        "note": "CDCHGN-style reimplementation on DBLP V18. Not a reproduction of the CDCHGN paper, and not scored on APS or AMiner.",
+    }
+    text = json.dumps(payload, indent=2)
+    OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
+    OUT_JSON.write_text(text, encoding="utf-8")
+    OUT_JSON_TRACKED.write_text(text, encoding="utf-8")
+
+    def table(models: dict, mature_cohort: bool) -> list[str]:
+        if mature_cohort:
+            lines = ["| model | seeds | AUC all | RMSLE all | AUC by publication year |", "|---|---:|---|---|---|"]
+        else:
+            lines = ["| model | seeds | AUC all | RMSLE all | AUC age 1 | AUC age 2 |", "|---|---:|---|---|---|---|"]
+        for mid, rec in models.items():
+            s = rec["strata"]
+            if mature_cohort:
+                extra = ", ".join(f"{k} {fmt(v['auc'])}" for k, v in s.items() if k != "all")
+                lines.append(f"| {mid} | {rec['n_seeds']} | {fmt(s['all']['auc'])} | {fmt(s['all']['rmsle'])} | {extra} |")
+            else:
+                a1 = fmt(s["age_1y (pub 2024)"]["auc"]) if "age_1y (pub 2024)" in s else ""
+                a2 = fmt(s["age_2y (pub 2023)"]["auc"]) if "age_2y (pub 2023)" in s else ""
+                lines.append(f"| {mid} | {rec['n_seeds']} | {fmt(s['all']['auc'])} | {fmt(s['all']['rmsle'])} | {a1} | {a2} |")
+        return lines
+
+    lines = [
+        "# Headline results (CDCHGN-style, DBLP V18)", "",
+        "Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every other model is mean ± std over seeds 0–4. "
+        "GNN checkpoints use the fixed 10% tuning slice. Primary metric is AUC. "
+        "The bootstrap interval resamples validation papers of the seed-0 (or only) run. It is not the five-seed acceptance test.",
+        "",
+        "## Track A (val = papers published 2023–2024, label = citations in 2025)", "",
+    ]
+    lines += table(track_a, False)
+    lines += ["", "## Mature holdout (15% of papers published 2018–2021)", ""]
+    lines += table(mature, True)
+    lines += ["", "## Paired bootstrap 95% CI, seed-0 AUC difference", "",
+              "| cohort | comparison | stratum | delta AUC | 95% CI |", "|---|---|---|---:|---|"]
+    for cohort, pairs in boot.items():
+        for name, cells in pairs.items():
+            for lab, cell in cells.items():
+                if lab != "all" and cohort != "track_a":
+                    continue
+                lo, hi = cell["ci95"]
+                lines.append(f"| {cohort} | {name} | {lab} | {cell['delta_auc']:+.4f} | [{lo:+.4f}, {hi:+.4f}] |")
+    lines += ["", "## Five-seed paired tests (accept if mean delta exceeds std)", "",
+              "| cohort | stage | parent | AUC delta | accepted |", "|---|---|---|---|---|"]
+    for row in rows:
+        if row["std_delta"] is None:
+            continue
+        lines.append(
+            f"| {row['cohort']} | {row['stage']} | {row['parent']} | {row['mean_delta']:+.4f} ± {row['std_delta']:.4f} | {'yes' if row['accepted'] else 'no'} |"
+        )
+    lines += ["", "## Descoped", ""]
+    for d in descoped:
+        lines += [f"- **{d['stage']}.** {d['reason']}", ""]
+    OUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"Wrote {OUT_JSON}")
+    print(f"Wrote {OUT_JSON_TRACKED}")
+    print(f"Wrote {OUT_MD}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
