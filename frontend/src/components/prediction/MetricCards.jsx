@@ -42,10 +42,11 @@ const fmt = (n, digits = 3) =>
  *     classifier_auc?: number,
  *     classifier_f1?: number,
  *   },
- *   modelLabel: string
+ *   modelLabel: string,
+ *   detail?: string,
  * }} props
  */
-export const MetricCards = ({ metrics, modelLabel }) => {
+export const MetricCards = ({ metrics, modelLabel, detail }) => {
     return (
         <div className="space-y-2">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border border border-border rounded-md overflow-hidden">
@@ -79,6 +80,7 @@ export const MetricCards = ({ metrics, modelLabel }) => {
                 <span data-testid={PREDICTION.metricValidation}>
                     Validation set {Number(metrics.n || 0).toLocaleString("en-US")} papers
                 </span>
+                {detail ? <span>{detail}</span> : null}
             </div>
         </div>
     );

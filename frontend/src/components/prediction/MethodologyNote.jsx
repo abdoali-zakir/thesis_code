@@ -11,7 +11,7 @@ const methodologyNote = {
     text: "Genuine time-holdout evaluation: all features (paper age, venue, author counts, true citation timeline through 2024) are known as of 2024-12-31. Models predict citation growth accrued during 2025. Train years ≤ 2022; validation years 2023–2024. GraphSAGE trains up to 80 epochs and restores the best validation-AUC checkpoint; baseline Stage B/C uses 200 estimators. KPI cards (AUC / F1 / MAE) use the full validation set; the scatter plot and table show a mixed sample (~70% lowest error, ~30% highest error) for readability.",
 };
 
-export const MethodologyNote = () => {
+export const MethodologyNote = ({ model }) => {
     const [open, setOpen] = useState(false);
 
     return (
@@ -53,6 +53,14 @@ export const MethodologyNote = () => {
                     <p className="text-sm text-foreground/90 leading-relaxed">
                         {methodologyNote.text}
                     </p>
+                    {model ? (
+                        <p className="text-sm text-foreground/90 leading-relaxed">
+                            These extra models are CDCHGN-style reimplementations
+                            on this DBLP subset, not a reproduction of CDCHGN.{" "}
+                            {model.label} uses {model.cohort}. Protocol:{" "}
+                            {model.protocol}.
+                        </p>
+                    ) : null}
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-px border border-border rounded-md overflow-hidden bg-border">
                         <MethodBox

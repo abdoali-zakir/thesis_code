@@ -17,6 +17,21 @@ import { useApi } from "@/hooks/useApi";
 export default function CitationGrowthPrediction() {
     const [model, setModel] = useState("gnn");
     const [yearRange, setYearRange] = useState([2018, 2025]);
+    const { data: catalog } = useApi(async () => api.listModels(), []);
+    const extraModels = useMemo(
+        () =>
+            (catalog || [])
+                .filter((m) => m.id !== "baseline_stageBC" && m.id !== "gnn")
+                .map((m) => ({
+                    key: m.id,
+                    label: m.label,
+                    shortLabel: m.short_label || m.label,
+                    description: m.note || m.label,
+                    cohort: m.cohort || "",
+                    protocol: m.protocol || "",
+                })),
+        [catalog],
+    );
 
     const { data, loading, error } = useApi(async (signal) => {
         const [metricsRaw, predsRaw] = await Promise.all([
@@ -30,9 +45,12 @@ export default function CitationGrowthPrediction() {
     }, [model]);
 
     const modelMeta = useMemo(
-        () => MODEL_OPTIONS.find((m) => m.key === model),
-        [model],
+        () =>
+            MODEL_OPTIONS.find((m) => m.key === model) ||
+            extraModels.find((m) => m.key === model),
+        [model, extraModels],
     );
+    const isExtra = model !== "rf" && model !== "gnn";
 
     const availableYearBounds = useMemo(() => {
         const pts = data?.points || [];
@@ -60,7 +78,11 @@ export default function CitationGrowthPrediction() {
                         (inductive GNN over the DBLP citation graph).
                     </p>
                 </div>
-                <ModelToggle value={model} onChange={setModel} />
+                <ModelToggle
+                    value={model}
+                    onChange={setModel}
+                    extraModels={extraModels}
+                />
             </div>
 
             {/* Model description strip */}
@@ -71,7 +93,11 @@ export default function CitationGrowthPrediction() {
                         background: "hsl(var(--teal-muted))",
                     }}
                 >
-                    {model === "rf" ? "MODEL · RF" : "MODEL · GNN"}
+                    {model === "rf"
+                        ? "MODEL · RF"
+                        : model === "gnn"
+                          ? "MODEL · GNN"
+                          : "CDCHGN-STYLE"}
                 </span>
                 <p className="text-sm text-foreground/90 leading-relaxed">
                     {modelMeta?.description}
@@ -92,6 +118,11 @@ export default function CitationGrowthPrediction() {
                         <MetricCards
                             metrics={data.metrics}
                             modelLabel={modelMeta?.label ?? ""}
+                            detail={
+                                isExtra && modelMeta
+                                    ? `${modelMeta.cohort}. ${modelMeta.protocol}`
+                                    : undefined
+                            }
                         />
                     )}
 
@@ -110,7 +141,7 @@ export default function CitationGrowthPrediction() {
                     )}
 
                     {/* Methodology */}
-                    <MethodologyNote />
+                    <MethodologyNote model={isExtra ? modelMeta : null} />
 
                     {/* Table */}
                     {loading || !data ? (
