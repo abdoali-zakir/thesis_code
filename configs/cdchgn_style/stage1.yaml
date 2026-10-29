@@ -118,6 +118,17 @@ variants:
     model: concat
     cohort: track_a_mature
     parent: single_clean_mature
+  gcn:                         # CORE week 2: 2-layer GCN on the snapshot-2024 paper-paper cites graph
+    snapshots: [2024]
+    shell_nodes: false
+    model: gcn
+    parent: single_clean
+  gcn_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: gcn
+    cohort: track_a_mature
+    parent: single_clean_mature
   decay_mature:
     snapshots: [2024]
     shell_nodes: false

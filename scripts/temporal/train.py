@@ -46,7 +46,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.temporal import cohorts  # noqa: E402
 from scripts.temporal import snapshots as snap  # noqa: E402
 from scripts.temporal.metrics import mean_absolute_log_error, root_mean_squared_log_error  # noqa: E402
-from scripts.temporal.models import CITES, ConcatPooledSAGE, PooledHeteroSAGE, SingleSnapshotSAGE  # noqa: E402
+from scripts.temporal.models import CITES, ConcatPooledSAGE, PaperGCN, PooledHeteroSAGE, SingleSnapshotSAGE  # noqa: E402
 
 AGE_LABEL = {0: "age_1y (pub 2024)", 1: "age_2y (pub 2023)"}   # Track A labels, kept for buckets.py
 
@@ -137,6 +137,8 @@ def build_model(vcfg: dict, tcfg: dict, in_dim: int, n_auth: int, n_pap: int) ->
         return PooledHeteroSAGE(in_dim, n_auth, n_pap, tcfg["hidden"], tcfg["author_dim"])
     if kind == "concat":
         return ConcatPooledSAGE(in_dim, n_auth, n_pap, tcfg["hidden"], tcfg["author_dim"])
+    if kind == "gcn":
+        return PaperGCN(in_dim, tcfg["hidden"])
     raise ValueError(kind)
 
 

@@ -18,7 +18,7 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 from torch_geometric.data import HeteroData
-from torch_geometric.nn import SAGEConv
+from torch_geometric.nn import GCNConv, SAGEConv
 from torch_geometric.utils import scatter
 
 CITES = ("paper", "cites", "paper")
@@ -97,6 +97,26 @@ class TwoStageHeads(nn.Module):
 
     def forward(self, h: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
         return self.cls_head(h).squeeze(-1), self.reg_head(h).squeeze(-1)
+
+
+class PaperGCN(nn.Module):
+    """
+    2-layer GCN on the paper-paper cites graph only (no author nodes). GCNConv adds self-loops and
+    uses the symmetric normalised adjacency. Same two-stage heads as the SAGE models.
+    """
+
+    def __init__(self, paper_in_dim: int, hidden: int = 64):
+        super().__init__()
+        self.conv1 = GCNConv(paper_in_dim, hidden)
+        self.conv2 = GCNConv(hidden, hidden)
+        self.heads = TwoStageHeads(hidden)
+
+    def forward(self, snapshots: list[HeteroData]) -> tuple[torch.Tensor, torch.Tensor]:
+        assert len(snapshots) == 1
+        data = snapshots[0]
+        x = F.relu(self.conv1(data["paper"].x, data[CITES].edge_index))
+        x = F.relu(self.conv2(x, data[CITES].edge_index))
+        return self.heads(x)
 
 
 class SingleSnapshotSAGE(nn.Module):
