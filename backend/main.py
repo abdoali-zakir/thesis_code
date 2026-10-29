@@ -393,12 +393,15 @@ def author_neighborhood(author_id: str) -> dict[str, Any]:
 
 @app.get("/api/models")
 def list_models() -> list[dict[str, str]]:
-    # IDs map to the frontend's existing two-button toggle
-    # ("RANDOM FOREST" / "GRAPHSAGE GNN") — do not add more options.
-    return [
-        {"id": m["id"], "label": m["label"]}
-        for m in data_store.MODEL_IDS.values()
-    ]
+    # Thesis B is always the first two. Extra ids appear only when registry.json exists.
+    out = []
+    for m in data_store.MODEL_IDS.values():
+        row = {"id": m["id"], "label": m["label"]}
+        for key in ("cohort", "protocol", "note", "short_label"):
+            if m.get(key):
+                row[key] = m[key]
+        out.append(row)
+    return out
 
 
 @app.get("/api/models/{model_id}/metrics")
@@ -411,11 +414,17 @@ def model_metrics(model_id: str) -> dict[str, Any]:
             status_code=503, detail=f"Predictions file missing: {path}"
         )
     try:
-        return data_store.compute_model_metrics(model_id)
+        metrics = data_store.compute_model_metrics(model_id)
     except Exception as exc:  # noqa: BLE001
         raise HTTPException(
             status_code=500, detail=f"metrics failed: {exc}"
         ) from exc
+    if model_id not in ("baseline_stageBC", "gnn"):
+        cfg = data_store.MODEL_IDS[model_id]
+        for key in ("cohort", "protocol", "note", "label"):
+            if cfg.get(key):
+                metrics[key] = cfg[key]
+    return metrics
 
 
 @app.get("/api/models/{model_id}/predictions")

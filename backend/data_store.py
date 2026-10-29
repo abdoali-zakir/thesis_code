@@ -22,10 +22,14 @@ from backend.config import (
     BASELINE_PRED_PATH,
     FEATURE_AS_OF_YEAR,
     GNN_PRED_PATH,
+    ROOT,
     STATS_CACHE_TTL_SEC,
     SUBSET_PATH,
     TIMELINE_PATH,
 )
+
+# Extra models appear only when this file exists. A missing file keeps the Thesis B catalog.
+REGISTRY_PATH = ROOT / "models" / "cdchgn_style" / "registry.json"
 
 # ---------------------------------------------------------------------------
 # Stats cache
@@ -110,27 +114,63 @@ def models_files_ready() -> bool:
 # Predictions / metrics
 # ---------------------------------------------------------------------------
 
-MODEL_IDS = {
-    "baseline_stageBC": {
-        "id": "baseline_stageBC",
-        "label": "Random Forest / LightGBM (two-stage)",
-        "path": BASELINE_PRED_PATH,
-        "pred_col": "predicted_growth_stageC",
-        "will_gain_col": "predicted_will_gain_stageB",
-        "score_col": "predicted_prob_stageB",
-    },
-    "gnn": {
-        "id": "gnn",
-        "label": "GraphSAGE GNN (two-stage)",
-        "path": GNN_PRED_PATH,
-        "pred_col": "predicted_growth_gnn",
-        "will_gain_col": "predicted_will_gain_gnn",
-        "score_col": "predicted_prob_gnn",
-    },
-}
+def thesis_b_model_ids() -> dict[str, dict[str, Any]]:
+    """The two shipped Thesis B models. Labels and columns stay fixed."""
+    return {
+        "baseline_stageBC": {
+            "id": "baseline_stageBC",
+            "label": "Random Forest / LightGBM (two-stage)",
+            "path": BASELINE_PRED_PATH,
+            "pred_col": "predicted_growth_stageC",
+            "will_gain_col": "predicted_will_gain_stageB",
+            "score_col": "predicted_prob_stageB",
+        },
+        "gnn": {
+            "id": "gnn",
+            "label": "GraphSAGE GNN (two-stage)",
+            "path": GNN_PRED_PATH,
+            "pred_col": "predicted_growth_gnn",
+            "will_gain_col": "predicted_will_gain_gnn",
+            "score_col": "predicted_prob_gnn",
+        },
+    }
 
 
-@lru_cache(maxsize=4)
+def build_model_ids(registry_path: Path | None = None) -> dict[str, dict[str, Any]]:
+    """Thesis B models, plus registry entries when the file exists.
+
+    Registry ids cannot replace baseline_stageBC or gnn. Paths in the file are
+    relative to the repo root. A missing file returns exactly the Thesis B pair.
+    """
+    ids = thesis_b_model_ids()
+    path = REGISTRY_PATH if registry_path is None else registry_path
+    if path is None or not path.is_file():
+        return ids
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    entries = payload["models"] if isinstance(payload, dict) else payload
+    for entry in entries:
+        mid = entry["id"]
+        if mid in ("baseline_stageBC", "gnn"):
+            continue
+        ids[mid] = {
+            "id": mid,
+            "label": entry["label"],
+            "path": (ROOT / entry["path"]).resolve() if not Path(entry["path"]).is_absolute() else Path(entry["path"]),
+            "pred_col": entry["pred_col"],
+            "will_gain_col": entry["will_gain_col"],
+            "score_col": entry["score_col"],
+            "cohort": entry.get("cohort", ""),
+            "protocol": entry.get("protocol", ""),
+            "note": entry.get("note", ""),
+            "short_label": entry.get("short_label", entry["label"]),
+        }
+    return ids
+
+
+MODEL_IDS = build_model_ids()
+
+
+@lru_cache(maxsize=32)
 def load_predictions_df(model_id: str) -> pd.DataFrame:
     if model_id not in MODEL_IDS:
         raise KeyError(model_id)
