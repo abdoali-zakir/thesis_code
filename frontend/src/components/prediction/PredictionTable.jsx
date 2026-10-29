@@ -84,7 +84,7 @@ export const PredictionTable = ({
             {/* Filter bar */}
             <div className="px-4 py-3.5 border-b border-border flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
                 <div className="flex flex-col">
-                    <span className="overline">Papers</span>
+                    <span className="overline">Seed 0 predictions</span>
                     <span className="font-mono text-lg leading-tight">
                         {rows.length.toLocaleString("en-US")}
                     </span>

@@ -77,7 +77,7 @@ export const ScatterPlot = ({ points, modelLabel, modelKey }) => {
         >
             <div className="flex items-start justify-between mb-3">
                 <div>
-                    <div className="overline">Prediction vs actual</div>
+                    <div className="overline">Seed 0 predictions</div>
                     <div className="mt-1 font-heading text-lg font-medium">
                         {modelLabel}
                     </div>
