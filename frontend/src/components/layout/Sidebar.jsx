@@ -1,6 +1,6 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
-import { Network, LineChart, GitBranch, Database } from "lucide-react";
+import { Network, LineChart, GitBranch, Database, Table2 } from "lucide-react";
 import { LAYOUT } from "@/constants/testIds";
 
 const NAV_ITEMS = [
@@ -17,6 +17,13 @@ const NAV_ITEMS = [
         icon: LineChart,
         testId: LAYOUT.sidebarNavPredictions,
         hint: "Model evaluation",
+    },
+    {
+        to: "/ablation",
+        label: "Ablation",
+        icon: Table2,
+        testId: LAYOUT.sidebarNavAblation,
+        hint: "Stage record",
     },
 ];
 
