@@ -118,6 +118,17 @@ variants:
     model: concat
     cohort: track_a_mature
     parent: single_clean_mature
+  sage_cites:                  # control: 2-layer SAGE on the paper-paper cites graph, no author edges
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    parent: single_clean
+  sage_cites_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    cohort: track_a_mature
+    parent: single_clean_mature
   gcn:                         # CORE week 2: 2-layer GCN on the snapshot-2024 paper-paper cites graph
     snapshots: [2024]
     shell_nodes: false

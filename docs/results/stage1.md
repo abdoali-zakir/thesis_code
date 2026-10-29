@@ -34,6 +34,7 @@ Cohorts:
 | decay_alpha1.0 α=1.0 | tune | cuda | [2024] | 0.7249 ± 0.0109 | 0.7112 ± 0.0169 | 0.7221 ± 0.0076 | 0.5270 ± 0.0140 | -0.0011 |
 | gcn | tune | cuda | [2024] | 0.6847 ± 0.0139 | 0.6674 ± 0.0218 | 0.6915 ± 0.0093 | 0.5840 ± 0.0312 | -0.0413 |
 | pooled | tune | cuda | [2020, 2021, 2022, 2023, 2024] | 0.6895 ± 0.0137 | 0.6799 ± 0.0188 | 0.6928 ± 0.0088 | 0.6346 ± 0.0222 | -0.0365 |
+| sage_cites | tune | cuda | [2024] | 0.7285 ± 0.0049 | 0.7283 ± 0.0054 | 0.7218 ± 0.0054 | 0.5313 ± 0.0062 | +0.0025 |
 | single_clean | tune | cuda | [2024] | 0.7151 ± 0.0091 | 0.6924 ± 0.0191 | 0.7207 ± 0.0035 | 0.5383 ± 0.0139 | -0.0109 |
 
 ### Step 1: selection protocol side by side (same variants, 5 seeds)
@@ -132,6 +133,16 @@ One variant only, five seeds, tuning-slice checkpoint selection, paired against 
 | 2 | 0.7143 | 0.7088 | 0.7031 | 0.5773 | 0.4046 | 50 | = best epoch | 295 |
 | 3 | 0.7108 | 0.7007 | 0.7065 | 0.5886 | 0.4399 | 54 | = best epoch | 293 |
 | 4 | 0.6835 | 0.6722 | 0.6971 | 0.6393 | 0.4953 | 75 | = best epoch | 289 |
+
+#### sage_cites (track_a, selection=tune)
+
+| seed | AUC all | AUC age_1y (pub 2024) | AUC age_2y (pub 2023) | RMSLE | MALE | best epoch | val-oracle epoch (AUC) | train s |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0.7289 | 0.7312 | 0.7221 | 0.5313 | 0.3306 | 80 | 80 (0.7289) | 7 |
+| 1 | 0.7214 | 0.7218 | 0.7169 | 0.5389 | 0.3409 | 80 | 80 (0.7214) | 5 |
+| 2 | 0.7272 | 0.7236 | 0.7221 | 0.5251 | 0.3292 | 80 | 80 (0.7272) | 5 |
+| 3 | 0.7351 | 0.7300 | 0.7302 | 0.5252 | 0.3230 | 80 | 80 (0.7351) | 5 |
+| 4 | 0.7301 | 0.7348 | 0.7174 | 0.5358 | 0.3284 | 80 | 80 (0.7301) | 5 |
 
 #### single_clean (track_a, selection=tune)
 
@@ -264,6 +275,19 @@ Acceptance rule: mean of paired seed deltas exceeds their std (AUC higher is bet
 | age_2y (pub 2023)/auc | -0.0177 | 0.0062 | -0.0118, -0.0154, -0.0135, -0.0206, -0.0271 | no |
 | age_2y (pub 2023)/rmsle | +0.0448 | 0.0181 | +0.0208, +0.0380, +0.0451, +0.0496, +0.0707 | no |
 
+### Paired: sage_cites vs stage1_single_clean (track_a, selection=tune)
+
+Acceptance rule: mean of paired seed deltas exceeds their std (AUC higher is better, RMSLE lower is better). Accepted on: `all/auc`, `age_1y (pub 2024)/auc`
+
+| stratum / metric | mean Δ | std Δ | per-seed Δ | accept |
+|---|---|---|---|---|
+| all/auc | +0.0134 | 0.0065 | +0.0086, +0.0214, +0.0052, +0.0151, +0.0168 | **yes** |
+| all/rmsle | -0.0070 | 0.0101 | -0.0167, -0.0019, -0.0046, +0.0059, -0.0177 | no |
+| age_1y (pub 2024)/auc | +0.0358 | 0.0170 | +0.0257, +0.0624, +0.0198, +0.0291, +0.0421 | **yes** |
+| age_1y (pub 2024)/rmsle | -0.0126 | 0.0151 | -0.0138, -0.0113, -0.0030, +0.0022, -0.0370 | no |
+| age_2y (pub 2023)/auc | +0.0011 | 0.0043 | +0.0036, +0.0012, +0.0005, +0.0058, -0.0057 | no |
+| age_2y (pub 2023)/rmsle | -0.0009 | 0.0123 | -0.0198, +0.0079, -0.0062, +0.0100, +0.0035 | no |
+
 ## Mature cohort (track_a_mature)
 
 Holdout: 2,700 of 18,003 eligible papers (sha256/16 `761fd71838163f64`), by pub year {'2018': 580, '2019': 617, '2020': 676, '2021': 827}; train 64,955, tuning slice 7,217.
@@ -276,6 +300,7 @@ Holdout: 2,700 of 18,003 eligible papers (sha256/16 `761fd71838163f64`), by pub 
 | decay_mature_alpha0.1 α=0.1 | tune | cuda | [2024] | 0.7757 ± 0.0027 | 0.7730 ± 0.0104 | 0.8128 ± 0.0026 | 0.7605 ± 0.0045 | 0.7437 ± 0.0055 | 0.5225 ± 0.0146 | n/a |
 | gcn_mature | tune | cuda | [2024] | 0.7441 ± 0.0047 | 0.7319 ± 0.0091 | 0.7829 ± 0.0044 | 0.7399 ± 0.0056 | 0.7130 ± 0.0061 | 0.5724 ± 0.0161 | n/a |
 | pooled_mature | tune | cuda | [2020, 2021, 2022, 2023, 2024] | 0.7566 ± 0.0100 | 0.7634 ± 0.0060 | 0.7882 ± 0.0130 | 0.7488 ± 0.0072 | 0.7159 ± 0.0154 | 0.5678 ± 0.0138 | n/a |
+| sage_cites_mature | tune | cuda | [2024] | 0.7763 ± 0.0043 | 0.7800 ± 0.0033 | 0.8069 ± 0.0053 | 0.7657 ± 0.0039 | 0.7416 ± 0.0064 | 0.5111 ± 0.0056 | n/a |
 | single_clean_mature | tune | cuda | [2024] | 0.7757 ± 0.0036 | 0.7803 ± 0.0060 | 0.8041 ± 0.0060 | 0.7644 ± 0.0052 | 0.7422 ± 0.0089 | 0.5138 ± 0.0136 | n/a |
 
 ### Per-seed (mature)
@@ -319,6 +344,16 @@ Holdout: 2,700 of 18,003 eligible papers (sha256/16 `761fd71838163f64`), by pub 
 | 2 | 0.7558 | 0.7706 | 0.7902 | 0.7530 | 0.7108 | 0.5733 | 0.3919 | 71 | 60 (0.7575) | 47 |
 | 3 | 0.7601 | 0.7627 | 0.7846 | 0.7542 | 0.7191 | 0.5524 | 0.3581 | 76 | 74 (0.7604) | 50 |
 | 4 | 0.7676 | 0.7591 | 0.8041 | 0.7534 | 0.7403 | 0.5612 | 0.3640 | 78 | 80 (0.7678) | 48 |
+
+#### sage_cites_mature (track_a_mature, selection=tune)
+
+| seed | AUC all | AUC pub 2018 | AUC pub 2019 | AUC pub 2020 | AUC pub 2021 | RMSLE | MALE | best epoch | val-oracle epoch (AUC) | train s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0.7756 | 0.7764 | 0.8071 | 0.7629 | 0.7425 | 0.5093 | 0.3228 | 80 | 75 (0.7761) | 6 |
+| 1 | 0.7723 | 0.7777 | 0.8049 | 0.7642 | 0.7333 | 0.5161 | 0.3314 | 80 | 55 (0.7752) | 5 |
+| 2 | 0.7797 | 0.7849 | 0.8105 | 0.7623 | 0.7478 | 0.5053 | 0.3209 | 80 | 80 (0.7797) | 5 |
+| 3 | 0.7818 | 0.7813 | 0.8128 | 0.7718 | 0.7476 | 0.5070 | 0.3198 | 80 | 80 (0.7818) | 5 |
+| 4 | 0.7722 | 0.7800 | 0.7990 | 0.7675 | 0.7371 | 0.5178 | 0.3317 | 80 | 80 (0.7722) | 5 |
 
 #### single_clean_mature (track_a_mature, selection=tune)
 
@@ -398,6 +433,23 @@ Acceptance rule: mean of paired seed deltas exceeds their std (AUC higher is bet
 | pub 2021/auc | -0.0263 | 0.0087 | -0.0227, -0.0399, -0.0276, -0.0250, -0.0163 | no |
 | pub 2021/rmsle | +0.0561 | 0.0109 | +0.0390, +0.0616, +0.0630, +0.0518, +0.0652 | no |
 
+### Paired: sage_cites_mature vs stage1_single_clean_mature (track_a_mature, selection=tune)
+
+Acceptance rule: mean of paired seed deltas exceeds their std (AUC higher is better, RMSLE lower is better). **Not accepted on any stratum/metric.**
+
+| stratum / metric | mean Δ | std Δ | per-seed Δ | accept |
+|---|---|---|---|---|
+| all/auc | +0.0006 | 0.0056 | +0.0007, +0.0007, +0.0061, +0.0041, -0.0084 | no |
+| all/rmsle | -0.0027 | 0.0153 | -0.0120, -0.0143, -0.0105, +0.0011, +0.0225 | no |
+| pub 2018/auc | -0.0003 | 0.0076 | -0.0126, +0.0020, +0.0052, -0.0021, +0.0060 | no |
+| pub 2018/rmsle | -0.0007 | 0.0227 | +0.0152, -0.0256, -0.0102, -0.0128, +0.0300 | no |
+| pub 2019/auc | +0.0028 | 0.0110 | +0.0029, +0.0028, +0.0117, +0.0118, -0.0153 | no |
+| pub 2019/rmsle | -0.0078 | 0.0227 | -0.0151, -0.0244, -0.0216, -0.0094, +0.0314 | no |
+| pub 2020/auc | +0.0013 | 0.0035 | +0.0043, -0.0005, -0.0021, -0.0008, +0.0057 | no |
+| pub 2020/rmsle | -0.0002 | 0.0131 | -0.0012, -0.0200, -0.0023, +0.0076, +0.0151 | no |
+| pub 2021/auc | -0.0006 | 0.0122 | +0.0094, -0.0055, +0.0093, +0.0035, -0.0196 | no |
+| pub 2021/rmsle | -0.0021 | 0.0205 | -0.0338, +0.0039, -0.0098, +0.0113, +0.0180 | no |
+
 ### Lag LightGBM on the same holdout (sha match: yes)
 
 Train 64,955, tuning slice held out of the fit 7,217, val 2,700. AUC 0.7909 ± 0.0012, RMSLE 0.5363 ± 0.0019.
@@ -443,6 +495,8 @@ Age on a cites edge is T minus the citing paper's publication year. The snapshot
 | pooled_cuda_valsel | NVIDIA GeForce RTX 2050 | 2.11.0+cu128 | 6 | 0.60 | 49 | 1529 |
 | pooled_mature | NVIDIA GeForce RTX 2050 | 2.11.0+cu128 | 6 | 0.58 | 49, 47, 47, 50, 48 | 1509 |
 | pooled_valsel | cpu | 2.13.0+cpu | 6 | 3.65 | 301, 291, 295, 293, 289 | - |
+| sage_cites | NVIDIA GeForce RTX 2050 | 2.11.0+cu128 | 6 | 0.07 | 7, 5, 5, 5, 5 | 220 |
+| sage_cites_mature | NVIDIA GeForce RTX 2050 | 2.11.0+cu128 | 6 | 0.06 | 6, 5, 5, 5, 5 | 220 |
 | single_clean | NVIDIA GeForce RTX 2050 | 2.11.0+cu128 | 6 | 0.15 | 14, 13, 13, 13, 13 | 519 |
 | single_clean_cuda_valsel | NVIDIA GeForce RTX 2050 | 2.11.0+cu128 | 6 | 0.16 | 13 | 541 |
 | single_clean_mature | NVIDIA GeForce RTX 2050 | 2.11.0+cu128 | 6 | 0.15 | 14, 13, 13, 13, 13 | 519 |

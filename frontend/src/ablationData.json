@@ -398,6 +398,41 @@
             }
           }
         }
+      },
+      "sage_cites": {
+        "n_seeds": 5,
+        "strata": {
+          "all": {
+            "auc": {
+              "mean": 0.7285384164215122,
+              "std": 0.004936802839342102
+            },
+            "rmsle": {
+              "mean": 0.5312757634055978,
+              "std": 0.006213590414385373
+            }
+          },
+          "age_1y (pub 2024)": {
+            "auc": {
+              "mean": 0.7282680117534748,
+              "std": 0.0054120233575585
+            },
+            "rmsle": {
+              "mean": 0.5084011343905938,
+              "std": 0.005362098553728764
+            }
+          },
+          "age_2y (pub 2023)": {
+            "auc": {
+              "mean": 0.7217535301882647,
+              "std": 0.0053501682615247756
+            },
+            "rmsle": {
+              "mean": 0.5564341290948409,
+              "std": 0.009179913252200378
+            }
+          }
+        }
       }
     },
     "track_a_mature": {
@@ -837,6 +872,61 @@
             "rmsle": {
               "mean": 0.5745708866209778,
               "std": 0.002541608696639255
+            }
+          }
+        }
+      },
+      "sage_cites": {
+        "n_seeds": 5,
+        "strata": {
+          "all": {
+            "auc": {
+              "mean": 0.7763077515433574,
+              "std": 0.00430484299392817
+            },
+            "rmsle": {
+              "mean": 0.5111153013055241,
+              "std": 0.00555845550947605
+            }
+          },
+          "pub 2018": {
+            "auc": {
+              "mean": 0.7800433839479393,
+              "std": 0.0033185373598732665
+            },
+            "rmsle": {
+              "mean": 0.4657048456816894,
+              "std": 0.012881400042769662
+            }
+          },
+          "pub 2019": {
+            "auc": {
+              "mean": 0.8068731999688643,
+              "std": 0.005338187760727377
+            },
+            "rmsle": {
+              "mean": 0.4828411560744096,
+              "std": 0.00878173490396289
+            }
+          },
+          "pub 2020": {
+            "auc": {
+              "mean": 0.7657364798426746,
+              "std": 0.003940029604030968
+            },
+            "rmsle": {
+              "mean": 0.5332284721377559,
+              "std": 0.003561234415927993
+            }
+          },
+          "pub 2021": {
+            "auc": {
+              "mean": 0.74164745677775,
+              "std": 0.006412253739817546
+            },
+            "rmsle": {
+              "mean": 0.5425209860902448,
+              "std": 0.007288177508523176
             }
           }
         }
@@ -1550,6 +1640,150 @@
       "display_status": "Tested (null)"
     },
     {
+      "stage": "sage_cites",
+      "cohort": "track_a",
+      "parent": "stage1_single_clean",
+      "metric": "auc",
+      "mean_delta": 0.013422853815714664,
+      "std_delta": 0.006500928745038963,
+      "accepted": true,
+      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "auc_age_1y": {
+        "mean": 0.7282680117534748,
+        "std": 0.0054120233575585
+      },
+      "auc_age_2y": {
+        "mean": 0.7217535301882647,
+        "std": 0.0053501682615247756
+      },
+      "auc_by_stratum": {
+        "all": {
+          "mean": 0.7285384164215122,
+          "std": 0.004936802839342102
+        },
+        "age_1y (pub 2024)": {
+          "mean": 0.7282680117534748,
+          "std": 0.0054120233575585
+        },
+        "age_2y (pub 2023)": {
+          "mean": 0.7217535301882647,
+          "std": 0.0053501682615247756
+        }
+      },
+      "status": "ran",
+      "roadmap_id": 1,
+      "display_status": "Built"
+    },
+    {
+      "stage": "sage_cites",
+      "cohort": "track_a",
+      "parent": "gcn",
+      "metric": "auc",
+      "mean_delta": 0.04379847390833476,
+      "std_delta": 0.009892472121702673,
+      "accepted": true,
+      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "auc_age_1y": {
+        "mean": 0.7282680117534748,
+        "std": 0.0054120233575585
+      },
+      "auc_age_2y": {
+        "mean": 0.7217535301882647,
+        "std": 0.0053501682615247756
+      },
+      "auc_by_stratum": {
+        "all": {
+          "mean": 0.7285384164215122,
+          "std": 0.004936802839342102
+        },
+        "age_1y (pub 2024)": {
+          "mean": 0.7282680117534748,
+          "std": 0.0054120233575585
+        },
+        "age_2y (pub 2023)": {
+          "mean": 0.7217535301882647,
+          "std": 0.0053501682615247756
+        }
+      },
+      "status": "ran",
+      "roadmap_id": 1,
+      "display_status": "Built"
+    },
+    {
+      "stage": "sage_cites",
+      "cohort": "track_a_mature",
+      "parent": "stage1_single_clean_mature",
+      "metric": "auc",
+      "mean_delta": 0.0006260643287396394,
+      "std_delta": 0.00557415389401236,
+      "accepted": false,
+      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "auc_age_1y": null,
+      "auc_age_2y": null,
+      "auc_by_stratum": {
+        "all": {
+          "mean": 0.7763077515433574,
+          "std": 0.00430484299392817
+        },
+        "pub 2018": {
+          "mean": 0.7800433839479393,
+          "std": 0.0033185373598732665
+        },
+        "pub 2019": {
+          "mean": 0.8068731999688643,
+          "std": 0.005338187760727377
+        },
+        "pub 2020": {
+          "mean": 0.7657364798426746,
+          "std": 0.003940029604030968
+        },
+        "pub 2021": {
+          "mean": 0.74164745677775,
+          "std": 0.006412253739817546
+        }
+      },
+      "status": "ran",
+      "roadmap_id": 1,
+      "display_status": "Tested (null)"
+    },
+    {
+      "stage": "sage_cites",
+      "cohort": "track_a_mature",
+      "parent": "gcn",
+      "metric": "auc",
+      "mean_delta": 0.03218426744465486,
+      "std_delta": 0.006497850630457928,
+      "accepted": true,
+      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "auc_age_1y": null,
+      "auc_age_2y": null,
+      "auc_by_stratum": {
+        "all": {
+          "mean": 0.7763077515433574,
+          "std": 0.00430484299392817
+        },
+        "pub 2018": {
+          "mean": 0.7800433839479393,
+          "std": 0.0033185373598732665
+        },
+        "pub 2019": {
+          "mean": 0.8068731999688643,
+          "std": 0.005338187760727377
+        },
+        "pub 2020": {
+          "mean": 0.7657364798426746,
+          "std": 0.003940029604030968
+        },
+        "pub 2021": {
+          "mean": 0.74164745677775,
+          "std": 0.006412253739817546
+        }
+      },
+      "status": "ran",
+      "roadmap_id": 1,
+      "display_status": "Built"
+    },
+    {
       "stage": "stage3_recency",
       "cohort": "track_a",
       "parent": "stage1_single_clean",
@@ -2092,7 +2326,7 @@
     {
       "id": 1,
       "title": "Multi-snapshot graph construction",
-      "note": "Snapshots through 2024, the single-snapshot SAGE parent, pooled and concatenated history, and the paper-paper GCN."
+      "note": "Snapshots through 2024, the single-snapshot SAGE parent, pooled and concatenated history, and the paper-paper GCN. sage_cites drops the author edges and keeps SAGE on the paper-paper cites graph."
     },
     {
       "id": 2,

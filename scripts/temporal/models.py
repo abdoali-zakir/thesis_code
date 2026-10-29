@@ -99,6 +99,28 @@ class TwoStageHeads(nn.Module):
         return self.cls_head(h).squeeze(-1), self.reg_head(h).squeeze(-1)
 
 
+class PaperSAGE(nn.Module):
+    """
+    2-layer SAGE on the paper-paper cites graph only (no author nodes). Same depth as
+    HeteroSAGEEncoder: a linear map into the hidden size, then two SAGEConv layers with ReLU.
+    """
+
+    def __init__(self, paper_in_dim: int, hidden: int = 64):
+        super().__init__()
+        self.lin = nn.Linear(paper_in_dim, hidden)
+        self.conv1 = SAGEConv(hidden, hidden)
+        self.conv2 = SAGEConv(hidden, hidden)
+        self.heads = TwoStageHeads(hidden)
+
+    def forward(self, snapshots: list[HeteroData]) -> tuple[torch.Tensor, torch.Tensor]:
+        assert len(snapshots) == 1
+        data = snapshots[0]
+        x = self.lin(data["paper"].x)
+        x = F.relu(self.conv1(x, data[CITES].edge_index))
+        x = F.relu(self.conv2(x, data[CITES].edge_index))
+        return self.heads(x)
+
+
 class PaperGCN(nn.Module):
     """
     2-layer GCN on the paper-paper cites graph only (no author nodes). GCNConv adds self-loops and
