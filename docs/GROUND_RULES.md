@@ -1,0 +1,54 @@
+# Ground rules (thesis-c-final-train and later)
+
+These rules apply to all new Thesis C work on this branch and its descendants. They implement `docs/cdchgn_plan.md` without rewriting it.
+
+## (a) Thesis B scripts are read-only
+
+Do not modify `scripts/02_subset_dblp.py`, `scripts/03_load_neo4j.py`, `scripts/04_train_baseline.py`, `scripts/05_train_gnn.py`, or `scripts/06_true_citation_counts.py`. Import helpers from them if needed; never edit.
+
+## (b) Every new stage must ship the full protocol
+
+For each new stage or variant:
+
+1. A config under `configs/cdchgn_style/`.
+2. A leakage test (extend `tests/` as needed; existing snapshot/lag leakage suites stay green).
+3. Seeds **0, 1, 2, 3, 4**.
+4. Both cohorts: Track A and the mature holdout (`track_a_mature`).
+5. Tuning-slice checkpoint selection (fixed 10% train-cohort slice; seed 20241 unless the config records another).
+6. A paired test against a **named parent**, using the plan acceptance rule: accept if the mean of the five paired differences on the primary metric favours the child by more than the standard deviation of those differences; otherwise record a null and keep the parent.
+
+## (c) Tag comparisons primary or exploratory before running
+
+In the config, label every child-vs-parent comparison as `primary` or `exploratory` before the run starts.
+
+- **Primary metric:** AUC for Stages 2–3; RMSLE for Stage 4.
+- Exploratory metrics (RMSLE/MALE/AUC age strata, etc.) may be reported but do not override a failed primary test.
+
+## (d) Required outputs per model
+
+Under the model output directory:
+
+- `metrics.json`
+- `predictions_all_seeds.csv`
+- `runtime.json`
+
+## (e) Record nulls and failures
+
+Every null acceptance result and every failed run must be written down with the error text (and traceback when available), in the stage results doc and/or `oom.json` / metrics error fields as appropriate. Do not silently drop a run.
+
+## (f) After each stage
+
+1. Regenerate `docs/results/headline.md` and `docs/results/ablation.json`.
+2. Append a dated note to the Amendments section of `docs/cdchgn_plan.md` (do not rewrite text above Amendments).
+3. Commit.
+4. Push.
+
+## (g) Training hygiene
+
+- One training job at a time.
+- Neo4j stopped while training.
+- Use `venv-cuda` for GPU runs.
+
+## (h) Language: tabular baseline
+
+Never use the word **“tuned”** for the tabular baseline (Thesis B stage B/C or lag LightGBM). Reserve “tuning slice” / “tune-selected” for GNN checkpoint and threshold selection only.

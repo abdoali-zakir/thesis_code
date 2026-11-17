@@ -46,7 +46,16 @@ sys.path.insert(0, str(ROOT))
 from scripts.temporal import cohorts  # noqa: E402
 from scripts.temporal import snapshots as snap  # noqa: E402
 from scripts.temporal.metrics import mean_absolute_log_error, root_mean_squared_log_error  # noqa: E402
-from scripts.temporal.models import CITES, ConcatPooledSAGE, PaperGCN, PaperSAGE, PooledHeteroSAGE, SingleSnapshotSAGE  # noqa: E402
+from scripts.temporal.models import (  # noqa: E402
+    CITES,
+    ConcatPooledSAGE,
+    PaperGATv2,
+    PaperGCN,
+    PaperSAGE,
+    PooledHeteroSAGE,
+    SingleSnapshotSAGE,
+)
+from scripts.temporal.stage2a_features import apply_stage2a_features  # noqa: E402
 
 AGE_LABEL = {0: "age_1y (pub 2024)", 1: "age_2y (pub 2023)"}   # Track A labels, kept for buckets.py
 
@@ -82,7 +91,17 @@ def load_variant_data(cfg: dict, variant: dict, device: torch.device, alpha: flo
         if T == years[-1]:
             info["cohort"] = cohorts.apply_cohort(data, sc, gidx, cohort, cfg["cohorts"], ROOT)
             info["strata"] = cohorts.strata_for(cohort, T, data)
-            info["feature_names"] = sc["feature_names"]
+            info["feature_names"] = list(sc["feature_names"])
+            if variant.get("stage2a_features"):
+                Tm1 = T - 1
+                data_Tm1, sc_Tm1 = snap.load_snapshot(cfg, Tm1)
+                info["feature_names"] = apply_stage2a_features(data, data_Tm1, info["feature_names"])
+                info["stage2a"] = {
+                    "T": T,
+                    "T_minus_1": Tm1,
+                    "n_extra": len(info["feature_names"]) - len(sc["feature_names"]),
+                    "prev_snapshot_n_papers": sc_Tm1["n_papers"],
+                }
             if variant.get("cites_decay"):
                 assert alpha is not None, "variant has cites_decay: pass --alpha"
                 info["decay"] = add_decay_weights(data, float(alpha), T)
@@ -141,7 +160,61 @@ def build_model(vcfg: dict, tcfg: dict, in_dim: int, n_auth: int, n_pap: int) ->
         return PaperGCN(in_dim, tcfg["hidden"])
     if kind == "sage_cites":
         return PaperSAGE(in_dim, tcfg["hidden"])
+    if kind == "gat":
+        return PaperGATv2(in_dim, tcfg["hidden"], heads=int(tcfg.get("gat_heads", 4)))
     raise ValueError(kind)
+
+
+def _parent_specs(vcfg: dict) -> list[dict]:
+    """Normalise parent / parents config into [{name, role, dir?}]."""
+    if "parents" in vcfg:
+        out = []
+        for p in vcfg["parents"]:
+            if isinstance(p, str):
+                out.append({"name": p, "role": "primary"})
+            else:
+                out.append({"name": p["name"], "role": p.get("role", "primary"), "dir": p.get("dir")})
+        return out
+    if vcfg.get("parent"):
+        return [{"name": vcfg["parent"], "role": vcfg.get("comparison_role", "primary")}]
+    return []
+
+
+def attach_paired(out: dict, cfg: dict, vcfg: dict, per_seed: list, seeds: list, tcfg: dict, parent_dir_override: str | None) -> None:
+    specs = _parent_specs(vcfg)
+    if not specs:
+        return
+    paired_block = {}
+    for i, spec in enumerate(specs):
+        name = spec["name"]
+        pdir = parent_dir_override if (parent_dir_override and i == 0) else (spec.get("dir") or f"stage1_{name}")
+        pf = ROOT / cfg["output"]["dir"] / pdir / "metrics.json"
+        key = "paired_vs_parent" if i == 0 else f"paired_vs_{name}"
+        entry = {"parent": pdir, "comparison_role": spec["role"]}
+        if not pf.is_file():
+            entry["error"] = "parent metrics.json not found"
+            paired_block[key] = entry
+            if i == 0:
+                out["paired_vs_parent"] = entry
+            else:
+                out[key] = entry
+            continue
+        pm = json.loads(pf.read_text())
+        if pm["seeds"] == seeds and pm.get("cohort", "track_a") == out["cohort"] and pm.get("selection", "val") == tcfg["selection"]:
+            entry.update(paired(per_seed, pm["per_seed"]))
+        else:
+            entry["error"] = (
+                f"parent seeds/cohort/selection differ: {pm['seeds']}/{pm.get('cohort')}/{pm.get('selection')} "
+                f"vs {seeds}/{out['cohort']}/{tcfg['selection']}"
+            )
+        if i == 0:
+            out["paired_vs_parent"] = entry
+        else:
+            out[key] = entry
+        paired_block[key] = entry
+    out["comparisons"] = [
+        {"parent": s["name"], "role": s["role"]} for s in specs
+    ]
 
 
 def run_seed(seed: int, snaps: list, gidx: dict, vcfg: dict, tcfg: dict, strata: dict[int, str], device: torch.device, log_every: int = 10) -> dict:
@@ -312,19 +385,7 @@ def main() -> int:
            "data": info, "strata": strata, "per_seed": per_seed, "summary": summ, "reproduction_check": repro,
            "selection_curve_seed0": results[0]["curve"],
            "feature_names": info["feature_names"]}
-    parent = vcfg.get("parent")
-    if parent:
-        pdir = args.parent_dir or f"stage1_{parent}"
-        pf = ROOT / cfg["output"]["dir"] / pdir / "metrics.json"
-        if pf.is_file():
-            pm = json.loads(pf.read_text())
-            if pm["seeds"] == seeds and pm.get("cohort", "track_a") == out["cohort"] and pm.get("selection", "val") == tcfg["selection"]:
-                out["paired_vs_parent"] = {"parent": pdir, **paired(per_seed, pm["per_seed"])}
-            else:
-                out["paired_vs_parent"] = {"parent": pdir, "error": f"parent seeds/cohort/selection differ: {pm['seeds']}/{pm.get('cohort')}/{pm.get('selection')} "
-                                                                     f"vs {seeds}/{out['cohort']}/{tcfg['selection']}"}
-        else:
-            out["paired_vs_parent"] = {"parent": pdir, "error": "parent metrics.json not found"}
+    attach_paired(out, cfg, vcfg, per_seed, seeds, tcfg, args.parent_dir)
     (out_dir / "metrics.json").write_text(json.dumps(out, indent=2, default=float), encoding="utf-8")
 
     frames = []
@@ -348,13 +409,16 @@ def main() -> int:
     for lab in strata.values():
         if lab in summ:
             print(f"  {lab}: AUC {summ[lab]['auc']['mean']:.4f} ± {summ[lab]['auc']['std']:.4f}  RMSLE {summ[lab]['rmsle']['mean']:.4f} ± {summ[lab]['rmsle']['std']:.4f}")
-    if "paired_vs_parent" in out:
-        if "error" in out["paired_vs_parent"]:
-            print(f"  paired: {out['paired_vs_parent']['error']}")
-        else:
-            for k, v in out["paired_vs_parent"].items():
-                if isinstance(v, dict):
-                    print(f"  paired vs {out['paired_vs_parent']['parent']} {k}: {v['mean_delta']:+.4f} ± {v['std_delta']:.4f} accept={v['accept']}")
+    for key, block in list(out.items()):
+        if not key.startswith("paired_vs_") or not isinstance(block, dict):
+            continue
+        if "error" in block:
+            print(f"  {key}: {block['error']}")
+            continue
+        role = block.get("comparison_role", "")
+        for k, v in block.items():
+            if isinstance(v, dict) and "accept" in v:
+                print(f"  {key} ({role}) {k}: {v['mean_delta']:+.4f} ± {v['std_delta']:.4f} accept={v['accept']}")
     print(f"Saved {out_dir}")
     return 0
 

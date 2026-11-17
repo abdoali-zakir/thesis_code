@@ -1,0 +1,29 @@
+# Stage 2a inside the GNN (docs/GROUND_RULES.md).
+# Concatenates log1p(core_in_deg_T), delta degree vs T-1 (+ missing indicator), and T-limited
+# author aggregates onto paper.x. Primary metric: AUC. Parents: single_clean and sage_cites.
+#
+# Train with the shared trainer and stage1.yaml variants:
+#   python scripts/temporal/train.py --config configs/cdchgn_style/stage1.yaml --variant stage2a_single
+#   python scripts/temporal/train.py --config configs/cdchgn_style/stage1.yaml --variant stage2a_sage_cites
+# Mature: stage2a_single_mature, stage2a_sage_cites_mature.
+
+name: stage2a_gnn
+extends: configs/cdchgn_style/stage1.yaml
+primary_metric: auc
+comparisons:
+  - child: stage2a_single
+    parent: single_clean
+    role: primary
+    metric: auc
+  - child: stage2a_single_mature
+    parent: single_clean_mature
+    role: primary
+    metric: auc
+  - child: stage2a_sage_cites
+    parent: sage_cites
+    role: primary
+    metric: auc
+  - child: stage2a_sage_cites_mature
+    parent: sage_cites_mature
+    role: primary
+    metric: auc

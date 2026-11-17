@@ -56,6 +56,7 @@ training:
   thesis_b_reference_auc: 0.726
   reproduction_tolerance: 0.005
   neighbour_sampling: false    # only after a recorded OOM (models/cdchgn_style/<variant>/oom.json)
+  gat_heads: 4                 # PaperGATv2 attention heads (hidden must be divisible by heads)
 
 # Cohorts (scripts/temporal/cohorts.py). Id lists are a deterministic function of these seeds over
 # the sorted eligible paper ids; resolved lists are written to <dir> and hashed into metrics.json.
@@ -147,6 +148,53 @@ variants:
     cites_decay: true
     cohort: track_a_mature
     parent: single_clean_mature
+  # --- Stage 2a inside the GNN (degree + author features on paper.x) ---------------------------
+  stage2a_single:
+    snapshots: [2024]
+    shell_nodes: false
+    model: single
+    stage2a_features: true
+    parent: single_clean
+    comparison_role: primary
+  stage2a_single_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: single
+    stage2a_features: true
+    cohort: track_a_mature
+    parent: single_clean_mature
+    comparison_role: primary
+  stage2a_sage_cites:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    stage2a_features: true
+    parent: sage_cites
+    comparison_role: primary
+  stage2a_sage_cites_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    stage2a_features: true
+    cohort: track_a_mature
+    parent: sage_cites_mature
+    comparison_role: primary
+  # --- GAT baseline (paper-paper cites only) --------------------------------------------------
+  gat:
+    snapshots: [2024]
+    shell_nodes: false
+    model: gat
+    parents:
+      - {name: sage_cites, role: primary}
+      - {name: gcn, role: primary}
+  gat_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: gat
+    cohort: track_a_mature
+    parents:
+      - {name: sage_cites_mature, role: primary}
+      - {name: gcn_mature, role: primary}
 
 output:
   dir: models/cdchgn_style     # <dir>/stage1_<variant>/{metrics.json, predictions.csv, seed0.pt, runtime.json}

@@ -45,7 +45,11 @@ TRACK_A = [
     ("stage1_concat", STYLE / "stage1_concat" / "metrics.json", STYLE / "stage1_concat" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
     ("stage3_recency", STYLE / "stage1_decay_alpha0.1" / "metrics.json", STYLE / "stage1_decay_alpha0.1" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
     ("gcn", STYLE / "stage1_gcn" / "metrics.json", STYLE / "stage1_gcn" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("sage_cites", STYLE / "stage1_sage_cites" / "metrics.json", STYLE / "stage1_sage_cites" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
     ("stage2a_degree", STYLE / "stage2a_probe_metrics.json", STYLE / "stage2a_probe_degree_predictions.csv", "predicted_prob", "predicted_growth", "degree"),
+    ("stage2a_single", STYLE / "stage1_stage2a_single" / "metrics.json", STYLE / "stage1_stage2a_single" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("stage2a_sage_cites", STYLE / "stage1_stage2a_sage_cites" / "metrics.json", STYLE / "stage1_stage2a_sage_cites" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("gat", STYLE / "stage1_gat" / "metrics.json", STYLE / "stage1_gat" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
 ]
 MATURE = [
     ("lag_lightgbm", STYLE / "lag_lightgbm_mature_metrics.json", STYLE / "lag_lightgbm_mature_predictions.csv", "predicted_prob", "predicted_growth", ""),
@@ -54,6 +58,10 @@ MATURE = [
     ("stage1_concat", STYLE / "stage1_concat_mature" / "metrics.json", STYLE / "stage1_concat_mature" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
     ("stage3_recency", STYLE / "stage1_decay_mature_alpha0.1" / "metrics.json", STYLE / "stage1_decay_mature_alpha0.1" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
     ("gcn", STYLE / "stage1_gcn_mature" / "metrics.json", STYLE / "stage1_gcn_mature" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("sage_cites", STYLE / "stage1_sage_cites_mature" / "metrics.json", STYLE / "stage1_sage_cites_mature" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("stage2a_single", STYLE / "stage1_stage2a_single_mature" / "metrics.json", STYLE / "stage1_stage2a_single_mature" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("stage2a_sage_cites", STYLE / "stage1_stage2a_sage_cites_mature" / "metrics.json", STYLE / "stage1_stage2a_sage_cites_mature" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("gat", STYLE / "stage1_gat_mature" / "metrics.json", STYLE / "stage1_gat_mature" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
 ]
 PAIRS = {
     "track_a": [
@@ -65,6 +73,10 @@ PAIRS = {
         ("stage3_recency", "stage1_single_clean"),
         ("gcn", "stage1_single_clean"),
         ("stage2a_degree", "lag_lightgbm"),
+        ("stage2a_single", "stage1_single_clean"),
+        ("stage2a_sage_cites", "sage_cites"),
+        ("gat", "sage_cites"),
+        ("gat", "gcn"),
     ],
     "track_a_mature": [
         ("lag_lightgbm", "stage1_single_clean"),
@@ -72,6 +84,10 @@ PAIRS = {
         ("stage1_concat", "stage1_single_clean"),
         ("stage3_recency", "stage1_single_clean"),
         ("gcn", "stage1_single_clean"),
+        ("stage2a_single", "stage1_single_clean"),
+        ("stage2a_sage_cites", "sage_cites"),
+        ("gat", "sage_cites"),
+        ("gat", "gcn"),
     ],
 }
 AGE = {"age_1y (pub 2024)": 0, "age_2y (pub 2023)": 1}
@@ -230,6 +246,9 @@ def main() -> int:
             b_all = boot[cohort].get(f"{child_id} - {parent_id}", {}).get("all")
             age1 = (child["strata"].get("age_1y (pub 2024)") or {}).get("auc")
             age2 = (child["strata"].get("age_2y (pub 2023)") or {}).get("auc")
+            roadmap_id = 2 if child_id.startswith("stage2a") or child_id.startswith("keyword") else (
+                3 if child_id.startswith("stage3") else (1 if child_id in {"gat", "gcn", "sage_cites", "stage1_single_clean", "stage1_pooled", "stage1_concat", "lag_lightgbm"} or child_id.startswith("stage1") else 1)
+            )
             if rec is None:
                 rows.append({
                     "stage": child_id, "cohort": cohort, "parent": parent_id, "metric": "auc",
@@ -237,25 +256,29 @@ def main() -> int:
                     "accepted": None,
                     "acceptance": "Thesis B is one shipped run, so this row is the seed-0 bootstrap, not the five-seed test.",
                     "auc_age_1y": age1, "auc_age_2y": age2, "bootstrap_all": b_all, "status": "ran",
+                    "roadmap_id": roadmap_id, "display_status": "Built",
                 })
                 continue
             cell = rec["all/auc"]
+            accepted = bool(cell["accept"])
             rows.append({
                 "stage": child_id, "cohort": cohort, "parent": rec.get("parent") or parent_id,
                 "metric": "auc", "mean_delta": cell["mean_delta"], "std_delta": cell["std_delta"],
-                "accepted": cell["accept"],
+                "accepted": accepted,
                 "acceptance": "mean of the five paired seed deltas exceeds their std",
                 "auc_age_1y": age1, "auc_age_2y": age2,
                 "auc_by_stratum": {k: v["auc"] for k, v in child["strata"].items()},
                 "bootstrap_all": b_all, "status": "ran",
+                "roadmap_id": roadmap_id,
+                "display_status": "Built" if accepted else "Tested (null)",
             })
 
     descoped = [
-        {"stage": "keyword clustering", "status": "descoped",
-         "reason": "Plan: starts only after a recorded Stage 3 AUC lift. Stage 3 AUC was not accepted (+0.0097 ± 0.0130 on Track A). A 3-hour tabular probe is a separate step and replaces this row only if it finishes."},
-        {"stage": "recency attention", "status": "descoped",
-         "reason": "GATv2 or TransformerConv on citation age. The plan runs it only after the weighted-mean Stage 3 (stage3_recency, alpha 0.1) shows a paired AUC lift. That lift was not accepted."},
-        {"stage": "five-horizon head", "status": "descoped",
+        {"stage": "keyword clustering", "status": "descoped", "roadmap_id": 2, "display_status": "Descoped",
+         "reason": "Plan: starts only after a recorded Stage 3 AUC lift. Stage 3 AUC was not accepted (+0.0097 ± 0.0130 on Track A). A tabular MiniLM+KMeans probe did run separately."},
+        {"stage": "recency attention", "status": "descoped", "roadmap_id": 3, "display_status": "Descoped",
+         "reason": "Learned attention (GATv2/TransformerConv) on citation age. The plan runs it only after weighted-mean Stage 3 shows a paired AUC lift. That lift was not accepted. (Distinct from the paper-paper GATv2 baseline, which did run.)"},
+        {"stage": "five-horizon head", "status": "descoped", "roadmap_id": 4, "display_status": "Descoped",
          "reason": "Stage 4 stretch: five outputs at origin 2019 for papers published 2018-2019. On the cut list, and 10-23 Nov is unused, so it is not carried into the report window."},
     ]
     payload = {

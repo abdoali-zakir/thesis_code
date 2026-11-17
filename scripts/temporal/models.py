@@ -18,7 +18,7 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 from torch_geometric.data import HeteroData
-from torch_geometric.nn import GCNConv, SAGEConv
+from torch_geometric.nn import GATv2Conv, GCNConv, SAGEConv
 from torch_geometric.utils import scatter
 
 CITES = ("paper", "cites", "paper")
@@ -138,6 +138,28 @@ class PaperGCN(nn.Module):
         data = snapshots[0]
         x = F.relu(self.conv1(data["paper"].x, data[CITES].edge_index))
         x = F.relu(self.conv2(x, data[CITES].edge_index))
+        return self.heads(x)
+
+
+class PaperGATv2(nn.Module):
+    """
+    2-layer GATv2 on the paper-paper cites graph only. Hidden 64, 4 heads, no edge attributes.
+    Layer 1 concatenates heads (out = hidden); layer 2 averages heads (out = hidden).
+    """
+
+    def __init__(self, paper_in_dim: int, hidden: int = 64, heads: int = 4):
+        super().__init__()
+        assert hidden % heads == 0, "hidden must be divisible by heads"
+        self.conv1 = GATv2Conv(paper_in_dim, hidden // heads, heads=heads, concat=True, edge_dim=None)
+        self.conv2 = GATv2Conv(hidden, hidden, heads=heads, concat=False, edge_dim=None)
+        self.heads = TwoStageHeads(hidden)
+
+    def forward(self, snapshots: list[HeteroData]) -> tuple[torch.Tensor, torch.Tensor]:
+        assert len(snapshots) == 1
+        data = snapshots[0]
+        ei = data[CITES].edge_index
+        x = F.relu(self.conv1(data["paper"].x, ei))
+        x = F.relu(self.conv2(x, ei))
         return self.heads(x)
 
 
