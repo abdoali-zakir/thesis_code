@@ -154,6 +154,7 @@ variants:
     shell_nodes: false
     model: single
     stage2a_features: true
+    stage2a_mode: full
     parent: single_clean
     comparison_role: primary
   stage2a_single_mature:
@@ -161,6 +162,7 @@ variants:
     shell_nodes: false
     model: single
     stage2a_features: true
+    stage2a_mode: full
     cohort: track_a_mature
     parent: single_clean_mature
     comparison_role: primary
@@ -169,6 +171,7 @@ variants:
     shell_nodes: false
     model: sage_cites
     stage2a_features: true
+    stage2a_mode: full
     parent: sage_cites
     comparison_role: primary
   stage2a_sage_cites_mature:
@@ -176,9 +179,51 @@ variants:
     shell_nodes: false
     model: sage_cites
     stage2a_features: true
+    stage2a_mode: full
     cohort: track_a_mature
     parent: sage_cites_mature
     comparison_role: primary
+  # Sanity-ladder controls (Track A, single_clean parent)
+  stage2a_zeros:
+    snapshots: [2024]
+    shell_nodes: false
+    model: single
+    stage2a_features: true
+    stage2a_mode: zeros
+    parent: single_clean
+    comparison_role: exploratory
+  stage2a_noise:
+    snapshots: [2024]
+    shell_nodes: false
+    model: single
+    stage2a_features: true
+    stage2a_mode: noise
+    parent: single_clean
+    comparison_role: exploratory
+  stage2a_log_deg:
+    snapshots: [2024]
+    shell_nodes: false
+    model: single
+    stage2a_features: true
+    stage2a_mode: log_deg
+    parent: single_clean
+    comparison_role: exploratory
+  stage2a_delta:
+    snapshots: [2024]
+    shell_nodes: false
+    model: single
+    stage2a_features: true
+    stage2a_mode: delta
+    parent: single_clean
+    comparison_role: exploratory
+  stage2a_author:
+    snapshots: [2024]
+    shell_nodes: false
+    model: single
+    stage2a_features: true
+    stage2a_mode: author
+    parent: single_clean
+    comparison_role: exploratory
   # --- GAT baseline (paper-paper cites only) --------------------------------------------------
   gat:
     snapshots: [2024]

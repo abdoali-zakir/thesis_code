@@ -95,12 +95,20 @@ def load_variant_data(cfg: dict, variant: dict, device: torch.device, alpha: flo
             if variant.get("stage2a_features"):
                 Tm1 = T - 1
                 data_Tm1, sc_Tm1 = snap.load_snapshot(cfg, Tm1)
-                info["feature_names"] = apply_stage2a_features(data, data_Tm1, info["feature_names"])
+                mode = variant.get("stage2a_mode", "full")
+                names, st2a_stats = apply_stage2a_features(
+                    data, data_Tm1, info["feature_names"],
+                    train_mask=data["paper"].train_mask,
+                    mode=mode,
+                )
+                info["feature_names"] = names
                 info["stage2a"] = {
                     "T": T,
                     "T_minus_1": Tm1,
+                    "mode": mode,
                     "n_extra": len(info["feature_names"]) - len(sc["feature_names"]),
                     "prev_snapshot_n_papers": sc_Tm1["n_papers"],
+                    "scale_stats": st2a_stats,
                 }
             if variant.get("cites_decay"):
                 assert alpha is not None, "variant has cites_decay: pass --alpha"

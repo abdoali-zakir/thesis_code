@@ -16,8 +16,8 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 | gcn | 5 | 0.6847 ± 0.0139 | 0.5840 ± 0.0312 | 0.6674 ± 0.0218 | 0.6915 ± 0.0093 |
 | sage_cites | 5 | 0.7285 ± 0.0049 | 0.5313 ± 0.0062 | 0.7283 ± 0.0054 | 0.7218 ± 0.0054 |
 | stage2a_degree | 5 | 0.7313 ± 0.0013 | 0.5152 ± 0.0027 | 0.7132 ± 0.0023 | 0.7361 ± 0.0014 |
-| stage2a_single | 5 | 0.5755 ± 0.0423 | 0.5851 ± 0.0139 | 0.5614 ± 0.0371 | 0.5813 ± 0.0456 |
-| stage2a_sage_cites | 5 | 0.5890 ± 0.0224 | 0.5699 ± 0.0167 | 0.5502 ± 0.0273 | 0.6053 ± 0.0115 |
+| stage2a_single | 5 | 0.7101 ± 0.0040 | 0.5476 ± 0.0291 | 0.6863 ± 0.0031 | 0.7197 ± 0.0032 |
+| stage2a_sage_cites | 5 | 0.7242 ± 0.0068 | 0.5268 ± 0.0074 | 0.7165 ± 0.0125 | 0.7253 ± 0.0034 |
 | gat | 5 | 0.6436 ± 0.0212 | 0.7056 ± 0.0592 | 0.6368 ± 0.0241 | 0.6654 ± 0.0118 |
 
 ## Mature holdout (15% of papers published 2018–2021)
@@ -31,8 +31,8 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 | stage3_recency | 5 | 0.7757 ± 0.0027 | 0.5225 ± 0.0146 | pub 2018 0.7730 ± 0.0104, pub 2019 0.8128 ± 0.0026, pub 2020 0.7605 ± 0.0045, pub 2021 0.7437 ± 0.0055 |
 | gcn | 5 | 0.7441 ± 0.0047 | 0.5724 ± 0.0161 | pub 2018 0.7319 ± 0.0091, pub 2019 0.7829 ± 0.0044, pub 2020 0.7399 ± 0.0056, pub 2021 0.7130 ± 0.0061 |
 | sage_cites | 5 | 0.7763 ± 0.0043 | 0.5111 ± 0.0056 | pub 2018 0.7800 ± 0.0033, pub 2019 0.8069 ± 0.0053, pub 2020 0.7657 ± 0.0039, pub 2021 0.7416 ± 0.0064 |
-| stage2a_single | 5 | 0.6155 ± 0.0503 | 0.5653 ± 0.0247 | pub 2018 0.6122 ± 0.0670, pub 2019 0.6490 ± 0.0572, pub 2020 0.6119 ± 0.0455, pub 2021 0.6035 ± 0.0473 |
-| stage2a_sage_cites | 5 | 0.6570 ± 0.0333 | 0.5452 ± 0.0263 | pub 2018 0.6661 ± 0.0454, pub 2019 0.6725 ± 0.0376, pub 2020 0.6549 ± 0.0279, pub 2021 0.6474 ± 0.0312 |
+| stage2a_single | 5 | 0.7776 ± 0.0047 | 0.5140 ± 0.0050 | pub 2018 0.7780 ± 0.0056, pub 2019 0.8100 ± 0.0035, pub 2020 0.7619 ± 0.0089, pub 2021 0.7477 ± 0.0077 |
+| stage2a_sage_cites | 5 | 0.7798 ± 0.0044 | 0.4937 ± 0.0047 | pub 2018 0.7866 ± 0.0053, pub 2019 0.8110 ± 0.0039, pub 2020 0.7671 ± 0.0037, pub 2021 0.7458 ± 0.0046 |
 | gat | 5 | 0.7473 ± 0.0049 | 0.5776 ± 0.0150 | pub 2018 0.7367 ± 0.0070, pub 2019 0.7704 ± 0.0047, pub 2020 0.7413 ± 0.0127, pub 2021 0.7142 ± 0.0105 |
 
 ## Paired bootstrap 95% CI, seed-0 AUC difference
@@ -63,12 +63,12 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 | track_a | stage2a_degree - lag_lightgbm | all | -0.0031 | [-0.0062, -0.0000] |
 | track_a | stage2a_degree - lag_lightgbm | age_1y (pub 2024) | -0.0021 | [-0.0083, +0.0046] |
 | track_a | stage2a_degree - lag_lightgbm | age_2y (pub 2023) | -0.0039 | [-0.0073, -0.0005] |
-| track_a | stage2a_single - stage1_single_clean | all | -0.1931 | [-0.2068, -0.1793] |
-| track_a | stage2a_single - stage1_single_clean | age_1y (pub 2024) | -0.1825 | [-0.2025, -0.1619] |
-| track_a | stage2a_single - stage1_single_clean | age_2y (pub 2023) | -0.1934 | [-0.2122, -0.1745] |
-| track_a | stage2a_sage_cites - sage_cites | all | -0.1208 | [-0.1320, -0.1097] |
-| track_a | stage2a_sage_cites - sage_cites | age_1y (pub 2024) | -0.1570 | [-0.1749, -0.1397] |
-| track_a | stage2a_sage_cites - sage_cites | age_2y (pub 2023) | -0.1026 | [-0.1172, -0.0892] |
+| track_a | stage2a_single - stage1_single_clean | all | -0.0065 | [-0.0133, +0.0004] |
+| track_a | stage2a_single - stage1_single_clean | age_1y (pub 2024) | -0.0167 | [-0.0308, -0.0034] |
+| track_a | stage2a_single - stage1_single_clean | age_2y (pub 2023) | +0.0045 | [-0.0030, +0.0121] |
+| track_a | stage2a_sage_cites - sage_cites | all | -0.0148 | [-0.0189, -0.0106] |
+| track_a | stage2a_sage_cites - sage_cites | age_1y (pub 2024) | -0.0293 | [-0.0390, -0.0189] |
+| track_a | stage2a_sage_cites - sage_cites | age_2y (pub 2023) | +0.0004 | [-0.0039, +0.0045] |
 | track_a | gat - sage_cites | all | -0.0546 | [-0.0625, -0.0469] |
 | track_a | gat - sage_cites | age_1y (pub 2024) | -0.0591 | [-0.0712, -0.0473] |
 | track_a | gat - sage_cites | age_2y (pub 2023) | -0.0410 | [-0.0508, -0.0311] |
@@ -80,8 +80,8 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 | track_a_mature | stage1_concat - stage1_single_clean | all | -0.0108 | [-0.0185, -0.0032] |
 | track_a_mature | stage3_recency - stage1_single_clean | all | +0.0039 | [-0.0035, +0.0113] |
 | track_a_mature | gcn - stage1_single_clean | all | -0.0339 | [-0.0468, -0.0204] |
-| track_a_mature | stage2a_single - stage1_single_clean | all | -0.2034 | [-0.2296, -0.1765] |
-| track_a_mature | stage2a_sage_cites - sage_cites | all | -0.1030 | [-0.1233, -0.0827] |
+| track_a_mature | stage2a_single - stage1_single_clean | all | +0.0016 | [-0.0072, +0.0099] |
+| track_a_mature | stage2a_sage_cites - sage_cites | all | +0.0035 | [-0.0021, +0.0092] |
 | track_a_mature | gat - sage_cites | all | -0.0222 | [-0.0326, -0.0118] |
 | track_a_mature | gat - gcn | all | +0.0124 | [+0.0023, +0.0232] |
 
@@ -94,8 +94,8 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 | track_a | stage3_recency | stage1_single_clean | +0.0097 ± 0.0130 | no |
 | track_a | gcn | stage1_single_clean | -0.0304 ± 0.0119 | no |
 | track_a | stage2a_degree | lag_lightgbm | -0.0017 ± 0.0028 | no |
-| track_a | stage2a_single | stage1_single_clean | -0.1396 ± 0.0493 | no |
-| track_a | stage2a_sage_cites | stage1_sage_cites | -0.1396 ± 0.0261 | no |
+| track_a | stage2a_single | stage1_single_clean | -0.0050 ± 0.0115 | no |
+| track_a | stage2a_sage_cites | stage1_sage_cites | -0.0043 ± 0.0100 | no |
 | track_a | gat | stage1_sage_cites | -0.0849 ± 0.0188 | no |
 | track_a | gat | gcn | -0.0411 ± 0.0183 | no |
 | track_a_mature | lag_lightgbm | stage1_single_clean | +0.0152 ± 0.0038 | yes |
@@ -103,8 +103,8 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 | track_a_mature | stage1_concat | stage1_single_clean_mature | +0.0010 ± 0.0079 | no |
 | track_a_mature | stage3_recency | stage1_single_clean_mature | +0.0001 ± 0.0036 | no |
 | track_a_mature | gcn | stage1_single_clean_mature | -0.0316 ± 0.0036 | no |
-| track_a_mature | stage2a_single | stage1_single_clean_mature | -0.1602 ± 0.0502 | no |
-| track_a_mature | stage2a_sage_cites | stage1_sage_cites_mature | -0.1193 ± 0.0343 | no |
+| track_a_mature | stage2a_single | stage1_single_clean_mature | +0.0019 ± 0.0050 | no |
+| track_a_mature | stage2a_sage_cites | stage1_sage_cites_mature | +0.0035 ± 0.0062 | no |
 | track_a_mature | gat | stage1_sage_cites_mature | -0.0290 ± 0.0061 | no |
 | track_a_mature | gat | gcn | +0.0032 ± 0.0082 | no |
 

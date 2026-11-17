@@ -29,3 +29,8 @@ Parents (both primary): `sage_cites` and `gcn`.
 ## Decision
 
 All primary AUC paired tests are nulls. Keep the parents. Outputs under `models/cdchgn_style/stage1_gat` and `stage1_gat_mature`.
+
+## Per-seed audit
+
+Track A seed AUCs ~0.62–0.67 (mean 0.6436 ± 0.0212); mature ~0.74–0.75 (mean 0.7473 ± 0.0049). No NaN losses, no collapse to chance (~0.5) AUC. Weak vs parents but not an implementation bug; protocol unchanged.
+

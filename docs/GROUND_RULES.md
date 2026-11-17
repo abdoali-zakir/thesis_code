@@ -52,3 +52,15 @@ Every null acceptance result and every failed run must be written down with the 
 ## (h) Language: tabular baseline
 
 Never use the word **“tuned”** for the tabular baseline (Thesis B stage B/C or lag LightGBM). Reserve “tuning slice” / “tune-selected” for GNN checkpoint and threshold selection only.
+
+## (i) Standardise added feature blocks
+
+Every feature block concatenated onto a GNN input is standardised with **train-cohort** mean and std only (fit after cohort masks are applied). Heavy-tailed counts get `log1p` first. NaNs use an explicit fill plus an indicator column. After scaling, absolute values must not exceed 20.
+
+## (j) Zero-column control
+
+Every new GNN variant that adds features needs a zero-column control of the same width. Trained with the same seeds, it must match its parent within seed noise on the primary metric before the real features are trusted.
+
+## (k) Suspected bugs vs nulls
+
+If a variant differs from its parent by more than **0.05 AUC** on the primary metric, treat it as a suspected implementation bug: run the sanity ladder (zeros → noise → single blocks → full) before recording a scientific result. Label confirmed bug outcomes **invalid**, not **null**. Keep the run files.
