@@ -184,3 +184,10 @@ Recorded after Stage 2a-in-GNN and paper–paper GATv2 runs on branch `thesis-c-
 - Paper–paper GATv2 baseline: 2 layers, hidden 64, 4 heads, no edge attributes. Parents `sage_cites` and `gcn` (both primary), both cohorts. Track A AUC 0.6436 ± 0.0212; vs sage_cites −0.0849 ± 0.0188 (null); vs gcn −0.0411 ± 0.0183 (null). Mature AUC 0.7473 ± 0.0049; vs sage_cites_mature −0.0290 ± 0.0061 (null); vs gcn_mature +0.0032 ± 0.0082 (null). Parents kept. Per-seed audit (Track A ~0.62–0.67, mature ~0.74–0.75): no NaN losses, no collapse to chance AUC; protocol unchanged. Details: `docs/results/gat.md`.
 - Headline and ablation regenerated with the fixed Stage 2a GNN numbers (scientific nulls). Learned recency attention remains descoped (distinct from this GATv2 baseline).
 
+## Amendments (embed blocks, 20–21 Nov 2026)
+
+Recorded after tabular-then-GNN embedding / cluster blocks on branch `thesis-c-final-train`. Nothing above this section is rewritten. Ground rules (i)(j)(k). Leakage tests: `tests/test_embed_blocks_leakage.py` (7 passed). Embeddings cached under `models/cdchgn_style/cache/`.
+
+- **Tabular first** (parent `lag_lightgbm`, both cohorts, 5 seeds): keyword (MiniLM→KMeans 20+50→16-d), trajectory (norm cites/year→KMeans 8+16→16-d), both, title+abstract (MiniLM 256 tok→PCA 32), plus zero controls. Track A: zeros match parent exactly (Δ 0); keyword −0.0012 ± 0.0031 (null); trajectory −0.0001 ± 0.0042 (null); both +0.0007 ± 0.0038 (null); **title_abs +0.0061 ± 0.0033 (accepted)**. Mature: keyword +0.0008 ± 0.0010 (null); trajectory +0.0015 ± 0.0027 (null); **both +0.0017 ± 0.0006 (accepted)**; title_abs −0.0021 ± 0.0021 (null). No |Δ|>0.05. Details: `docs/results/tabular_embed_probe.md`.
+- **GNN on sage_cites only** (same blocks + zeros, both cohorts, CUDA): Track A all real-block primary tests null (largest move keyword −0.0184 ± 0.0118). Mature: emb_title_sage +0.0061 ± 0.0057 (accepted); others null. Zero controls within seed noise of parent. No |Δ|>0.05 → no sanity ladder. Keep sage_cites. Details: `docs/results/embed_blocks_gnn.md`.
+

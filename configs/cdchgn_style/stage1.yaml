@@ -240,6 +240,128 @@ variants:
     parents:
       - {name: sage_cites_mature, role: primary}
       - {name: gcn_mature, role: primary}
+  # --- Embed / cluster blocks on sage_cites only (parent: sage_cites) ------------------------
+  # keyword / trajectory / both / title_abs + matching zero-column controls
+  emb_kw_sage:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: keyword
+    parent: sage_cites
+    comparison_role: primary
+  emb_kw_sage_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: keyword
+    cohort: track_a_mature
+    parent: sage_cites_mature
+    comparison_role: primary
+  emb_kw_zeros_sage:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: zeros_keyword
+    parent: sage_cites
+    comparison_role: exploratory
+  emb_kw_zeros_sage_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: zeros_keyword
+    cohort: track_a_mature
+    parent: sage_cites_mature
+    comparison_role: exploratory
+  emb_traj_sage:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: trajectory
+    parent: sage_cites
+    comparison_role: primary
+  emb_traj_sage_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: trajectory
+    cohort: track_a_mature
+    parent: sage_cites_mature
+    comparison_role: primary
+  emb_traj_zeros_sage:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: zeros_trajectory
+    parent: sage_cites
+    comparison_role: exploratory
+  emb_traj_zeros_sage_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: zeros_trajectory
+    cohort: track_a_mature
+    parent: sage_cites_mature
+    comparison_role: exploratory
+  emb_both_sage:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: both
+    parent: sage_cites
+    comparison_role: primary
+  emb_both_sage_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: both
+    cohort: track_a_mature
+    parent: sage_cites_mature
+    comparison_role: primary
+  emb_both_zeros_sage:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: zeros_both
+    parent: sage_cites
+    comparison_role: exploratory
+  emb_both_zeros_sage_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: zeros_both
+    cohort: track_a_mature
+    parent: sage_cites_mature
+    comparison_role: exploratory
+  emb_title_sage:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: title_abs
+    parent: sage_cites
+    comparison_role: primary
+  emb_title_sage_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: title_abs
+    cohort: track_a_mature
+    parent: sage_cites_mature
+    comparison_role: primary
+  emb_title_zeros_sage:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: zeros_title_abs
+    parent: sage_cites
+    comparison_role: exploratory
+  emb_title_zeros_sage_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: zeros_title_abs
+    cohort: track_a_mature
+    parent: sage_cites_mature
+    comparison_role: exploratory
 
 output:
   dir: models/cdchgn_style     # <dir>/stage1_<variant>/{metrics.json, predictions.csv, seed0.pt, runtime.json}

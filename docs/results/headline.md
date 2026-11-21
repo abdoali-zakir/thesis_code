@@ -19,6 +19,14 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 | stage2a_single | 5 | 0.7101 ± 0.0040 | 0.5476 ± 0.0291 | 0.6863 ± 0.0031 | 0.7197 ± 0.0032 |
 | stage2a_sage_cites | 5 | 0.7242 ± 0.0068 | 0.5268 ± 0.0074 | 0.7165 ± 0.0125 | 0.7253 ± 0.0034 |
 | gat | 5 | 0.6436 ± 0.0212 | 0.7056 ± 0.0592 | 0.6368 ± 0.0241 | 0.6654 ± 0.0118 |
+| tabemb_keyword | 5 | 0.7318 ± 0.0018 | 0.5159 ± 0.0019 | 0.7127 ± 0.0041 | 0.7365 ± 0.0017 |
+| tabemb_trajectory | 5 | 0.7330 ± 0.0020 | 0.5186 ± 0.0020 | 0.7127 ± 0.0043 | 0.7390 ± 0.0007 |
+| tabemb_both | 5 | 0.7337 ± 0.0018 | 0.5148 ± 0.0025 | 0.7179 ± 0.0046 | 0.7372 ± 0.0003 |
+| tabemb_title_abs | 5 | 0.7391 ± 0.0014 | 0.5116 ± 0.0015 | 0.7257 ± 0.0012 | 0.7420 ± 0.0021 |
+| emb_kw_sage | 5 | 0.7101 ± 0.0097 | 0.5343 ± 0.0038 | 0.6874 ± 0.0165 | 0.7132 ± 0.0067 |
+| emb_traj_sage | 5 | 0.7360 ± 0.0069 | 0.5403 ± 0.0036 | 0.7321 ± 0.0151 | 0.7213 ± 0.0051 |
+| emb_both_sage | 5 | 0.7305 ± 0.0039 | 0.5415 ± 0.0084 | 0.7223 ± 0.0084 | 0.7175 ± 0.0023 |
+| emb_title_sage | 5 | 0.7142 ± 0.0067 | 0.5294 ± 0.0062 | 0.6951 ± 0.0130 | 0.7168 ± 0.0039 |
 
 ## Mature holdout (15% of papers published 2018–2021)
 
@@ -34,6 +42,14 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 | stage2a_single | 5 | 0.7776 ± 0.0047 | 0.5140 ± 0.0050 | pub 2018 0.7780 ± 0.0056, pub 2019 0.8100 ± 0.0035, pub 2020 0.7619 ± 0.0089, pub 2021 0.7477 ± 0.0077 |
 | stage2a_sage_cites | 5 | 0.7798 ± 0.0044 | 0.4937 ± 0.0047 | pub 2018 0.7866 ± 0.0053, pub 2019 0.8110 ± 0.0039, pub 2020 0.7671 ± 0.0037, pub 2021 0.7458 ± 0.0046 |
 | gat | 5 | 0.7473 ± 0.0049 | 0.5776 ± 0.0150 | pub 2018 0.7367 ± 0.0070, pub 2019 0.7704 ± 0.0047, pub 2020 0.7413 ± 0.0127, pub 2021 0.7142 ± 0.0105 |
+| tabemb_keyword | 5 | 0.7916 ± 0.0014 | 0.5296 ± 0.0009 | pub 2018 0.8083 ± 0.0022, pub 2019 0.8113 ± 0.0042, pub 2020 0.7815 ± 0.0036, pub 2021 0.7556 ± 0.0041 |
+| tabemb_trajectory | 5 | 0.7923 ± 0.0018 | 0.5345 ± 0.0023 | pub 2018 0.8009 ± 0.0033, pub 2019 0.8198 ± 0.0027, pub 2020 0.7861 ± 0.0031, pub 2021 0.7501 ± 0.0040 |
+| tabemb_both | 5 | 0.7926 ± 0.0009 | 0.5267 ± 0.0018 | pub 2018 0.8098 ± 0.0086, pub 2019 0.8156 ± 0.0016, pub 2020 0.7799 ± 0.0029, pub 2021 0.7537 ± 0.0029 |
+| tabemb_title_abs | 5 | 0.7887 ± 0.0020 | 0.5202 ± 0.0020 | pub 2018 0.8043 ± 0.0056, pub 2019 0.8102 ± 0.0060, pub 2020 0.7803 ± 0.0033, pub 2021 0.7464 ± 0.0052 |
+| emb_kw_sage | 5 | 0.7798 ± 0.0018 | 0.5122 ± 0.0098 | pub 2018 0.7771 ± 0.0060, pub 2019 0.8190 ± 0.0029, pub 2020 0.7668 ± 0.0019, pub 2021 0.7443 ± 0.0033 |
+| emb_traj_sage | 5 | 0.7799 ± 0.0032 | 0.4987 ± 0.0132 | pub 2018 0.7880 ± 0.0054, pub 2019 0.8074 ± 0.0040, pub 2020 0.7667 ± 0.0030, pub 2021 0.7428 ± 0.0051 |
+| emb_both_sage | 5 | 0.7768 ± 0.0039 | 0.5058 ± 0.0112 | pub 2018 0.7829 ± 0.0063, pub 2019 0.8118 ± 0.0023, pub 2020 0.7620 ± 0.0072, pub 2021 0.7375 ± 0.0036 |
+| emb_title_sage | 5 | 0.7824 ± 0.0038 | 0.5003 ± 0.0104 | pub 2018 0.7845 ± 0.0053, pub 2019 0.8149 ± 0.0036, pub 2020 0.7714 ± 0.0070, pub 2021 0.7456 ± 0.0041 |
 
 ## Paired bootstrap 95% CI, seed-0 AUC difference
 
@@ -75,6 +91,30 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 | track_a | gat - gcn | all | -0.0091 | [-0.0158, -0.0026] |
 | track_a | gat - gcn | age_1y (pub 2024) | +0.0148 | [+0.0042, +0.0253] |
 | track_a | gat - gcn | age_2y (pub 2023) | -0.0130 | [-0.0213, -0.0040] |
+| track_a | tabemb_keyword - lag_lightgbm | all | -0.0006 | [-0.0046, +0.0035] |
+| track_a | tabemb_keyword - lag_lightgbm | age_1y (pub 2024) | +0.0004 | [-0.0092, +0.0091] |
+| track_a | tabemb_keyword - lag_lightgbm | age_2y (pub 2023) | -0.0033 | [-0.0079, +0.0011] |
+| track_a | tabemb_trajectory - lag_lightgbm | all | -0.0029 | [-0.0059, +0.0002] |
+| track_a | tabemb_trajectory - lag_lightgbm | age_1y (pub 2024) | -0.0060 | [-0.0122, +0.0001] |
+| track_a | tabemb_trajectory - lag_lightgbm | age_2y (pub 2023) | -0.0019 | [-0.0050, +0.0011] |
+| track_a | tabemb_both - lag_lightgbm | all | -0.0019 | [-0.0064, +0.0025] |
+| track_a | tabemb_both - lag_lightgbm | age_1y (pub 2024) | -0.0024 | [-0.0118, +0.0076] |
+| track_a | tabemb_both - lag_lightgbm | age_2y (pub 2023) | -0.0026 | [-0.0072, +0.0022] |
+| track_a | tabemb_title_abs - lag_lightgbm | all | +0.0077 | [+0.0027, +0.0127] |
+| track_a | tabemb_title_abs - lag_lightgbm | age_1y (pub 2024) | +0.0104 | [-0.0006, +0.0218] |
+| track_a | tabemb_title_abs - lag_lightgbm | age_2y (pub 2023) | +0.0053 | [-0.0001, +0.0108] |
+| track_a | emb_kw_sage - sage_cites | all | -0.0064 | [-0.0112, -0.0012] |
+| track_a | emb_kw_sage - sage_cites | age_1y (pub 2024) | -0.0210 | [-0.0321, -0.0095] |
+| track_a | emb_kw_sage - sage_cites | age_2y (pub 2023) | -0.0023 | [-0.0071, +0.0027] |
+| track_a | emb_traj_sage - sage_cites | all | +0.0152 | [+0.0112, +0.0193] |
+| track_a | emb_traj_sage - sage_cites | age_1y (pub 2024) | +0.0198 | [+0.0128, +0.0267] |
+| track_a | emb_traj_sage - sage_cites | age_2y (pub 2023) | +0.0033 | [-0.0010, +0.0075] |
+| track_a | emb_both_sage - sage_cites | all | +0.0078 | [+0.0035, +0.0124] |
+| track_a | emb_both_sage - sage_cites | age_1y (pub 2024) | +0.0052 | [-0.0025, +0.0134] |
+| track_a | emb_both_sage - sage_cites | age_2y (pub 2023) | -0.0019 | [-0.0069, +0.0030] |
+| track_a | emb_title_sage - sage_cites | all | -0.0097 | [-0.0147, -0.0048] |
+| track_a | emb_title_sage - sage_cites | age_1y (pub 2024) | -0.0227 | [-0.0335, -0.0114] |
+| track_a | emb_title_sage - sage_cites | age_2y (pub 2023) | -0.0052 | [-0.0108, +0.0001] |
 | track_a_mature | lag_lightgbm - stage1_single_clean | all | +0.0163 | [+0.0068, +0.0262] |
 | track_a_mature | stage1_pooled - stage1_single_clean | all | -0.0160 | [-0.0230, -0.0089] |
 | track_a_mature | stage1_concat - stage1_single_clean | all | -0.0108 | [-0.0185, -0.0032] |
@@ -84,6 +124,14 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 | track_a_mature | stage2a_sage_cites - sage_cites | all | +0.0035 | [-0.0021, +0.0092] |
 | track_a_mature | gat - sage_cites | all | -0.0222 | [-0.0326, -0.0118] |
 | track_a_mature | gat - gcn | all | +0.0124 | [+0.0023, +0.0232] |
+| track_a_mature | tabemb_keyword - lag_lightgbm | all | -0.0010 | [-0.0069, +0.0048] |
+| track_a_mature | tabemb_trajectory - lag_lightgbm | all | -0.0013 | [-0.0060, +0.0035] |
+| track_a_mature | tabemb_both - lag_lightgbm | all | +0.0009 | [-0.0051, +0.0070] |
+| track_a_mature | tabemb_title_abs - lag_lightgbm | all | -0.0050 | [-0.0126, +0.0019] |
+| track_a_mature | emb_kw_sage - sage_cites | all | +0.0043 | [-0.0015, +0.0101] |
+| track_a_mature | emb_traj_sage - sage_cites | all | +0.0025 | [-0.0036, +0.0085] |
+| track_a_mature | emb_both_sage - sage_cites | all | +0.0034 | [-0.0044, +0.0119] |
+| track_a_mature | emb_title_sage - sage_cites | all | +0.0064 | [+0.0006, +0.0129] |
 
 ## Five-seed paired tests (accept if mean delta exceeds std)
 
@@ -98,6 +146,14 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 | track_a | stage2a_sage_cites | stage1_sage_cites | -0.0043 ± 0.0100 | no |
 | track_a | gat | stage1_sage_cites | -0.0849 ± 0.0188 | no |
 | track_a | gat | gcn | -0.0411 ± 0.0183 | no |
+| track_a | tabemb_keyword | lag_lightgbm | -0.0012 ± 0.0031 | no |
+| track_a | tabemb_trajectory | lag_lightgbm | -0.0001 ± 0.0042 | no |
+| track_a | tabemb_both | lag_lightgbm | +0.0007 ± 0.0038 | no |
+| track_a | tabemb_title_abs | lag_lightgbm | +0.0061 ± 0.0033 | yes |
+| track_a | emb_kw_sage | stage1_sage_cites | -0.0184 ± 0.0118 | no |
+| track_a | emb_traj_sage | stage1_sage_cites | +0.0075 ± 0.0086 | no |
+| track_a | emb_both_sage | stage1_sage_cites | +0.0020 ± 0.0070 | no |
+| track_a | emb_title_sage | stage1_sage_cites | -0.0143 ± 0.0114 | no |
 | track_a_mature | lag_lightgbm | stage1_single_clean | +0.0152 ± 0.0038 | yes |
 | track_a_mature | stage1_pooled | stage1_single_clean_mature | -0.0191 ± 0.0070 | no |
 | track_a_mature | stage1_concat | stage1_single_clean_mature | +0.0010 ± 0.0079 | no |
@@ -107,6 +163,14 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 | track_a_mature | stage2a_sage_cites | stage1_sage_cites_mature | +0.0035 ± 0.0062 | no |
 | track_a_mature | gat | stage1_sage_cites_mature | -0.0290 ± 0.0061 | no |
 | track_a_mature | gat | gcn | +0.0032 ± 0.0082 | no |
+| track_a_mature | tabemb_keyword | lag_lightgbm | +0.0008 ± 0.0010 | no |
+| track_a_mature | tabemb_trajectory | lag_lightgbm | +0.0015 ± 0.0027 | no |
+| track_a_mature | tabemb_both | lag_lightgbm | +0.0017 ± 0.0006 | yes |
+| track_a_mature | tabemb_title_abs | lag_lightgbm | -0.0021 ± 0.0021 | no |
+| track_a_mature | emb_kw_sage | stage1_sage_cites_mature | +0.0035 ± 0.0057 | no |
+| track_a_mature | emb_traj_sage | stage1_sage_cites_mature | +0.0035 ± 0.0069 | no |
+| track_a_mature | emb_both_sage | stage1_sage_cites_mature | +0.0005 ± 0.0052 | no |
+| track_a_mature | emb_title_sage | stage1_sage_cites_mature | +0.0061 ± 0.0057 | yes |
 
 ## Descoped
 

@@ -50,6 +50,14 @@ TRACK_A = [
     ("stage2a_single", STYLE / "stage1_stage2a_single" / "metrics.json", STYLE / "stage1_stage2a_single" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
     ("stage2a_sage_cites", STYLE / "stage1_stage2a_sage_cites" / "metrics.json", STYLE / "stage1_stage2a_sage_cites" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
     ("gat", STYLE / "stage1_gat" / "metrics.json", STYLE / "stage1_gat" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("tabemb_keyword", STYLE / "tabemb_keyword_metrics.json", STYLE / "tabemb_keyword_predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("tabemb_trajectory", STYLE / "tabemb_trajectory_metrics.json", STYLE / "tabemb_trajectory_predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("tabemb_both", STYLE / "tabemb_both_metrics.json", STYLE / "tabemb_both_predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("tabemb_title_abs", STYLE / "tabemb_title_abs_metrics.json", STYLE / "tabemb_title_abs_predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("emb_kw_sage", STYLE / "stage1_emb_kw_sage" / "metrics.json", STYLE / "stage1_emb_kw_sage" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("emb_traj_sage", STYLE / "stage1_emb_traj_sage" / "metrics.json", STYLE / "stage1_emb_traj_sage" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("emb_both_sage", STYLE / "stage1_emb_both_sage" / "metrics.json", STYLE / "stage1_emb_both_sage" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("emb_title_sage", STYLE / "stage1_emb_title_sage" / "metrics.json", STYLE / "stage1_emb_title_sage" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
 ]
 MATURE = [
     ("lag_lightgbm", STYLE / "lag_lightgbm_mature_metrics.json", STYLE / "lag_lightgbm_mature_predictions.csv", "predicted_prob", "predicted_growth", ""),
@@ -62,6 +70,14 @@ MATURE = [
     ("stage2a_single", STYLE / "stage1_stage2a_single_mature" / "metrics.json", STYLE / "stage1_stage2a_single_mature" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
     ("stage2a_sage_cites", STYLE / "stage1_stage2a_sage_cites_mature" / "metrics.json", STYLE / "stage1_stage2a_sage_cites_mature" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
     ("gat", STYLE / "stage1_gat_mature" / "metrics.json", STYLE / "stage1_gat_mature" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("tabemb_keyword", STYLE / "tabemb_keyword_mature_metrics.json", STYLE / "tabemb_keyword_mature_predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("tabemb_trajectory", STYLE / "tabemb_trajectory_mature_metrics.json", STYLE / "tabemb_trajectory_mature_predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("tabemb_both", STYLE / "tabemb_both_mature_metrics.json", STYLE / "tabemb_both_mature_predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("tabemb_title_abs", STYLE / "tabemb_title_abs_mature_metrics.json", STYLE / "tabemb_title_abs_mature_predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("emb_kw_sage", STYLE / "stage1_emb_kw_sage_mature" / "metrics.json", STYLE / "stage1_emb_kw_sage_mature" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("emb_traj_sage", STYLE / "stage1_emb_traj_sage_mature" / "metrics.json", STYLE / "stage1_emb_traj_sage_mature" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("emb_both_sage", STYLE / "stage1_emb_both_sage_mature" / "metrics.json", STYLE / "stage1_emb_both_sage_mature" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("emb_title_sage", STYLE / "stage1_emb_title_sage_mature" / "metrics.json", STYLE / "stage1_emb_title_sage_mature" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
 ]
 PAIRS = {
     "track_a": [
@@ -77,6 +93,14 @@ PAIRS = {
         ("stage2a_sage_cites", "sage_cites"),
         ("gat", "sage_cites"),
         ("gat", "gcn"),
+        ("tabemb_keyword", "lag_lightgbm"),
+        ("tabemb_trajectory", "lag_lightgbm"),
+        ("tabemb_both", "lag_lightgbm"),
+        ("tabemb_title_abs", "lag_lightgbm"),
+        ("emb_kw_sage", "sage_cites"),
+        ("emb_traj_sage", "sage_cites"),
+        ("emb_both_sage", "sage_cites"),
+        ("emb_title_sage", "sage_cites"),
     ],
     "track_a_mature": [
         ("lag_lightgbm", "stage1_single_clean"),
@@ -88,6 +112,14 @@ PAIRS = {
         ("stage2a_sage_cites", "sage_cites"),
         ("gat", "sage_cites"),
         ("gat", "gcn"),
+        ("tabemb_keyword", "lag_lightgbm"),
+        ("tabemb_trajectory", "lag_lightgbm"),
+        ("tabemb_both", "lag_lightgbm"),
+        ("tabemb_title_abs", "lag_lightgbm"),
+        ("emb_kw_sage", "sage_cites"),
+        ("emb_traj_sage", "sage_cites"),
+        ("emb_both_sage", "sage_cites"),
+        ("emb_title_sage", "sage_cites"),
     ],
 }
 AGE = {"age_1y (pub 2024)": 0, "age_2y (pub 2023)": 1}

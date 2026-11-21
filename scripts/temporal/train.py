@@ -56,6 +56,7 @@ from scripts.temporal.models import (  # noqa: E402
     SingleSnapshotSAGE,
 )
 from scripts.temporal.stage2a_features import apply_stage2a_features  # noqa: E402
+from scripts.temporal.embed_blocks import apply_embed_block_to_graph  # noqa: E402
 
 AGE_LABEL = {0: "age_1y (pub 2024)", 1: "age_2y (pub 2023)"}   # Track A labels, kept for buckets.py
 
@@ -109,6 +110,19 @@ def load_variant_data(cfg: dict, variant: dict, device: torch.device, alpha: flo
                     "n_extra": len(info["feature_names"]) - len(sc["feature_names"]),
                     "prev_snapshot_n_papers": sc_Tm1["n_papers"],
                     "scale_stats": st2a_stats,
+                }
+            if variant.get("embed_block"):
+                block = variant["embed_block"]
+                n_before = data["paper"].x.size(1)
+                names, emb_stats = apply_embed_block_to_graph(
+                    data, gidx, block, origin=T, cfg=cfg,
+                    train_mask=data["paper"].train_mask,
+                )
+                info["feature_names"] = list(info["feature_names"]) + names
+                info["embed_block"] = {
+                    "block": block,
+                    "n_extra": data["paper"].x.size(1) - n_before,
+                    "scale_stats": emb_stats,
                 }
             if variant.get("cites_decay"):
                 assert alpha is not None, "variant has cites_decay: pass --alpha"
