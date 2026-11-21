@@ -363,6 +363,69 @@ variants:
     parent: sage_cites_mature
     comparison_role: exploratory
 
+  # --- Recency GATv2 (paper–paper cites only; root skip; no author edges) --------------------
+  # Scope: paper–paper only, based on the paper–paper control (sage_cites / gat) result.
+  # Age = T − citing paper publication year. Primary parent = control (0). Exploratory: sage_cites, decay.
+  gat_recency_control:           # (0) same backbone, no time term; primary parent for (i)/(ii)
+    snapshots: [2024]
+    shell_nodes: false
+    model: gat_recency_control
+    time_mode: none
+    parents:
+      - {name: sage_cites, role: exploratory}
+      - {name: decay_alpha0.1, role: exploratory, dir: stage1_decay_alpha0.1}
+  gat_recency_control_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: gat_recency_control
+    time_mode: none
+    cohort: track_a_mature
+    parents:
+      - {name: sage_cites_mature, role: exploratory}
+      - {name: decay_mature_alpha0.1, role: exploratory, dir: stage1_decay_mature_alpha0.1}
+  gat_recency_alpha:             # (i) logit bias −alpha·age; alpha per head, init 0.1
+    snapshots: [2024]
+    shell_nodes: false
+    model: gat_recency_alpha
+    time_mode: alpha_bias
+    alpha_init: 0.1
+    parents:
+      - {name: gat_recency_control, role: primary}
+      - {name: sage_cites, role: exploratory}
+      - {name: decay_alpha0.1, role: exploratory, dir: stage1_decay_alpha0.1}
+  gat_recency_alpha_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: gat_recency_alpha
+    time_mode: alpha_bias
+    alpha_init: 0.1
+    cohort: track_a_mature
+    parents:
+      - {name: gat_recency_control_mature, role: primary}
+      - {name: sage_cites_mature, role: exploratory}
+      - {name: decay_mature_alpha0.1, role: exploratory, dir: stage1_decay_mature_alpha0.1}
+  gat_recency_t2v:               # (ii) Time2Vec(age) edge features, dim 8
+    snapshots: [2024]
+    shell_nodes: false
+    model: gat_recency_t2v
+    time_mode: time2vec
+    t2v_dim: 8
+    parents:
+      - {name: gat_recency_control, role: primary}
+      - {name: sage_cites, role: exploratory}
+      - {name: decay_alpha0.1, role: exploratory, dir: stage1_decay_alpha0.1}
+  gat_recency_t2v_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: gat_recency_t2v
+    time_mode: time2vec
+    t2v_dim: 8
+    cohort: track_a_mature
+    parents:
+      - {name: gat_recency_control_mature, role: primary}
+      - {name: sage_cites_mature, role: exploratory}
+      - {name: decay_mature_alpha0.1, role: exploratory, dir: stage1_decay_mature_alpha0.1}
+
 output:
   dir: models/cdchgn_style     # <dir>/stage1_<variant>/{metrics.json, predictions.csv, seed0.pt, runtime.json}
   results_md: docs/results/stage1.md

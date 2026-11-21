@@ -51,6 +51,7 @@ from scripts.temporal.models import (  # noqa: E402
     ConcatPooledSAGE,
     PaperGATv2,
     PaperGCN,
+    PaperRecencyGAT,
     PaperSAGE,
     PooledHeteroSAGE,
     SingleSnapshotSAGE,
@@ -73,6 +74,15 @@ def add_decay_weights(data, alpha: float, T: int) -> dict:
     data[CITES].edge_weight = torch.exp(-alpha * age)
     return {"alpha": alpha, "n_edges": int(src.numel()), "mean_age": float(age.mean()) if src.numel() else 0.0,
             "mean_weight": float(data[CITES].edge_weight.mean()) if src.numel() else 0.0}
+
+
+def attach_cite_ages(data, T: int) -> dict:
+    """Age = T − citing paper publication year (edge_index[0] = citer). Used by recency GAT."""
+    src = data[CITES].edge_index[0]
+    age = (int(T) - data["paper"].year[src]).clamp(min=0).float()
+    data[CITES].age = age
+    return {"n_edges": int(src.numel()), "mean_age": float(age.mean()) if src.numel() else 0.0,
+            "max_age": float(age.max()) if src.numel() else 0.0}
 
 
 def load_variant_data(cfg: dict, variant: dict, device: torch.device, alpha: float | None) -> tuple[list, dict, dict]:
@@ -127,6 +137,9 @@ def load_variant_data(cfg: dict, variant: dict, device: torch.device, alpha: flo
             if variant.get("cites_decay"):
                 assert alpha is not None, "variant has cites_decay: pass --alpha"
                 info["decay"] = add_decay_weights(data, float(alpha), T)
+        if str(variant.get("model", "")).startswith("gat_recency"):
+            info.setdefault("cite_ages", {})
+            info["cite_ages"][str(T)] = attach_cite_ages(data, T)
         snaps.append(data.to(device))
     return snaps, info, gidx
 
@@ -184,6 +197,21 @@ def build_model(vcfg: dict, tcfg: dict, in_dim: int, n_auth: int, n_pap: int) ->
         return PaperSAGE(in_dim, tcfg["hidden"])
     if kind == "gat":
         return PaperGATv2(in_dim, tcfg["hidden"], heads=int(tcfg.get("gat_heads", 4)))
+    if kind.startswith("gat_recency"):
+        mode = vcfg.get("time_mode") or {
+            "gat_recency_control": "none",
+            "gat_recency_alpha": "alpha_bias",
+            "gat_recency_t2v": "time2vec",
+        }.get(kind, "none")
+        return PaperRecencyGAT(
+            in_dim,
+            tcfg["hidden"],
+            heads=int(tcfg.get("gat_heads", 4)),
+            time_mode=mode,
+            t2v_dim=int(vcfg.get("t2v_dim", tcfg.get("t2v_dim", 8))),
+            alpha_init=float(vcfg.get("alpha_init", 0.1)),
+            fix_alpha=vcfg.get("fix_alpha", None),
+        )
     raise ValueError(kind)
 
 

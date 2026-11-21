@@ -19,7 +19,10 @@ import torch.nn.functional as F
 from torch import nn
 from torch_geometric.data import HeteroData
 from torch_geometric.nn import GATv2Conv, GCNConv, SAGEConv
-from torch_geometric.utils import scatter
+from torch_geometric.utils import scatter, softmax as tg_softmax
+from torch_geometric.typing import Adj, OptTensor, PairTensor
+from typing import Optional, Tuple, Union
+from torch import Tensor
 
 CITES = ("paper", "cites", "paper")
 WRITES = ("author", "writes", "paper")
@@ -222,6 +225,150 @@ class PaperGATv2(nn.Module):
         x = F.relu(self.conv1(data["paper"].x, ei))
         x = F.relu(self.conv2(x, ei))
         return self.heads(x)
+
+
+class Time2Vec(nn.Module):
+    """Kazemi et al. Time2Vec: [ω0 t + φ0, sin(ω_i t + φ_i)...]."""
+
+    def __init__(self, dim: int = 8):
+        super().__init__()
+        assert dim >= 1
+        self.dim = int(dim)
+        self.freq = nn.Parameter(torch.randn(dim) * 0.1)
+        self.phase = nn.Parameter(torch.zeros(dim))
+
+    def forward(self, t: torch.Tensor) -> torch.Tensor:
+        # t: [E] ages
+        z = self.freq * t.unsqueeze(-1) + self.phase  # [E, dim]
+        if self.dim == 1:
+            return z
+        return torch.cat([z[:, :1], torch.sin(z[:, 1:])], dim=-1)
+
+
+class GATv2AlphaBiasConv(GATv2Conv):
+    """GATv2Conv (no self-loops) with attention logit bias −alpha_h · age (age passed as edge_attr)."""
+
+    def __init__(self, in_channels: int, out_channels: int, heads: int = 4, concat: bool = True,
+                 alpha_init: float = 0.1, **kwargs):
+        kwargs.pop("edge_dim", None)
+        super().__init__(
+            in_channels, out_channels, heads=heads, concat=concat,
+            edge_dim=None, add_self_loops=False, **kwargs,
+        )
+        self.alpha = nn.Parameter(torch.full((heads,), float(alpha_init)))
+
+    def edge_update(self, x_j: Tensor, x_i: Tensor, edge_attr: OptTensor,
+                    index: Tensor, ptr: OptTensor, dim_size: Optional[int]) -> Tensor:
+        x = F.leaky_relu(x_i + x_j, self.negative_slope)
+        alpha = (x * self.att).sum(dim=-1)
+        if edge_attr is not None:
+            age = edge_attr.view(-1)
+            alpha = alpha - self.alpha.view(1, -1) * age.unsqueeze(-1)
+        alpha = tg_softmax(alpha, index, ptr, dim_size)
+        alpha = F.dropout(alpha, p=self.dropout, training=self.training)
+        return alpha
+
+
+class PaperRecencyGAT(nn.Module):
+    """
+    Paper–paper cites only (no author edges): scope choice based on the paper–paper control
+    (sage_cites / gat) result. Two GATv2 layers with explicit root skip
+        h = W_root x + AttentionAggregate(neighbours)
+    (add_self_loops=False). time_mode: none | alpha_bias | time2vec.
+    """
+
+    def __init__(
+        self,
+        paper_in_dim: int,
+        hidden: int = 64,
+        heads: int = 4,
+        time_mode: str | None = None,
+        t2v_dim: int = 8,
+        alpha_init: float = 0.1,
+        fix_alpha: float | None = None,
+    ):
+        super().__init__()
+        assert hidden % heads == 0
+        self.time_mode = time_mode or "none"
+        self.t2v_dim = int(t2v_dim)
+        out = hidden // heads
+        # Control is exactly alpha_bias with alpha fixed at 0 (GROUND_RULES equivalence test).
+        self._use_alpha_conv = self.time_mode in ("none", "alpha_bias")
+        edge_dim = self.t2v_dim if self.time_mode == "time2vec" else None
+
+        def make_conv(in_c, out_c, concat):
+            if self._use_alpha_conv:
+                return GATv2AlphaBiasConv(
+                    in_c, out_c, heads=heads, concat=concat, alpha_init=alpha_init,
+                )
+            return GATv2Conv(
+                in_c, out_c, heads=heads, concat=concat,
+                edge_dim=edge_dim, add_self_loops=False,
+            )
+
+        self.conv1 = make_conv(paper_in_dim, out, concat=True)
+        self.conv2 = make_conv(hidden, hidden, concat=False)
+        self.root1 = nn.Linear(paper_in_dim, hidden)
+        self.root2 = nn.Linear(hidden, hidden)
+        self.t2v = Time2Vec(self.t2v_dim) if self.time_mode == "time2vec" else None
+        freeze = None
+        if self.time_mode == "none":
+            freeze = 0.0 if fix_alpha is None else float(fix_alpha)
+        elif fix_alpha is not None and self.time_mode == "alpha_bias":
+            freeze = float(fix_alpha)
+        if freeze is not None and self._use_alpha_conv:
+            with torch.no_grad():
+                self.conv1.alpha.fill_(freeze)
+                self.conv2.alpha.fill_(freeze)
+            self.conv1.alpha.requires_grad_(False)
+            self.conv2.alpha.requires_grad_(False)
+        self.heads = TwoStageHeads(hidden)
+
+    def _edge_attr(self, age: torch.Tensor | None) -> torch.Tensor | None:
+        if age is None:
+            return None
+        if self._use_alpha_conv:
+            return age  # logit bias −alpha·age (alpha=0 for control)
+        if self.time_mode == "time2vec":
+            assert self.t2v is not None
+            return self.t2v(age)
+        return None
+
+    def encode(self, data: HeteroData) -> torch.Tensor:
+        ei = data[CITES].edge_index
+        age = getattr(data[CITES], "age", None)
+        ea = self._edge_attr(age)
+        x0 = data["paper"].x
+        x = F.relu(self.root1(x0) + self.conv1(x0, ei, edge_attr=ea))
+        x = F.relu(self.root2(x) + self.conv2(x, ei, edge_attr=ea))
+        return x
+
+    def forward(self, snapshots: list[HeteroData]) -> tuple[torch.Tensor, torch.Tensor]:
+        assert len(snapshots) == 1
+        return self.heads(self.encode(snapshots[0]))
+
+    def attention_logits_layer1(self, data: HeteroData) -> torch.Tensor:
+        """Pre-softmax layer-1 attention logits [E, H] for leakage tests."""
+        x = data["paper"].x
+        ei = data[CITES].edge_index
+        age = getattr(data[CITES], "age", None)
+        conv = self.conv1
+        H, C = conv.heads, conv.out_channels
+        src, dst = ei
+        x_l = conv.lin_l(x).view(-1, H, C)
+        x_r = x_l if getattr(conv, "share_weights", False) else conv.lin_r(x).view(-1, H, C)
+        x_j, x_i = x_l[src], x_r[dst]
+        h = x_i + x_j
+        if self.time_mode == "time2vec":
+            assert age is not None and conv.lin_edge is not None and self.t2v is not None
+            ea = conv.lin_edge(self.t2v(age)).view(-1, H, C)
+            h = h + ea
+        h = F.leaky_relu(h, conv.negative_slope)
+        logits = (h * conv.att).sum(dim=-1)
+        if self._use_alpha_conv:
+            assert age is not None
+            logits = logits - conv.alpha.view(1, -1) * age.unsqueeze(-1)
+        return logits
 
 
 class SingleSnapshotSAGE(nn.Module):
