@@ -215,3 +215,11 @@ Nothing above this section is rewritten. GROUND_RULES **(o)** added: paired outc
 - **Runtime recorded:** baselines `runtime.json` has `device=cpu`, `torch_build=2.13.0+cpu`; Stage 4 GNN runs keep `device=cuda`, `torch=2.11.0+cu128`.
 - Headline / ablation / Stage 4 docs relabeled under (o). Earlier Amendments that said “null” for a child whose signed mean delta already exceeded the std in the bad direction are to be read as **worse** (e.g. GAT vs sage_cites Track A −0.0850 ± 0.0186; Stage 2a raw concat **invalid** unchanged). Cases that failed the accept bar without clearing the bad-direction bar stay **no difference**.
 
+## Amendments (recency GATv2, 21 Nov 2026)
+
+Nothing above this section is rewritten. Paper–paper cites only (no author edges; scope from the paper–paper control result). Backbone: 2-layer GATv2 with root skip `h = W_root x + attn`. Age = T − citing-paper year. Variants: (0) control, (i) learned α logit bias init 0.1, (ii) Time2Vec dim 8. Primary parent = control. Exploratory: sage_cites, weighted-mean decay. Leakage: `tests/test_recency_gat_leakage.py` (4 passed). Five seeds, both cohorts, tune checkpoints, CUDA. All six runs finished in ~15 min (4h budget unused).
+
+- Track A AUC: control 0.7197 ± 0.0097; alpha 0.7205 ± 0.0091 (vs control +0.0008 ± 0.0015, **no difference**); t2v 0.7126 ± 0.0162 (vs control −0.0071 ± 0.0106, **no difference**).
+- Mature: control 0.7744 ± 0.0077; alpha 0.7732 ± 0.0073 (**no difference**); t2v 0.7727 ± 0.0062 (**no difference**).
+- Keep the control. Learned recency attention remains without an accepted primary lift. Details: `docs/results/recency_gat.md`.
+

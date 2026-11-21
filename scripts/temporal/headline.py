@@ -58,6 +58,9 @@ TRACK_A = [
     ("emb_traj_sage", STYLE / "stage1_emb_traj_sage" / "metrics.json", STYLE / "stage1_emb_traj_sage" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
     ("emb_both_sage", STYLE / "stage1_emb_both_sage" / "metrics.json", STYLE / "stage1_emb_both_sage" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
     ("emb_title_sage", STYLE / "stage1_emb_title_sage" / "metrics.json", STYLE / "stage1_emb_title_sage" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("gat_recency_control", STYLE / "stage1_gat_recency_control" / "metrics.json", STYLE / "stage1_gat_recency_control" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("gat_recency_alpha", STYLE / "stage1_gat_recency_alpha" / "metrics.json", STYLE / "stage1_gat_recency_alpha" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("gat_recency_t2v", STYLE / "stage1_gat_recency_t2v" / "metrics.json", STYLE / "stage1_gat_recency_t2v" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
 ]
 MATURE = [
     ("lag_lightgbm", STYLE / "lag_lightgbm_mature_metrics.json", STYLE / "lag_lightgbm_mature_predictions.csv", "predicted_prob", "predicted_growth", ""),
@@ -78,6 +81,9 @@ MATURE = [
     ("emb_traj_sage", STYLE / "stage1_emb_traj_sage_mature" / "metrics.json", STYLE / "stage1_emb_traj_sage_mature" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
     ("emb_both_sage", STYLE / "stage1_emb_both_sage_mature" / "metrics.json", STYLE / "stage1_emb_both_sage_mature" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
     ("emb_title_sage", STYLE / "stage1_emb_title_sage_mature" / "metrics.json", STYLE / "stage1_emb_title_sage_mature" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("gat_recency_control", STYLE / "stage1_gat_recency_control_mature" / "metrics.json", STYLE / "stage1_gat_recency_control_mature" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("gat_recency_alpha", STYLE / "stage1_gat_recency_alpha_mature" / "metrics.json", STYLE / "stage1_gat_recency_alpha_mature" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
+    ("gat_recency_t2v", STYLE / "stage1_gat_recency_t2v_mature" / "metrics.json", STYLE / "stage1_gat_recency_t2v_mature" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
 ]
 PAIRS = {
     "track_a": [
@@ -101,6 +107,9 @@ PAIRS = {
         ("emb_traj_sage", "sage_cites"),
         ("emb_both_sage", "sage_cites"),
         ("emb_title_sage", "sage_cites"),
+        ("gat_recency_alpha", "gat_recency_control"),
+        ("gat_recency_t2v", "gat_recency_control"),
+        ("gat_recency_control", "sage_cites"),
     ],
     "track_a_mature": [
         ("lag_lightgbm", "stage1_single_clean"),
@@ -120,6 +129,9 @@ PAIRS = {
         ("emb_traj_sage", "sage_cites"),
         ("emb_both_sage", "sage_cites"),
         ("emb_title_sage", "sage_cites"),
+        ("gat_recency_alpha", "gat_recency_control"),
+        ("gat_recency_t2v", "gat_recency_control"),
+        ("gat_recency_control", "sage_cites"),
     ],
 }
 AGE = {"age_1y (pub 2024)": 0, "age_2y (pub 2023)": 1}
@@ -321,8 +333,8 @@ def main() -> int:
     descoped = [
         {"stage": "keyword clustering", "status": "descoped", "roadmap_id": 2, "display_status": "Descoped",
          "reason": "Plan: starts only after a recorded Stage 3 AUC lift. Stage 3 AUC was not accepted (+0.0097 ± 0.0130 on Track A). A tabular MiniLM+KMeans probe did run separately."},
-        {"stage": "recency attention", "status": "descoped", "roadmap_id": 3, "display_status": "Descoped",
-         "reason": "Learned attention (GATv2/TransformerConv) on citation age. The plan runs it only after weighted-mean Stage 3 shows a paired AUC lift. That lift was not accepted. (Distinct from the paper-paper GATv2 baseline, which did run.)"},
+        {"stage": "recency attention (hetero / author edges)", "status": "descoped", "roadmap_id": 3, "display_status": "Descoped",
+         "reason": "Hetero/author-edge learned recency stays descoped. A paper–paper root-skip GATv2 with alpha bias and Time2Vec did run (docs/results/recency_gat.md); primary tests vs control were no difference."},
     ]
     # Stage 4 Track B (RMSLE primary); separate cohort from Track A / mature AUC tables.
     track_b = {}

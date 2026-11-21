@@ -1,0 +1,54 @@
+{
+  "started": "2026-11-21T21:34:40",
+  "finished": "2026-11-21T21:49:25",
+  "budget_hours": 4.0,
+  "elapsed_hours": 0.24568696498870848,
+  "device": "cuda",
+  "completed": [
+    {
+      "variant": "gat_recency_control",
+      "status": "complete",
+      "seconds": 133.99872207641602,
+      "returncode": 0
+    },
+    {
+      "variant": "gat_recency_control_mature",
+      "status": "complete",
+      "seconds": 132.58023309707642,
+      "returncode": 0
+    },
+    {
+      "variant": "gat_recency_alpha",
+      "status": "complete",
+      "seconds": 168.85448789596558,
+      "returncode": 0
+    },
+    {
+      "variant": "gat_recency_alpha_mature",
+      "status": "complete",
+      "seconds": 142.79231452941895,
+      "returncode": 0
+    },
+    {
+      "variant": "gat_recency_t2v",
+      "status": "complete",
+      "seconds": 161.68459177017212,
+      "returncode": 0
+    },
+    {
+      "variant": "gat_recency_t2v_mature",
+      "status": "complete",
+      "seconds": 144.47489309310913,
+      "returncode": 0
+    }
+  ],
+  "partial": [],
+  "variants": [
+    "gat_recency_control",
+    "gat_recency_control_mature",
+    "gat_recency_alpha",
+    "gat_recency_alpha_mature",
+    "gat_recency_t2v",
+    "gat_recency_t2v_mature"
+  ]
+}

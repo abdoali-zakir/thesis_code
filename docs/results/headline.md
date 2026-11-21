@@ -27,6 +27,9 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 | emb_traj_sage | 5 | 0.7360 ± 0.0069 | 0.5403 ± 0.0036 | 0.7321 ± 0.0151 | 0.7213 ± 0.0051 |
 | emb_both_sage | 5 | 0.7305 ± 0.0039 | 0.5415 ± 0.0084 | 0.7223 ± 0.0084 | 0.7175 ± 0.0023 |
 | emb_title_sage | 5 | 0.7142 ± 0.0067 | 0.5294 ± 0.0062 | 0.6951 ± 0.0130 | 0.7168 ± 0.0039 |
+| gat_recency_control | 5 | 0.7197 ± 0.0097 | 0.5308 ± 0.0068 | 0.7093 ± 0.0126 | 0.7137 ± 0.0102 |
+| gat_recency_alpha | 5 | 0.7205 ± 0.0091 | 0.5334 ± 0.0089 | 0.7112 ± 0.0121 | 0.7141 ± 0.0096 |
+| gat_recency_t2v | 5 | 0.7126 ± 0.0162 | 0.5272 ± 0.0109 | 0.6917 ± 0.0319 | 0.7165 ± 0.0070 |
 
 ## Mature holdout (15% of papers published 2018–2021)
 
@@ -50,6 +53,9 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 | emb_traj_sage | 5 | 0.7799 ± 0.0032 | 0.4987 ± 0.0132 | pub 2018 0.7880 ± 0.0054, pub 2019 0.8074 ± 0.0040, pub 2020 0.7667 ± 0.0030, pub 2021 0.7428 ± 0.0051 |
 | emb_both_sage | 5 | 0.7768 ± 0.0039 | 0.5058 ± 0.0112 | pub 2018 0.7829 ± 0.0063, pub 2019 0.8118 ± 0.0023, pub 2020 0.7620 ± 0.0072, pub 2021 0.7375 ± 0.0036 |
 | emb_title_sage | 5 | 0.7824 ± 0.0038 | 0.5003 ± 0.0104 | pub 2018 0.7845 ± 0.0053, pub 2019 0.8149 ± 0.0036, pub 2020 0.7714 ± 0.0070, pub 2021 0.7456 ± 0.0041 |
+| gat_recency_control | 5 | 0.7744 ± 0.0077 | 0.5156 ± 0.0107 | pub 2018 0.7832 ± 0.0098, pub 2019 0.8024 ± 0.0092, pub 2020 0.7776 ± 0.0098, pub 2021 0.7361 ± 0.0091 |
+| gat_recency_alpha | 5 | 0.7732 ± 0.0073 | 0.5255 ± 0.0133 | pub 2018 0.7802 ± 0.0112, pub 2019 0.8019 ± 0.0090, pub 2020 0.7758 ± 0.0107, pub 2021 0.7357 ± 0.0080 |
+| gat_recency_t2v | 5 | 0.7727 ± 0.0062 | 0.5204 ± 0.0126 | pub 2018 0.7811 ± 0.0106, pub 2019 0.8010 ± 0.0065, pub 2020 0.7664 ± 0.0080, pub 2021 0.7360 ± 0.0054 |
 
 ## Paired bootstrap 95% CI, seed-0 AUC difference
 
@@ -115,6 +121,15 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 | track_a | emb_title_sage - sage_cites | all | -0.0097 | [-0.0147, -0.0048] |
 | track_a | emb_title_sage - sage_cites | age_1y (pub 2024) | -0.0227 | [-0.0335, -0.0114] |
 | track_a | emb_title_sage - sage_cites | age_2y (pub 2023) | -0.0052 | [-0.0108, +0.0001] |
+| track_a | gat_recency_alpha - gat_recency_control | all | +0.0028 | [+0.0024, +0.0032] |
+| track_a | gat_recency_alpha - gat_recency_control | age_1y (pub 2024) | +0.0042 | [+0.0034, +0.0051] |
+| track_a | gat_recency_alpha - gat_recency_control | age_2y (pub 2023) | +0.0026 | [+0.0021, +0.0032] |
+| track_a | gat_recency_t2v - gat_recency_control | all | -0.0145 | [-0.0175, -0.0115] |
+| track_a | gat_recency_t2v - gat_recency_control | age_1y (pub 2024) | -0.0308 | [-0.0368, -0.0246] |
+| track_a | gat_recency_t2v - gat_recency_control | age_2y (pub 2023) | -0.0029 | [-0.0074, +0.0019] |
+| track_a | gat_recency_control - sage_cites | all | -0.0127 | [-0.0187, -0.0068] |
+| track_a | gat_recency_control - sage_cites | age_1y (pub 2024) | -0.0282 | [-0.0429, -0.0147] |
+| track_a | gat_recency_control - sage_cites | age_2y (pub 2023) | -0.0116 | [-0.0183, -0.0052] |
 | track_a_mature | lag_lightgbm - stage1_single_clean | all | +0.0163 | [+0.0068, +0.0262] |
 | track_a_mature | stage1_pooled - stage1_single_clean | all | -0.0160 | [-0.0230, -0.0089] |
 | track_a_mature | stage1_concat - stage1_single_clean | all | -0.0108 | [-0.0185, -0.0032] |
@@ -132,6 +147,9 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 | track_a_mature | emb_traj_sage - sage_cites | all | +0.0025 | [-0.0036, +0.0085] |
 | track_a_mature | emb_both_sage - sage_cites | all | +0.0034 | [-0.0044, +0.0119] |
 | track_a_mature | emb_title_sage - sage_cites | all | +0.0064 | [+0.0006, +0.0129] |
+| track_a_mature | gat_recency_alpha - gat_recency_control | all | -0.0002 | [-0.0012, +0.0009] |
+| track_a_mature | gat_recency_t2v - gat_recency_control | all | -0.0040 | [-0.0116, +0.0037] |
+| track_a_mature | gat_recency_control - sage_cites | all | +0.0001 | [-0.0069, +0.0068] |
 
 ## Five-seed paired tests (GROUND_RULES (o): improved / worse / no difference)
 
@@ -154,6 +172,9 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 | track_a | emb_traj_sage | stage1_sage_cites | auc | +0.0075 ± 0.0086 | no difference |
 | track_a | emb_both_sage | stage1_sage_cites | auc | +0.0020 ± 0.0070 | no difference |
 | track_a | emb_title_sage | stage1_sage_cites | auc | -0.0143 ± 0.0114 | worse |
+| track_a | gat_recency_alpha | stage1_gat_recency_control | auc | +0.0008 ± 0.0015 | no difference |
+| track_a | gat_recency_t2v | stage1_gat_recency_control | auc | -0.0071 ± 0.0106 | no difference |
+| track_a | gat_recency_control | stage1_sage_cites | auc | -0.0089 ± 0.0137 | no difference |
 | track_a_mature | lag_lightgbm | stage1_single_clean | auc | +0.0152 ± 0.0038 | improved |
 | track_a_mature | stage1_pooled | stage1_single_clean_mature | auc | -0.0191 ± 0.0070 | worse |
 | track_a_mature | stage1_concat | stage1_single_clean_mature | auc | +0.0010 ± 0.0079 | no difference |
@@ -171,13 +192,15 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 | track_a_mature | emb_traj_sage | stage1_sage_cites_mature | auc | +0.0035 ± 0.0069 | no difference |
 | track_a_mature | emb_both_sage | stage1_sage_cites_mature | auc | +0.0005 ± 0.0052 | no difference |
 | track_a_mature | emb_title_sage | stage1_sage_cites_mature | auc | +0.0061 ± 0.0057 | improved |
+| track_a_mature | gat_recency_alpha | stage1_gat_recency_control_mature | auc | -0.0012 ± 0.0017 | no difference |
+| track_a_mature | gat_recency_t2v | stage1_gat_recency_control_mature | auc | -0.0017 ± 0.0113 | no difference |
+| track_a_mature | gat_recency_control | stage1_sage_cites_mature | auc | -0.0019 ± 0.0107 | no difference |
 | track_b | stage4_gnn | lag_lightgbm_multi | rmsle | -0.0368 ± 0.0093 | worse |
 | track_b | stage4_gnn_pooled | lag_lightgbm_multi | rmsle | -0.0454 ± 0.0068 | worse |
 
-
 ## Track B (Stage 4; eval pub 2018–2019 at origin 2019; Y1–Y5; primary RMSLE)
 
-Separate cohort from Track A. Parent = multi-output lag LightGBM (seeds set `random_state` / `bagging_seed` / `feature_fraction_seed`). GNN predicts log1p counts with MSE; checkpoints on the tuning slice. Outcomes per GROUND_RULES (o).
+Separate cohort from Track A. Parent = multi-output lag LightGBM. GNN predicts log1p counts with MSE; checkpoints on the tuning slice.
 
 | model | seeds | overall RMSLE | overall MALE | paired vs parent (RMSLE) |
 |---|---:|---|---|---|
@@ -189,10 +212,9 @@ Track A Y1 (existing `sage_cites`, separate cohort — origin 2024 / label 2025)
 
 Details: `docs/results/stage4_baselines.md`, `docs/results/stage4_gnn.md`.
 
-
 ## Descoped
 
 - **keyword clustering.** Plan: starts only after a recorded Stage 3 AUC lift. Stage 3 AUC was not accepted (+0.0097 ± 0.0130 on Track A). A tabular MiniLM+KMeans probe did run separately.
 
-- **recency attention.** Learned attention (GATv2/TransformerConv) on citation age. The plan runs it only after weighted-mean Stage 3 shows a paired AUC lift. That lift was not accepted. (Distinct from the paper-paper GATv2 baseline, which did run.)
+- **recency attention (hetero / author edges).** Hetero/author-edge learned recency stays descoped. A paper–paper root-skip GATv2 with alpha bias and Time2Vec did run (docs/results/recency_gat.md); primary tests vs control were no difference.
 

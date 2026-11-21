@@ -748,6 +748,111 @@
             }
           }
         }
+      },
+      "gat_recency_control": {
+        "n_seeds": 5,
+        "strata": {
+          "all": {
+            "auc": {
+              "mean": 0.7196805484954002,
+              "std": 0.009714957475075614
+            },
+            "rmsle": {
+              "mean": 0.5308465894221889,
+              "std": 0.006840162098915004
+            }
+          },
+          "age_1y (pub 2024)": {
+            "auc": {
+              "mean": 0.7093473263288183,
+              "std": 0.012589701219142678
+            },
+            "rmsle": {
+              "mean": 0.5132532318489155,
+              "std": 0.00509298110151393
+            }
+          },
+          "age_2y (pub 2023)": {
+            "auc": {
+              "mean": 0.7137450993369135,
+              "std": 0.01015975192210484
+            },
+            "rmsle": {
+              "mean": 0.5504088250606904,
+              "std": 0.008846194719781542
+            }
+          }
+        }
+      },
+      "gat_recency_alpha": {
+        "n_seeds": 5,
+        "strata": {
+          "all": {
+            "auc": {
+              "mean": 0.7205014507443653,
+              "std": 0.009066141275636957
+            },
+            "rmsle": {
+              "mean": 0.533398536853946,
+              "std": 0.008867580503349038
+            }
+          },
+          "age_1y (pub 2024)": {
+            "auc": {
+              "mean": 0.7111911226255917,
+              "std": 0.012143439501802989
+            },
+            "rmsle": {
+              "mean": 0.5161501686935533,
+              "std": 0.008767695854382352
+            }
+          },
+          "age_2y (pub 2023)": {
+            "auc": {
+              "mean": 0.7140607610187256,
+              "std": 0.009607492270681216
+            },
+            "rmsle": {
+              "mean": 0.5525921264040393,
+              "std": 0.009458779630379595
+            }
+          }
+        }
+      },
+      "gat_recency_t2v": {
+        "n_seeds": 5,
+        "strata": {
+          "all": {
+            "auc": {
+              "mean": 0.7125825898373315,
+              "std": 0.016164238939855392
+            },
+            "rmsle": {
+              "mean": 0.5272161482332715,
+              "std": 0.010887314350996297
+            }
+          },
+          "age_1y (pub 2024)": {
+            "auc": {
+              "mean": 0.691679031561932,
+              "std": 0.03188631019065101
+            },
+            "rmsle": {
+              "mean": 0.5076191289744253,
+              "std": 0.01314695845035708
+            }
+          },
+          "age_2y (pub 2023)": {
+            "auc": {
+              "mean": 0.7165409310044265,
+              "std": 0.006980298925073531
+            },
+            "rmsle": {
+              "mean": 0.5488892840150161,
+              "std": 0.010026319467947239
+            }
+          }
+        }
       }
     },
     "track_a_mature": {
@@ -1737,6 +1842,171 @@
             "rmsle": {
               "mean": 0.5327178965500444,
               "std": 0.010629160563080815
+            }
+          }
+        }
+      },
+      "gat_recency_control": {
+        "n_seeds": 5,
+        "strata": {
+          "all": {
+            "auc": {
+              "mean": 0.7744199327615566,
+              "std": 0.007690302067543619
+            },
+            "rmsle": {
+              "mean": 0.5156278710731739,
+              "std": 0.010730917927618206
+            }
+          },
+          "pub 2018": {
+            "auc": {
+              "mean": 0.7831932773109245,
+              "std": 0.009819482944998938
+            },
+            "rmsle": {
+              "mean": 0.4868502631392806,
+              "std": 0.017400667687444988
+            }
+          },
+          "pub 2019": {
+            "auc": {
+              "mean": 0.8024182039905554,
+              "std": 0.009150662033915789
+            },
+            "rmsle": {
+              "mean": 0.4945438072235042,
+              "std": 0.015070889697474048
+            }
+          },
+          "pub 2020": {
+            "auc": {
+              "mean": 0.7776479842674534,
+              "std": 0.009831901134956777
+            },
+            "rmsle": {
+              "mean": 0.5284782626432095,
+              "std": 0.012662459913842843
+            }
+          },
+          "pub 2021": {
+            "auc": {
+              "mean": 0.736089952392884,
+              "std": 0.009091545225367204
+            },
+            "rmsle": {
+              "mean": 0.5393342316099654,
+              "std": 0.006764089145844351
+            }
+          }
+        }
+      },
+      "gat_recency_alpha": {
+        "n_seeds": 5,
+        "strata": {
+          "all": {
+            "auc": {
+              "mean": 0.7732161268899508,
+              "std": 0.007329125465124999
+            },
+            "rmsle": {
+              "mean": 0.5254783466048367,
+              "std": 0.013264645400229761
+            }
+          },
+          "pub 2018": {
+            "auc": {
+              "mean": 0.7801673380849087,
+              "std": 0.011238602274428086
+            },
+            "rmsle": {
+              "mean": 0.5016493818454391,
+              "std": 0.023510068072240646
+            }
+          },
+          "pub 2019": {
+            "auc": {
+              "mean": 0.8018914921771619,
+              "std": 0.008985124488387985
+            },
+            "rmsle": {
+              "mean": 0.5042399506244125,
+              "std": 0.01742095160646232
+            }
+          },
+          "pub 2020": {
+            "auc": {
+              "mean": 0.7757758112094395,
+              "std": 0.010696881343576782
+            },
+            "rmsle": {
+              "mean": 0.5386131500172369,
+              "std": 0.011267913989974997
+            }
+          },
+          "pub 2021": {
+            "auc": {
+              "mean": 0.735677774993736,
+              "std": 0.008049498286319566
+            },
+            "rmsle": {
+              "mean": 0.545900639763182,
+              "std": 0.008813868354322164
+            }
+          }
+        }
+      },
+      "gat_recency_t2v": {
+        "n_seeds": 5,
+        "strata": {
+          "all": {
+            "auc": {
+              "mean": 0.7727363229719288,
+              "std": 0.006191506197133469
+            },
+            "rmsle": {
+              "mean": 0.5203699632491297,
+              "std": 0.012585905589765686
+            }
+          },
+          "pub 2018": {
+            "auc": {
+              "mean": 0.7810714741428024,
+              "std": 0.010621923010352427
+            },
+            "rmsle": {
+              "mean": 0.4851856575236691,
+              "std": 0.02119702814482071
+            }
+          },
+          "pub 2019": {
+            "auc": {
+              "mean": 0.8009626112451675,
+              "std": 0.006451459008421679
+            },
+            "rmsle": {
+              "mean": 0.4952803005845756,
+              "std": 0.013006050495191402
+            }
+          },
+          "pub 2020": {
+            "auc": {
+              "mean": 0.7663598820058997,
+              "std": 0.00797083104905095
+            },
+            "rmsle": {
+              "mean": 0.5392949211031468,
+              "std": 0.014044860822960376
+            }
+          },
+          "pub 2021": {
+            "auc": {
+              "mean": 0.7360172889000249,
+              "std": 0.005353943713017378
+            },
+            "rmsle": {
+              "mean": 0.5459739395684582,
+              "std": 0.008736363120212615
             }
           }
         }
@@ -3052,6 +3322,102 @@
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         }
+      },
+      "gat_recency_alpha - gat_recency_control": {
+        "all": {
+          "delta_auc": 0.002789301527327148,
+          "boot_se": 0.00020479710617275795,
+          "ci95": [
+            0.002381401068683733,
+            0.003190154577979615
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        },
+        "age_1y (pub 2024)": {
+          "delta_auc": 0.0042103637579432585,
+          "boot_se": 0.0004318567235394857,
+          "ci95": [
+            0.003401810615767914,
+            0.005100070713930821
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        },
+        "age_2y (pub 2023)": {
+          "delta_auc": 0.0026447147575465735,
+          "boot_se": 0.0002701383795289441,
+          "ci95": [
+            0.002120643587005605,
+            0.003180658990551671
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        }
+      },
+      "gat_recency_t2v - gat_recency_control": {
+        "all": {
+          "delta_auc": -0.014472784708804087,
+          "boot_se": 0.0015283553759404282,
+          "ci95": [
+            -0.017460761228970584,
+            -0.01149940027613132
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        },
+        "age_1y (pub 2024)": {
+          "delta_auc": -0.030801903783457485,
+          "boot_se": 0.003098048831204469,
+          "ci95": [
+            -0.03675690337217315,
+            -0.024607314224997612
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        },
+        "age_2y (pub 2023)": {
+          "delta_auc": -0.002879167702176555,
+          "boot_se": 0.0023770345504438182,
+          "ci95": [
+            -0.007420351712619458,
+            0.0019168122239427235
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        }
+      },
+      "gat_recency_control - sage_cites": {
+        "all": {
+          "delta_auc": -0.012667329495150703,
+          "boot_se": 0.0030345061877373922,
+          "ci95": [
+            -0.018745479248786275,
+            -0.006833244284498762
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        },
+        "age_1y (pub 2024)": {
+          "delta_auc": -0.028202221538836225,
+          "boot_se": 0.0071254552742181015,
+          "ci95": [
+            -0.04287438548303344,
+            -0.014699161516171967
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        },
+        "age_2y (pub 2023)": {
+          "delta_auc": -0.01162286684963676,
+          "boot_se": 0.003301524859002332,
+          "ci95": [
+            -0.018293335036031352,
+            -0.005245941201797636
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        }
       }
     },
     "track_a_mature": {
@@ -3938,6 +4304,162 @@
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         }
+      },
+      "gat_recency_alpha - gat_recency_control": {
+        "all": {
+          "delta_auc": -0.00020220630987033417,
+          "boot_se": 0.0005373219655344669,
+          "ci95": [
+            -0.0012161956616420055,
+            0.0008947532894737014
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        },
+        "pub 2021": {
+          "delta_auc": -0.00035078927587073316,
+          "boot_se": 0.0006121472124944984,
+          "ci95": [
+            -0.001543983049865455,
+            0.0008845427862810922
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        },
+        "pub 2020": {
+          "delta_auc": -0.0022320550639134407,
+          "boot_se": 0.001183810340717994,
+          "ci95": [
+            -0.004647408456946281,
+            -8.20738250514547e-05
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        },
+        "pub 2019": {
+          "delta_auc": 0.001764354842894611,
+          "boot_se": 0.0016325556012220805,
+          "ci95": [
+            -0.0011185357994046186,
+            0.005244534565090288
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        },
+        "pub 2018": {
+          "delta_auc": -0.0012759984688018866,
+          "boot_se": 0.0012672360063117358,
+          "ci95": [
+            -0.003750088441041385,
+            0.001160646125334937
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        }
+      },
+      "gat_recency_t2v - gat_recency_control": {
+        "all": {
+          "delta_auc": -0.003965633971693583,
+          "boot_se": 0.003849506815090207,
+          "ci95": [
+            -0.011583062602917204,
+            0.003709399591064058
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        },
+        "pub 2021": {
+          "delta_auc": -0.0050238035580055795,
+          "boot_se": 0.006858822609277029,
+          "ci95": [
+            -0.017827154484969295,
+            0.008921797900503702
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        },
+        "pub 2020": {
+          "delta_auc": -0.02026548672566364,
+          "boot_se": 0.007677764569270665,
+          "ci95": [
+            -0.03504376637813151,
+            -0.005599051045499333
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        },
+        "pub 2019": {
+          "delta_auc": 0.0020627383825017054,
+          "boot_se": 0.009089902976206585,
+          "ci95": [
+            -0.016379882747303606,
+            0.02009402309641787
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        },
+        "pub 2018": {
+          "delta_auc": 0.0020598260996371742,
+          "boot_se": 0.008051575015121151,
+          "ci95": [
+            -0.014199839594099333,
+            0.017170758188344837
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        }
+      },
+      "gat_recency_control - sage_cites": {
+        "all": {
+          "delta_auc": 0.00010401027440609667,
+          "boot_se": 0.0035795212488558873,
+          "ci95": [
+            -0.006918758359248711,
+            0.006831428535342169
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        },
+        "pub 2021": {
+          "delta_auc": -0.004209471310448576,
+          "boot_se": 0.007103959329141183,
+          "ci95": [
+            -0.017693694270876616,
+            0.009943058388463316
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        },
+        "pub 2020": {
+          "delta_auc": 0.019213372664700024,
+          "boot_se": 0.006593626758512436,
+          "ci95": [
+            0.006227812354820339,
+            0.0322316438659738
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        },
+        "pub 2019": {
+          "delta_auc": -0.0009210970135699048,
+          "boot_se": 0.007694233421174483,
+          "ci95": [
+            -0.015542639465172843,
+            0.013689472839158725
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        },
+        "pub 2018": {
+          "delta_auc": 0.0021874259465175516,
+          "boot_se": 0.007018331955119024,
+          "ci95": [
+            -0.011431404371285809,
+            0.015885259127733104
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        }
       }
     }
   },
@@ -4043,7 +4565,8 @@
       "mean_delta": -0.02563955348400051,
       "std_delta": 0.007571852662345806,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "worse",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.6799030317329693,
         "std": 0.018808020267141803
@@ -4078,8 +4601,7 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (worse)",
-      "outcome": "worse"
+      "display_status": "Tested (worse)"
     },
     {
       "stage": "stage1_concat",
@@ -4089,7 +4611,8 @@
       "mean_delta": -0.023216823357632442,
       "std_delta": 0.03823971948478299,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "no difference",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.6662338523821439,
         "std": 0.0477336202627112
@@ -4124,8 +4647,7 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (no difference)",
-      "outcome": "no difference"
+      "display_status": "Tested (no difference)"
     },
     {
       "stage": "stage3_recency",
@@ -4135,7 +4657,8 @@
       "mean_delta": 0.00967641890821196,
       "std_delta": 0.012975981220243406,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "no difference",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.7086288166294146,
         "std": 0.011921580709963932
@@ -4170,8 +4693,7 @@
       },
       "status": "ran",
       "roadmap_id": 3,
-      "display_status": "Tested (no difference)",
-      "outcome": "no difference"
+      "display_status": "Tested (no difference)"
     },
     {
       "stage": "gcn",
@@ -4181,7 +4703,8 @@
       "mean_delta": -0.03037562009262009,
       "std_delta": 0.011937597863013431,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "worse",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.6673681967067288,
         "std": 0.02179479303955735
@@ -4216,8 +4739,7 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (worse)",
-      "outcome": "worse"
+      "display_status": "Tested (worse)"
     },
     {
       "stage": "stage2a_degree",
@@ -4227,7 +4749,8 @@
       "mean_delta": -0.0017162341682846138,
       "std_delta": 0.00277643753417811,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "no difference",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.7131874208880543,
         "std": 0.002276686649953957
@@ -4262,8 +4785,7 @@
       },
       "status": "ran",
       "roadmap_id": 2,
-      "display_status": "Tested (no difference)",
-      "outcome": "no difference"
+      "display_status": "Tested (no difference)"
     },
     {
       "stage": "stage2a_single",
@@ -4273,7 +4795,8 @@
       "mean_delta": -0.0049981705872834455,
       "std_delta": 0.011510497105091022,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "no difference",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.6863314314969531,
         "std": 0.003088623382809785
@@ -4308,8 +4831,7 @@
       },
       "status": "ran",
       "roadmap_id": 2,
-      "display_status": "Tested (no difference)",
-      "outcome": "no difference"
+      "display_status": "Tested (no difference)"
     },
     {
       "stage": "stage2a_sage_cites",
@@ -4319,7 +4841,8 @@
       "mean_delta": -0.004302884452849032,
       "std_delta": 0.009961967489092451,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "no difference",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.7164713576340034,
         "std": 0.012467824617602898
@@ -4354,8 +4877,7 @@
       },
       "status": "ran",
       "roadmap_id": 2,
-      "display_status": "Tested (no difference)",
-      "outcome": "no difference"
+      "display_status": "Tested (no difference)"
     },
     {
       "stage": "gat",
@@ -4365,7 +4887,8 @@
       "mean_delta": -0.08495708772746982,
       "std_delta": 0.01864431101353531,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "worse",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.6369052179953465,
         "std": 0.02412336790165609
@@ -4400,8 +4923,7 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (worse)",
-      "outcome": "worse"
+      "display_status": "Tested (worse)"
     },
     {
       "stage": "gat",
@@ -4411,7 +4933,8 @@
       "mean_delta": -0.04115861381913506,
       "std_delta": 0.01815007820158839,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "worse",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.6369052179953465,
         "std": 0.02412336790165609
@@ -4446,8 +4969,7 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (worse)",
-      "outcome": "worse"
+      "display_status": "Tested (worse)"
     },
     {
       "stage": "tabemb_keyword",
@@ -4457,7 +4979,8 @@
       "mean_delta": -0.0011708317643393195,
       "std_delta": 0.0030759986753490357,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "no difference",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.712738352325927,
         "std": 0.00413111532760029
@@ -4492,8 +5015,7 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (no difference)",
-      "outcome": "no difference"
+      "display_status": "Tested (no difference)"
     },
     {
       "stage": "tabemb_trajectory",
@@ -4503,7 +5025,8 @@
       "mean_delta": -5.8273289603349984e-05,
       "std_delta": 0.004233830579346963,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "no difference",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.7127091843445058,
         "std": 0.0042534555692334735
@@ -4538,8 +5061,7 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (no difference)",
-      "outcome": "no difference"
+      "display_status": "Tested (no difference)"
     },
     {
       "stage": "tabemb_both",
@@ -4549,7 +5071,8 @@
       "mean_delta": 0.0007200977191593072,
       "std_delta": 0.003828295607160815,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "no difference",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.717906305877062,
         "std": 0.0046120574769278125
@@ -4584,8 +5107,7 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (no difference)",
-      "outcome": "no difference"
+      "display_status": "Tested (no difference)"
     },
     {
       "stage": "tabemb_title_abs",
@@ -4595,7 +5117,8 @@
       "mean_delta": 0.006063657970334635,
       "std_delta": 0.0033336089026637997,
       "accepted": true,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "improved",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.7257405718031521,
         "std": 0.001237370536233815
@@ -4630,8 +5153,7 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Built",
-      "outcome": "improved"
+      "display_status": "Built"
     },
     {
       "stage": "emb_kw_sage",
@@ -4641,7 +5163,8 @@
       "mean_delta": -0.018430121899333508,
       "std_delta": 0.011814210042485847,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "worse",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.6873872818820068,
         "std": 0.016492680201063002
@@ -4676,8 +5199,7 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (worse)",
-      "outcome": "worse"
+      "display_status": "Tested (worse)"
     },
     {
       "stage": "emb_traj_sage",
@@ -4687,7 +5209,8 @@
       "mean_delta": 0.007463635306663896,
       "std_delta": 0.00859425025814314,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "no difference",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.7321218026652434,
         "std": 0.015143269838272412
@@ -4722,8 +5245,7 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (no difference)",
-      "outcome": "no difference"
+      "display_status": "Tested (no difference)"
     },
     {
       "stage": "emb_both_sage",
@@ -4733,7 +5255,8 @@
       "mean_delta": 0.0019922474791495893,
       "std_delta": 0.006972029644163843,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "no difference",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.7222757954812918,
         "std": 0.00836163369394828
@@ -4768,8 +5291,7 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (no difference)",
-      "outcome": "no difference"
+      "display_status": "Tested (no difference)"
     },
     {
       "stage": "emb_title_sage",
@@ -4779,7 +5301,8 @@
       "mean_delta": -0.014295654243690947,
       "std_delta": 0.011356706724548119,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "worse",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.6950604748845164,
         "std": 0.01300686290533537
@@ -4814,8 +5337,145 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (worse)",
-      "outcome": "worse"
+      "display_status": "Tested (worse)"
+    },
+    {
+      "stage": "gat_recency_alpha",
+      "cohort": "track_a",
+      "parent": "stage1_gat_recency_control",
+      "metric": "auc",
+      "mean_delta": 0.000820902248965183,
+      "std_delta": 0.001520306062122036,
+      "accepted": false,
+      "outcome": "no difference",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
+      "auc_age_1y": {
+        "mean": 0.7111911226255917,
+        "std": 0.012143439501802989
+      },
+      "auc_age_2y": {
+        "mean": 0.7140607610187256,
+        "std": 0.009607492270681216
+      },
+      "auc_by_stratum": {
+        "all": {
+          "mean": 0.7205014507443653,
+          "std": 0.009066141275636957
+        },
+        "age_1y (pub 2024)": {
+          "mean": 0.7111911226255917,
+          "std": 0.012143439501802989
+        },
+        "age_2y (pub 2023)": {
+          "mean": 0.7140607610187256,
+          "std": 0.009607492270681216
+        }
+      },
+      "bootstrap_all": {
+        "delta_auc": 0.002789301527327148,
+        "boot_se": 0.00020479710617275795,
+        "ci95": [
+          0.002381401068683733,
+          0.003190154577979615
+        ],
+        "n_boot": 2000,
+        "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+      },
+      "status": "ran",
+      "roadmap_id": 1,
+      "display_status": "Tested (no difference)"
+    },
+    {
+      "stage": "gat_recency_t2v",
+      "cohort": "track_a",
+      "parent": "stage1_gat_recency_control",
+      "metric": "auc",
+      "mean_delta": -0.007097958658068703,
+      "std_delta": 0.010611948547210951,
+      "accepted": false,
+      "outcome": "no difference",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
+      "auc_age_1y": {
+        "mean": 0.691679031561932,
+        "std": 0.03188631019065101
+      },
+      "auc_age_2y": {
+        "mean": 0.7165409310044265,
+        "std": 0.006980298925073531
+      },
+      "auc_by_stratum": {
+        "all": {
+          "mean": 0.7125825898373315,
+          "std": 0.016164238939855392
+        },
+        "age_1y (pub 2024)": {
+          "mean": 0.691679031561932,
+          "std": 0.03188631019065101
+        },
+        "age_2y (pub 2023)": {
+          "mean": 0.7165409310044265,
+          "std": 0.006980298925073531
+        }
+      },
+      "bootstrap_all": {
+        "delta_auc": -0.014472784708804087,
+        "boot_se": 0.0015283553759404282,
+        "ci95": [
+          -0.017460761228970584,
+          -0.01149940027613132
+        ],
+        "n_boot": 2000,
+        "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+      },
+      "status": "ran",
+      "roadmap_id": 1,
+      "display_status": "Tested (no difference)"
+    },
+    {
+      "stage": "gat_recency_control",
+      "cohort": "track_a",
+      "parent": "stage1_sage_cites",
+      "metric": "auc",
+      "mean_delta": -0.008857867926111984,
+      "std_delta": 0.013706266274685519,
+      "accepted": false,
+      "outcome": "no difference",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
+      "auc_age_1y": {
+        "mean": 0.7093473263288183,
+        "std": 0.012589701219142678
+      },
+      "auc_age_2y": {
+        "mean": 0.7137450993369135,
+        "std": 0.01015975192210484
+      },
+      "auc_by_stratum": {
+        "all": {
+          "mean": 0.7196805484954002,
+          "std": 0.009714957475075614
+        },
+        "age_1y (pub 2024)": {
+          "mean": 0.7093473263288183,
+          "std": 0.012589701219142678
+        },
+        "age_2y (pub 2023)": {
+          "mean": 0.7137450993369135,
+          "std": 0.01015975192210484
+        }
+      },
+      "bootstrap_all": {
+        "delta_auc": -0.012667329495150703,
+        "boot_se": 0.0030345061877373922,
+        "ci95": [
+          -0.018745479248786275,
+          -0.006833244284498762
+        ],
+        "n_boot": 2000,
+        "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+      },
+      "status": "ran",
+      "roadmap_id": 1,
+      "display_status": "Tested (no difference)"
     },
     {
       "stage": "lag_lightgbm",
@@ -4825,7 +5485,8 @@
       "mean_delta": 0.015194544434998125,
       "std_delta": 0.003800400063067421,
       "accepted": true,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "improved",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
       "auc_by_stratum": {
@@ -4862,8 +5523,7 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Built",
-      "outcome": "improved"
+      "display_status": "Built"
     },
     {
       "stage": "stage1_pooled",
@@ -4873,7 +5533,8 @@
       "mean_delta": -0.019106041381876614,
       "std_delta": 0.006970036011107862,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "worse",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
       "auc_by_stratum": {
@@ -4910,8 +5571,7 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (worse)",
-      "outcome": "worse"
+      "display_status": "Tested (worse)"
     },
     {
       "stage": "stage1_concat",
@@ -4921,7 +5581,8 @@
       "mean_delta": 0.0009932658192521426,
       "std_delta": 0.007904926850985317,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "no difference",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
       "auc_by_stratum": {
@@ -4958,8 +5619,7 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (no difference)",
-      "outcome": "no difference"
+      "display_status": "Tested (no difference)"
     },
     {
       "stage": "stage3_recency",
@@ -4969,7 +5629,8 @@
       "mean_delta": 5.7690170835345e-05,
       "std_delta": 0.0035837147455000033,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "no difference",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
       "auc_by_stratum": {
@@ -5006,8 +5667,7 @@
       },
       "status": "ran",
       "roadmap_id": 3,
-      "display_status": "Tested (no difference)",
-      "outcome": "no difference"
+      "display_status": "Tested (no difference)"
     },
     {
       "stage": "gcn",
@@ -5017,7 +5677,8 @@
       "mean_delta": -0.031558203115915215,
       "std_delta": 0.003601966159510098,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "worse",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
       "auc_by_stratum": {
@@ -5054,8 +5715,7 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (worse)",
-      "outcome": "worse"
+      "display_status": "Tested (worse)"
     },
     {
       "stage": "stage2a_single",
@@ -5065,7 +5725,8 @@
       "mean_delta": 0.0018966693455234386,
       "std_delta": 0.004995800915799496,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "no difference",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
       "auc_by_stratum": {
@@ -5102,8 +5763,7 @@
       },
       "status": "ran",
       "roadmap_id": 2,
-      "display_status": "Tested (no difference)",
-      "outcome": "no difference"
+      "display_status": "Tested (no difference)"
     },
     {
       "stage": "stage2a_sage_cites",
@@ -5113,7 +5773,8 @@
       "mean_delta": 0.003497846147485273,
       "std_delta": 0.006245433899491683,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "no difference",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
       "auc_by_stratum": {
@@ -5150,8 +5811,7 @@
       },
       "status": "ran",
       "roadmap_id": 2,
-      "display_status": "Tested (no difference)",
-      "outcome": "no difference"
+      "display_status": "Tested (no difference)"
     },
     {
       "stage": "gat",
@@ -5161,7 +5821,8 @@
       "mean_delta": -0.028367025771291066,
       "std_delta": 0.006528729638455971,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "worse",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
       "auc_by_stratum": {
@@ -5198,8 +5859,7 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (worse)",
-      "outcome": "worse"
+      "display_status": "Tested (worse)"
     },
     {
       "stage": "gat",
@@ -5209,7 +5869,8 @@
       "mean_delta": 0.0038172416733637917,
       "std_delta": 0.009431045053083321,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "no difference",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
       "auc_by_stratum": {
@@ -5246,8 +5907,7 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (no difference)",
-      "outcome": "no difference"
+      "display_status": "Tested (no difference)"
     },
     {
       "stage": "tabemb_keyword",
@@ -5257,7 +5917,8 @@
       "mean_delta": 0.0007504890420976462,
       "std_delta": 0.0010340836659725437,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "no difference",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
       "auc_by_stratum": {
@@ -5294,8 +5955,7 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (no difference)",
-      "outcome": "no difference"
+      "display_status": "Tested (no difference)"
     },
     {
       "stage": "tabemb_trajectory",
@@ -5305,7 +5965,8 @@
       "mean_delta": 0.001457694305405166,
       "std_delta": 0.0027063560118666488,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "no difference",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
       "auc_by_stratum": {
@@ -5342,8 +6003,7 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (no difference)",
-      "outcome": "no difference"
+      "display_status": "Tested (no difference)"
     },
     {
       "stage": "tabemb_both",
@@ -5353,7 +6013,8 @@
       "mean_delta": 0.0017221129719546813,
       "std_delta": 0.0005807358546402957,
       "accepted": true,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "improved",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
       "auc_by_stratum": {
@@ -5390,8 +6051,7 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Built",
-      "outcome": "improved"
+      "display_status": "Built"
     },
     {
       "stage": "tabemb_title_abs",
@@ -5401,7 +6061,8 @@
       "mean_delta": -0.00214435592445108,
       "std_delta": 0.0020983598251421197,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "worse",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
       "auc_by_stratum": {
@@ -5438,8 +6099,7 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (worse)",
-      "outcome": "worse"
+      "display_status": "Tested (worse)"
     },
     {
       "stage": "emb_kw_sage",
@@ -5449,7 +6109,8 @@
       "mean_delta": 0.003482212304996879,
       "std_delta": 0.0057154789726347865,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "no difference",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
       "auc_by_stratum": {
@@ -5486,8 +6147,7 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (no difference)",
-      "outcome": "no difference"
+      "display_status": "Tested (no difference)"
     },
     {
       "stage": "emb_traj_sage",
@@ -5497,7 +6157,8 @@
       "mean_delta": 0.0035474609864567298,
       "std_delta": 0.006899347781529927,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "no difference",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
       "auc_by_stratum": {
@@ -5534,8 +6195,7 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (no difference)",
-      "outcome": "no difference"
+      "display_status": "Tested (no difference)"
     },
     {
       "stage": "emb_both_sage",
@@ -5545,7 +6205,8 @@
       "mean_delta": 0.0005261240215927998,
       "std_delta": 0.005245792893402492,
       "accepted": false,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "no difference",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
       "auc_by_stratum": {
@@ -5582,8 +6243,7 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (no difference)",
-      "outcome": "no difference"
+      "display_status": "Tested (no difference)"
     },
     {
       "stage": "emb_title_sage",
@@ -5593,7 +6253,8 @@
       "mean_delta": 0.006050167837697473,
       "std_delta": 0.005675530225544465,
       "accepted": true,
-      "acceptance": "mean of the five paired seed deltas exceeds their std",
+      "outcome": "improved",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
       "auc_by_stratum": {
@@ -5630,8 +6291,151 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Built",
-      "outcome": "improved"
+      "display_status": "Built"
+    },
+    {
+      "stage": "gat_recency_alpha",
+      "cohort": "track_a_mature",
+      "parent": "stage1_gat_recency_control_mature",
+      "metric": "auc",
+      "mean_delta": -0.0012038058716060229,
+      "std_delta": 0.0017364904391699212,
+      "accepted": false,
+      "outcome": "no difference",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
+      "auc_age_1y": null,
+      "auc_age_2y": null,
+      "auc_by_stratum": {
+        "all": {
+          "mean": 0.7732161268899508,
+          "std": 0.007329125465124999
+        },
+        "pub 2018": {
+          "mean": 0.7801673380849087,
+          "std": 0.011238602274428086
+        },
+        "pub 2019": {
+          "mean": 0.8018914921771619,
+          "std": 0.008985124488387985
+        },
+        "pub 2020": {
+          "mean": 0.7757758112094395,
+          "std": 0.010696881343576782
+        },
+        "pub 2021": {
+          "mean": 0.735677774993736,
+          "std": 0.008049498286319566
+        }
+      },
+      "bootstrap_all": {
+        "delta_auc": -0.00020220630987033417,
+        "boot_se": 0.0005373219655344669,
+        "ci95": [
+          -0.0012161956616420055,
+          0.0008947532894737014
+        ],
+        "n_boot": 2000,
+        "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+      },
+      "status": "ran",
+      "roadmap_id": 1,
+      "display_status": "Tested (no difference)"
+    },
+    {
+      "stage": "gat_recency_t2v",
+      "cohort": "track_a_mature",
+      "parent": "stage1_gat_recency_control_mature",
+      "metric": "auc",
+      "mean_delta": -0.001683609789627849,
+      "std_delta": 0.011271410072950846,
+      "accepted": false,
+      "outcome": "no difference",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
+      "auc_age_1y": null,
+      "auc_age_2y": null,
+      "auc_by_stratum": {
+        "all": {
+          "mean": 0.7727363229719288,
+          "std": 0.006191506197133469
+        },
+        "pub 2018": {
+          "mean": 0.7810714741428024,
+          "std": 0.010621923010352427
+        },
+        "pub 2019": {
+          "mean": 0.8009626112451675,
+          "std": 0.006451459008421679
+        },
+        "pub 2020": {
+          "mean": 0.7663598820058997,
+          "std": 0.00797083104905095
+        },
+        "pub 2021": {
+          "mean": 0.7360172889000249,
+          "std": 0.005353943713017378
+        }
+      },
+      "bootstrap_all": {
+        "delta_auc": -0.003965633971693583,
+        "boot_se": 0.003849506815090207,
+        "ci95": [
+          -0.011583062602917204,
+          0.003709399591064058
+        ],
+        "n_boot": 2000,
+        "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+      },
+      "status": "ran",
+      "roadmap_id": 1,
+      "display_status": "Tested (no difference)"
+    },
+    {
+      "stage": "gat_recency_control",
+      "cohort": "track_a_mature",
+      "parent": "stage1_sage_cites_mature",
+      "metric": "auc",
+      "mean_delta": -0.0018878187818006653,
+      "std_delta": 0.010686617584710073,
+      "accepted": false,
+      "outcome": "no difference",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
+      "auc_age_1y": null,
+      "auc_age_2y": null,
+      "auc_by_stratum": {
+        "all": {
+          "mean": 0.7744199327615566,
+          "std": 0.007690302067543619
+        },
+        "pub 2018": {
+          "mean": 0.7831932773109245,
+          "std": 0.009819482944998938
+        },
+        "pub 2019": {
+          "mean": 0.8024182039905554,
+          "std": 0.009150662033915789
+        },
+        "pub 2020": {
+          "mean": 0.7776479842674534,
+          "std": 0.009831901134956777
+        },
+        "pub 2021": {
+          "mean": 0.736089952392884,
+          "std": 0.009091545225367204
+        }
+      },
+      "bootstrap_all": {
+        "delta_auc": 0.00010401027440609667,
+        "boot_se": 0.0035795212488558873,
+        "ci95": [
+          -0.006918758359248711,
+          0.006831428535342169
+        ],
+        "n_boot": 2000,
+        "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+      },
+      "status": "ran",
+      "roadmap_id": 1,
+      "display_status": "Tested (no difference)"
     },
     {
       "stage": "stage4_gnn",
@@ -5642,7 +6446,7 @@
       "std_delta": 0.009306840006176856,
       "accepted": false,
       "outcome": "worse",
-      "acceptance": "GROUND_RULES (o): \u0394 = parent_rmsle - child_rmsle",
+      "acceptance": "GROUND_RULES (o): \u0394 = parent_rmsle - child_rmsle; improved if mean > std",
       "status": "ran",
       "roadmap_id": 4,
       "display_status": "Tested (worse)",
@@ -5657,7 +6461,7 @@
       "std_delta": 0.0068389472182814656,
       "accepted": false,
       "outcome": "worse",
-      "acceptance": "GROUND_RULES (o): \u0394 = parent_rmsle - child_rmsle",
+      "acceptance": "GROUND_RULES (o): \u0394 = parent_rmsle - child_rmsle; improved if mean > std",
       "status": "ran",
       "roadmap_id": 4,
       "display_status": "Tested (worse)",
@@ -5673,13 +6477,12 @@
       "reason": "Plan: starts only after a recorded Stage 3 AUC lift. Stage 3 AUC was not accepted (+0.0097 \u00b1 0.0130 on Track A). A tabular MiniLM+KMeans probe did run separately."
     },
     {
-      "stage": "recency attention",
+      "stage": "recency attention (hetero / author edges)",
       "status": "descoped",
       "roadmap_id": 3,
       "display_status": "Descoped",
-      "reason": "Learned attention (GATv2/TransformerConv) on citation age. The plan runs it only after weighted-mean Stage 3 shows a paired AUC lift. That lift was not accepted. (Distinct from the paper-paper GATv2 baseline, which did run.)"
+      "reason": "Hetero/author-edge learned recency stays descoped. A paper\u2013paper root-skip GATv2 with alpha bias and Time2Vec did run (docs/results/recency_gat.md); primary tests vs control were no difference."
     }
   ],
-  "note": "CDCHGN-style reimplementation on DBLP V18. Not a reproduction of the CDCHGN paper. Stage 4 Track B primary metric RMSLE. Paired outcomes use GROUND_RULES (o).",
-  "outcome_rule": "GROUND_RULES (o): improved / worse / no difference"
+  "note": "CDCHGN-style reimplementation on DBLP V18. Not a reproduction of the CDCHGN paper, and not scored on APS or AMiner. Stage 4 Track B uses primary metric RMSLE."
 }
