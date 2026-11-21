@@ -53,6 +53,8 @@ def import_thesis_b():
 
 
 def lgb_params(block: dict, seed: int) -> dict:
+    # LightGBM 4.x: random_state alone does not set bagging_seed / feature_fraction_seed
+    # on the booster; set all three so five seeds actually vary bagging and column subsample.
     return {
         "n_estimators": block["n_estimators"],
         "learning_rate": block.get("learning_rate", 0.1),
@@ -61,6 +63,8 @@ def lgb_params(block: dict, seed: int) -> dict:
         "bagging_fraction": block.get("bagging_fraction", 1.0),
         "bagging_freq": block.get("bagging_freq", 0),
         "random_state": seed,
+        "bagging_seed": seed,
+        "feature_fraction_seed": seed,
         "n_jobs": 2,
         "verbose": -1,
     }
@@ -97,9 +101,8 @@ def fit_multi_output_lgbm(
 
     pred = np.zeros((X_va.shape[0], len(horizons)), dtype=np.float64)
     for j, _k in enumerate(horizons):
-        reg = lgb.LGBMRegressor(**lgb_params(reg_cfg, seed + j * 17))
-        # bagging/feature_fraction need the seed to matter; also set random_state per head
-        reg.set_params(random_state=seed + j * 17)
+        head_seed = int(seed + j * 17)
+        reg = lgb.LGBMRegressor(**lgb_params(reg_cfg, head_seed))
         reg.fit(X_tr, Y_tr[:, j])
         pred[:, j] = np.clip(reg.predict(X_va), 0.0, None)
     return pred
@@ -425,10 +428,16 @@ def main() -> int:
         )
 
     # top-level metrics + runtime
+    try:
+        import torch
+
+        torch_build = torch.__version__
+    except ImportError:
+        torch_build = "not_installed"
     runtime = {
         "seconds": round(time.time() - t0, 2),
         "device": "cpu",
-        "torch_build": None,
+        "torch_build": torch_build,
         "note": "Stage 4 Track B baselines; no GNN, CPU LightGBM only",
     }
     results["runtime"] = runtime

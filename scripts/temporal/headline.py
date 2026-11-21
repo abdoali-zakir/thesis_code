@@ -125,6 +125,17 @@ PAIRS = {
 AGE = {"age_1y (pub 2024)": 0, "age_2y (pub 2023)": 1}
 
 
+def outcome_from_delta(mean_delta: float, std_delta: float, *, higher_better: bool) -> str:
+    """GROUND_RULES (o). mean_delta is child - parent for AUC; for RMSLE pass parent - child."""
+    good = float(mean_delta) if higher_better else float(mean_delta)
+    std = float(std_delta)
+    if good > std:
+        return "improved"
+    if good < -std:
+        return "worse"
+    return "no difference"
+
+
 def _ms(block: dict, metric: str) -> dict:
     m = block[metric]
     if isinstance(m, dict):
@@ -293,16 +304,18 @@ def main() -> int:
                 continue
             cell = rec["all/auc"]
             accepted = bool(cell["accept"])
+            oc = outcome_from_delta(cell["mean_delta"], cell["std_delta"], higher_better=True)
             rows.append({
                 "stage": child_id, "cohort": cohort, "parent": rec.get("parent") or parent_id,
                 "metric": "auc", "mean_delta": cell["mean_delta"], "std_delta": cell["std_delta"],
                 "accepted": accepted,
-                "acceptance": "mean of the five paired seed deltas exceeds their std",
+                "outcome": oc,
+                "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
                 "auc_age_1y": age1, "auc_age_2y": age2,
                 "auc_by_stratum": {k: v["auc"] for k, v in child["strata"].items()},
                 "bootstrap_all": b_all, "status": "ran",
                 "roadmap_id": roadmap_id,
-                "display_status": "Built" if accepted else "Tested (null)",
+                "display_status": {"improved": "Built", "worse": "Tested (worse)", "no difference": "Tested (no difference)"}[oc],
             })
 
     descoped = [
@@ -342,23 +355,39 @@ def main() -> int:
             "variant": "pooled",
         }
     if track_b:
-        rows.append({
-            "stage": "stage4_gnn",
-            "cohort": "track_b",
-            "parent": "lag_lightgbm_multi",
-            "metric": "rmsle",
-            "mean_delta": (track_b.get("stage4_gnn", {}).get("paired_vs_parent") or {}).get("overall", {}).get("mean_delta_parent_minus_child"),
-            "std_delta": (track_b.get("stage4_gnn", {}).get("paired_vs_parent") or {}).get("overall", {}).get("std_delta"),
-            "accepted": (track_b.get("stage4_gnn", {}).get("paired_vs_parent") or {}).get("overall", {}).get("accept"),
-            "acceptance": "mean(parent_rmsle - child_rmsle) exceeds std over five seeds (lower RMSLE better)",
-            "status": "ran",
-            "roadmap_id": 4,
-            "display_status": (
-                "Built" if (track_b.get("stage4_gnn", {}).get("paired_vs_parent") or {}).get("overall", {}).get("accept")
-                else "Tested (null)"
-            ),
-            "validity": track_b.get("stage4_gnn", {}).get("validity"),
-        })
+        for mid in ("stage4_gnn", "stage4_gnn_pooled"):
+            if mid not in track_b:
+                continue
+            pr = (track_b[mid].get("paired_vs_parent") or {}).get("overall") or {}
+            mean_d = pr.get("mean_delta_parent_minus_child")
+            std_d = pr.get("std_delta")
+            oc = (
+                pr.get("outcome")
+                or (
+                    outcome_from_delta(mean_d, std_d, higher_better=True)
+                    if mean_d is not None and std_d is not None
+                    else None
+                )
+            )
+            rows.append({
+                "stage": mid,
+                "cohort": "track_b",
+                "parent": "lag_lightgbm_multi",
+                "metric": "rmsle",
+                "mean_delta": mean_d,
+                "std_delta": std_d,
+                "accepted": pr.get("accept"),
+                "outcome": oc,
+                "acceptance": "GROUND_RULES (o): Δ = parent_rmsle - child_rmsle; improved if mean > std",
+                "status": "ran",
+                "roadmap_id": 4,
+                "display_status": {
+                    "improved": "Built",
+                    "worse": "Tested (worse)",
+                    "no difference": "Tested (no difference)",
+                }.get(oc, "Tested"),
+                "validity": track_b[mid].get("validity"),
+            })
 
     payload = {
         "primary_metric": "auc",
@@ -412,13 +441,19 @@ def main() -> int:
                     continue
                 lo, hi = cell["ci95"]
                 lines.append(f"| {cohort} | {name} | {lab} | {cell['delta_auc']:+.4f} | [{lo:+.4f}, {hi:+.4f}] |")
-    lines += ["", "## Five-seed paired tests (accept if mean delta exceeds std)", "",
-              "| cohort | stage | parent | AUC delta | accepted |", "|---|---|---|---|---|"]
+    lines += ["", "## Five-seed paired tests (GROUND_RULES (o): improved / worse / no difference)", "",
+              "| cohort | stage | parent | metric | delta | outcome |", "|---|---|---|---|---|---|"]
     for row in rows:
-        if row["std_delta"] is None:
+        if row.get("std_delta") is None or row.get("mean_delta") is None:
             continue
+        oc = row.get("outcome")
+        if oc is None:
+            # AUC rows store child-parent; RMSLE Track B stores parent-child already as mean_delta
+            higher = row.get("metric", "auc") == "auc"
+            oc = outcome_from_delta(row["mean_delta"], row["std_delta"], higher_better=higher)
         lines.append(
-            f"| {row['cohort']} | {row['stage']} | {row['parent']} | {row['mean_delta']:+.4f} ± {row['std_delta']:.4f} | {'yes' if row['accepted'] else 'no'} |"
+            f"| {row['cohort']} | {row['stage']} | {row['parent']} | {row.get('metric','auc')} | "
+            f"{row['mean_delta']:+.4f} ± {row['std_delta']:.4f} | {oc} |"
         )
     # Track B Stage 4 (RMSLE); separate from Track A / mature AUC tables.
     if track_b:
@@ -446,9 +481,12 @@ def main() -> int:
             s = rec["summary"]["overall"]
             pr = (rec.get("paired_vs_parent") or {}).get("overall") or {}
             if "mean_delta_parent_minus_child" in pr:
+                oc = pr.get("outcome") or outcome_from_delta(
+                    pr["mean_delta_parent_minus_child"], pr["std_delta"], higher_better=True
+                )
                 pair = (
                     f"{pr['mean_delta_parent_minus_child']:+.4f} ± {pr['std_delta']:.4f} "
-                    f"accept={pr['accept']}"
+                    f"({oc})"
                 )
             else:
                 pair = ""

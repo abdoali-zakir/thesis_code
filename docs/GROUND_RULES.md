@@ -76,3 +76,13 @@ Controls and parents in the same comparison must run on the **same device**. Do 
 ## (n) GPU runs outside the Cursor sandbox
 
 GPU runs must be executed **outside the Cursor sandbox**. The sandbox blocks GPU/NVML access, so `torch.cuda.is_available()` can be False even when a working CUDA wheel and driver are present.
+
+## (o) Outcome wording
+
+When reporting a paired seed test against a named parent on the primary metric, use exactly one of:
+
+- **improved** — the signed mean of the five paired deltas exceeds the sample standard deviation of those deltas **in the good direction** (higher AUC, or lower RMSLE/MALE).
+- **worse** — the signed mean exceeds the sample standard deviation **in the bad direction**.
+- **no difference** — otherwise (including when the mean favouring the child does not clear the std bar).
+
+Never call a reliably worse result **“null”**. Reserve “null” only as a legacy synonym for **no difference** when quoting older text; new prose uses the three words above. Keep the parent whenever the child is not **improved**.

@@ -37,27 +37,27 @@ Passed: Yk equals the timeline bucket for year T+k; no target year after 2024; e
 
 ### Multi-output lag LightGBM (five regressors, five seeds)
 
-Features: Thesis B tabular at origin T plus lag block (15 columns). Seeds [0, 1, 2, 3, 4]. Table shows seed-0 scores; mean±std overall RMSLE = 0.741708 ± 0.000311.
+Features: Thesis B tabular at origin T plus lag block (15 columns). Seeds [0, 1, 2, 3, 4]. Table shows seed-0 scores; mean±std overall RMSLE = 0.741823 ± 0.000229.
 
 ### Lag LightGBM (seed 0)
 
 | set | n | MALE | RMSLE |
 |---|---:|---:|---:|
-| Y1 | 8172 | 0.516096 | 0.640092 |
-| Y2 | 8172 | 0.578114 | 0.718975 |
-| Y3 | 8172 | 0.623015 | 0.770790 |
-| Y4 | 8172 | 0.625458 | 0.774995 |
-| Y5 | 8172 | 0.649422 | 0.793417 |
-| overall | 40860 | 0.598421 | 0.741740 |
+| Y1 | 8172 | 0.514613 | 0.639230 |
+| Y2 | 8172 | 0.579834 | 0.719725 |
+| Y3 | 8172 | 0.621218 | 0.769114 |
+| Y4 | 8172 | 0.625102 | 0.775241 |
+| Y5 | 8172 | 0.650006 | 0.793597 |
+| overall | 40860 | 0.598155 | 0.741479 |
 
 | set | RMSLE mean±std | MALE mean±std |
 |---|---|---|
-| Y1 | 0.640168 ± 0.000272 | 0.515951 ± 0.000228 |
-| Y2 | 0.719632 ± 0.000540 | 0.578999 ± 0.000757 |
-| Y3 | 0.769775 ± 0.000981 | 0.621347 ± 0.001365 |
-| Y4 | 0.775719 ± 0.000677 | 0.625658 ± 0.000464 |
-| Y5 | 0.792888 ± 0.000439 | 0.649592 ± 0.000573 |
-| overall | 0.741708 ± 0.000311 | 0.598310 ± 0.000385 |
+| Y1 | 0.639977 ± 0.000544 | 0.515859 ± 0.000639 |
+| Y2 | 0.719913 ± 0.000387 | 0.579112 ± 0.000489 |
+| Y3 | 0.769794 ± 0.000532 | 0.621641 ± 0.000354 |
+| Y4 | 0.775782 ± 0.000391 | 0.625735 ± 0.000399 |
+| Y5 | 0.793246 ± 0.000382 | 0.650152 ± 0.000406 |
+| overall | 0.741823 ± 0.000229 | 0.598500 ± 0.000178 |
 
 ## Artefacts
 
@@ -67,3 +67,6 @@ Features: Thesis B tabular at origin T plus lag block (15 columns). Seeds [0, 1,
 - `models/cdchgn_style/stage4_baselines/lag_lightgbm_metrics.json`
 - `models/cdchgn_style/stage4_baselines/lag_lightgbm_predictions_all_seeds.csv`
 
+## Seed hygiene
+
+LightGBM heads set `random_state`, `bagging_seed`, and `feature_fraction_seed` to the per-head seed (re-run 21 Nov 2026). Overall RMSLE 0.7418 ± 0.0002 over seeds 0–4.

@@ -202,8 +202,16 @@ Nothing above this section is rewritten. GROUND_RULES (l)(m)(n) added: record de
 
 Nothing above this section is rewritten. Ground rules: `docs/GROUND_RULES.md`. CUDA outside the Cursor sandbox (`venv-cuda`, torch 2.11.0+cu128, RTX 2050). Neo4j not required. Leakage: `tests/test_stage4_leakage.py` + `tests/test_stage4_gnn_leakage.py` (14 passed). Tune seed 20241 (sha `ee414d84f5e2adc1`), matching the Stage 4 baselines.
 
-- **Baselines (no GNN):** persistence / mean-by-age / multi-output lag LightGBM on origins 2015–2019, Yk = cites in T+k (fully observed; T+5 ≤ 2024). Eval pub ∈ {2018,2019} at origin 2019. Lag LightGBM overall RMSLE **0.7417 ± 0.0003**, MALE 0.5983 ± 0.0004. Details: `docs/results/stage4_baselines.md`.
-- **Five-horizon sage_cites GNN (stacked):** paper–paper cites, hidden 64, MSE on log1p(Y1..Y5), tune-slice checkpoint, five seeds, CUDA. Overall RMSLE **0.7786 ± 0.0091**, MALE 0.6262 ± 0.0066. Paired vs lag LightGBM (RMSLE, lower better): overall Δ −0.0369 ± 0.0093, **accept=False (null)**; keep the LightGBM parent. |Δ| < 0.2 → no sanity ladder. Seed-0 ~15 s; five-seed ~62 s; peak ~196 MiB. Validity **ok**. Details: `docs/results/stage4_gnn.md`.
-- **Pooled stretch (T-4…T mean-pool):** overall RMSLE 0.7872 ± 0.0066; paired Δ −0.0455 ± 0.0068 (null). No OOM (peak ~467 MiB). Details: `docs/results/stage4_gnn_pooled.md`.
-- Track A Y1 reported beside Track B from existing `sage_cites` (AUC 0.7285 ± 0.0049, RMSLE 0.5313 ± 0.0062) as a separate cohort. Five-horizon head removed from the descoped list (ran). Headline/ablation regenerated.
+- **Baselines (no GNN):** persistence / mean-by-age / multi-output lag LightGBM on origins 2015–2019, Yk = cites in T+k (fully observed; T+5 ≤ 2024). Eval pub ∈ {2018,2019} at origin 2019. Lag LightGBM overall RMSLE **0.7418 ± 0.0002** after the seed fix below. Details: `docs/results/stage4_baselines.md`.
+- **Five-horizon sage_cites GNN (stacked):** paper–paper cites, hidden 64, MSE on log1p(Y1..Y5), tune-slice checkpoint, five seeds, CUDA. Overall RMSLE **0.7786 ± 0.0091**, MALE 0.6262 ± 0.0066. Paired vs lag LightGBM (RMSLE): overall Δ −0.0368 ± 0.0093, outcome **worse** (GROUND_RULES (o)); keep the LightGBM parent. Y5 alone is **improved**; Y3 **no difference**; Y1/Y2/Y4 **worse**. |Δ| < 0.2 → no sanity ladder. Validity **ok**. Details: `docs/results/stage4_gnn.md`.
+- **Pooled stretch (T-4…T mean-pool):** overall RMSLE 0.7872 ± 0.0066; paired Δ −0.0454 ± 0.0068, outcome **worse**. Y5 **improved**; Y3 **no difference**. No OOM (peak ~467 MiB). Details: `docs/results/stage4_gnn_pooled.md`.
+- Track A Y1 reported beside Track B from existing `sage_cites` (AUC 0.7285 ± 0.0049, RMSLE 0.5313 ± 0.0062) as a separate cohort. Five-horizon head removed from the descoped list (ran).
+
+## Amendments (outcome wording + LightGBM seeds, 21 Nov 2026)
+
+Nothing above this section is rewritten. GROUND_RULES **(o)** added: paired outcomes are **improved** / **worse** / **no difference**; never call a reliably worse result “null”.
+
+- **Parent seed fix:** Stage 4 `lag_lightgbm_multi` had been setting only `random_state`. LightGBM 4.7 booster params left `bagging_seed` / `feature_fraction_seed` unset. Fixed in `scripts/temporal/stage4_baselines.py` to set all three per head seed; re-ran five seeds. Overall RMSLE 0.7418 ± 0.0002 (five distinct seeds). Paired tests that use this parent were recomputed; GNN weights unchanged.
+- **Runtime recorded:** baselines `runtime.json` has `device=cpu`, `torch_build=2.13.0+cpu`; Stage 4 GNN runs keep `device=cuda`, `torch=2.11.0+cu128`.
+- Headline / ablation / Stage 4 docs relabeled under (o). Earlier Amendments that said “null” for a child whose signed mean delta already exceeded the std in the bad direction are to be read as **worse** (e.g. GAT vs sage_cites Track A −0.0850 ± 0.0186; Stage 2a raw concat **invalid** unchanged). Cases that failed the accept bar without clearing the bad-direction bar stay **no difference**.
 

@@ -133,59 +133,62 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 | track_a_mature | emb_both_sage - sage_cites | all | +0.0034 | [-0.0044, +0.0119] |
 | track_a_mature | emb_title_sage - sage_cites | all | +0.0064 | [+0.0006, +0.0129] |
 
-## Five-seed paired tests (accept if mean delta exceeds std)
+## Five-seed paired tests (GROUND_RULES (o): improved / worse / no difference)
 
-| cohort | stage | parent | AUC delta | accepted |
-|---|---|---|---|---|
-| track_a | stage1_pooled | stage1_single_clean | -0.0256 ± 0.0076 | no |
-| track_a | stage1_concat | stage1_single_clean | -0.0232 ± 0.0382 | no |
-| track_a | stage3_recency | stage1_single_clean | +0.0097 ± 0.0130 | no |
-| track_a | gcn | stage1_single_clean | -0.0304 ± 0.0119 | no |
-| track_a | stage2a_degree | lag_lightgbm | -0.0017 ± 0.0028 | no |
-| track_a | stage2a_single | stage1_single_clean | -0.0050 ± 0.0115 | no |
-| track_a | stage2a_sage_cites | stage1_sage_cites | -0.0043 ± 0.0100 | no |
-| track_a | gat | stage1_sage_cites | -0.0850 ± 0.0186 | no |
-| track_a | gat | gcn | -0.0412 ± 0.0182 | no |
-| track_a | tabemb_keyword | lag_lightgbm | -0.0012 ± 0.0031 | no |
-| track_a | tabemb_trajectory | lag_lightgbm | -0.0001 ± 0.0042 | no |
-| track_a | tabemb_both | lag_lightgbm | +0.0007 ± 0.0038 | no |
-| track_a | tabemb_title_abs | lag_lightgbm | +0.0061 ± 0.0033 | yes |
-| track_a | emb_kw_sage | stage1_sage_cites | -0.0184 ± 0.0118 | no |
-| track_a | emb_traj_sage | stage1_sage_cites | +0.0075 ± 0.0086 | no |
-| track_a | emb_both_sage | stage1_sage_cites | +0.0020 ± 0.0070 | no |
-| track_a | emb_title_sage | stage1_sage_cites | -0.0143 ± 0.0114 | no |
-| track_a_mature | lag_lightgbm | stage1_single_clean | +0.0152 ± 0.0038 | yes |
-| track_a_mature | stage1_pooled | stage1_single_clean_mature | -0.0191 ± 0.0070 | no |
-| track_a_mature | stage1_concat | stage1_single_clean_mature | +0.0010 ± 0.0079 | no |
-| track_a_mature | stage3_recency | stage1_single_clean_mature | +0.0001 ± 0.0036 | no |
-| track_a_mature | gcn | stage1_single_clean_mature | -0.0316 ± 0.0036 | no |
-| track_a_mature | stage2a_single | stage1_single_clean_mature | +0.0019 ± 0.0050 | no |
-| track_a_mature | stage2a_sage_cites | stage1_sage_cites_mature | +0.0035 ± 0.0062 | no |
-| track_a_mature | gat | stage1_sage_cites_mature | -0.0284 ± 0.0065 | no |
-| track_a_mature | gat | gcn | +0.0038 ± 0.0094 | no |
-| track_a_mature | tabemb_keyword | lag_lightgbm | +0.0008 ± 0.0010 | no |
-| track_a_mature | tabemb_trajectory | lag_lightgbm | +0.0015 ± 0.0027 | no |
-| track_a_mature | tabemb_both | lag_lightgbm | +0.0017 ± 0.0006 | yes |
-| track_a_mature | tabemb_title_abs | lag_lightgbm | -0.0021 ± 0.0021 | no |
-| track_a_mature | emb_kw_sage | stage1_sage_cites_mature | +0.0035 ± 0.0057 | no |
-| track_a_mature | emb_traj_sage | stage1_sage_cites_mature | +0.0035 ± 0.0069 | no |
-| track_a_mature | emb_both_sage | stage1_sage_cites_mature | +0.0005 ± 0.0052 | no |
-| track_a_mature | emb_title_sage | stage1_sage_cites_mature | +0.0061 ± 0.0057 | yes |
-| track_b | stage4_gnn | lag_lightgbm_multi | -0.0369 ± 0.0093 | no |
+| cohort | stage | parent | metric | delta | outcome |
+|---|---|---|---|---|---|
+| track_a | stage1_pooled | stage1_single_clean | auc | -0.0256 ± 0.0076 | worse |
+| track_a | stage1_concat | stage1_single_clean | auc | -0.0232 ± 0.0382 | no difference |
+| track_a | stage3_recency | stage1_single_clean | auc | +0.0097 ± 0.0130 | no difference |
+| track_a | gcn | stage1_single_clean | auc | -0.0304 ± 0.0119 | worse |
+| track_a | stage2a_degree | lag_lightgbm | auc | -0.0017 ± 0.0028 | no difference |
+| track_a | stage2a_single | stage1_single_clean | auc | -0.0050 ± 0.0115 | no difference |
+| track_a | stage2a_sage_cites | stage1_sage_cites | auc | -0.0043 ± 0.0100 | no difference |
+| track_a | gat | stage1_sage_cites | auc | -0.0850 ± 0.0186 | worse |
+| track_a | gat | gcn | auc | -0.0412 ± 0.0182 | worse |
+| track_a | tabemb_keyword | lag_lightgbm | auc | -0.0012 ± 0.0031 | no difference |
+| track_a | tabemb_trajectory | lag_lightgbm | auc | -0.0001 ± 0.0042 | no difference |
+| track_a | tabemb_both | lag_lightgbm | auc | +0.0007 ± 0.0038 | no difference |
+| track_a | tabemb_title_abs | lag_lightgbm | auc | +0.0061 ± 0.0033 | improved |
+| track_a | emb_kw_sage | stage1_sage_cites | auc | -0.0184 ± 0.0118 | worse |
+| track_a | emb_traj_sage | stage1_sage_cites | auc | +0.0075 ± 0.0086 | no difference |
+| track_a | emb_both_sage | stage1_sage_cites | auc | +0.0020 ± 0.0070 | no difference |
+| track_a | emb_title_sage | stage1_sage_cites | auc | -0.0143 ± 0.0114 | worse |
+| track_a_mature | lag_lightgbm | stage1_single_clean | auc | +0.0152 ± 0.0038 | improved |
+| track_a_mature | stage1_pooled | stage1_single_clean_mature | auc | -0.0191 ± 0.0070 | worse |
+| track_a_mature | stage1_concat | stage1_single_clean_mature | auc | +0.0010 ± 0.0079 | no difference |
+| track_a_mature | stage3_recency | stage1_single_clean_mature | auc | +0.0001 ± 0.0036 | no difference |
+| track_a_mature | gcn | stage1_single_clean_mature | auc | -0.0316 ± 0.0036 | worse |
+| track_a_mature | stage2a_single | stage1_single_clean_mature | auc | +0.0019 ± 0.0050 | no difference |
+| track_a_mature | stage2a_sage_cites | stage1_sage_cites_mature | auc | +0.0035 ± 0.0062 | no difference |
+| track_a_mature | gat | stage1_sage_cites_mature | auc | -0.0284 ± 0.0065 | worse |
+| track_a_mature | gat | gcn | auc | +0.0038 ± 0.0094 | no difference |
+| track_a_mature | tabemb_keyword | lag_lightgbm | auc | +0.0008 ± 0.0010 | no difference |
+| track_a_mature | tabemb_trajectory | lag_lightgbm | auc | +0.0015 ± 0.0027 | no difference |
+| track_a_mature | tabemb_both | lag_lightgbm | auc | +0.0017 ± 0.0006 | improved |
+| track_a_mature | tabemb_title_abs | lag_lightgbm | auc | -0.0021 ± 0.0021 | worse |
+| track_a_mature | emb_kw_sage | stage1_sage_cites_mature | auc | +0.0035 ± 0.0057 | no difference |
+| track_a_mature | emb_traj_sage | stage1_sage_cites_mature | auc | +0.0035 ± 0.0069 | no difference |
+| track_a_mature | emb_both_sage | stage1_sage_cites_mature | auc | +0.0005 ± 0.0052 | no difference |
+| track_a_mature | emb_title_sage | stage1_sage_cites_mature | auc | +0.0061 ± 0.0057 | improved |
+| track_b | stage4_gnn | lag_lightgbm_multi | rmsle | -0.0368 ± 0.0093 | worse |
+| track_b | stage4_gnn_pooled | lag_lightgbm_multi | rmsle | -0.0454 ± 0.0068 | worse |
+
 
 ## Track B (Stage 4; eval pub 2018–2019 at origin 2019; Y1–Y5; primary RMSLE)
 
-Separate cohort from Track A. Parent = multi-output lag LightGBM. GNN predicts log1p counts with MSE; checkpoints on the tuning slice.
+Separate cohort from Track A. Parent = multi-output lag LightGBM (seeds set `random_state` / `bagging_seed` / `feature_fraction_seed`). GNN predicts log1p counts with MSE; checkpoints on the tuning slice. Outcomes per GROUND_RULES (o).
 
 | model | seeds | overall RMSLE | overall MALE | paired vs parent (RMSLE) |
 |---|---:|---|---|---|
-| lag_lightgbm_multi | 5 | 0.7417 ± 0.0003 | 0.5983 ± 0.0004 | parent |
-| stage4_gnn | 5 | 0.7786 ± 0.0091 | 0.6262 ± 0.0066 | -0.0369 ± 0.0093 accept=False |
-| stage4_gnn_pooled | 5 | 0.7872 ± 0.0066 | 0.6323 ± 0.0049 | -0.0455 ± 0.0068 accept=False |
+| lag_lightgbm_multi | 5 | 0.7418 ± 0.0002 | 0.5985 ± 0.0002 | parent |
+| stage4_gnn | 5 | 0.7786 ± 0.0091 | 0.6262 ± 0.0066 | -0.0368 ± 0.0093 (worse) |
+| stage4_gnn_pooled | 5 | 0.7872 ± 0.0066 | 0.6323 ± 0.0049 | -0.0454 ± 0.0068 (worse) |
 
 Track A Y1 (existing `sage_cites`, separate cohort — origin 2024 / label 2025): AUC 0.7285 ± 0.0049, RMSLE 0.5313 ± 0.0062, MALE 0.3304 ± 0.0065.
 
 Details: `docs/results/stage4_baselines.md`, `docs/results/stage4_gnn.md`.
+
 
 ## Descoped
 

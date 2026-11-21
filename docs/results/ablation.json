@@ -1749,145 +1749,145 @@
       "summary": {
         "overall": {
           "male": {
-            "mean": 0.5983095807864689,
-            "std": 0.0003852826868791154,
+            "mean": 0.5984998112003973,
+            "std": 0.0001779612654081743,
             "per_seed": [
-              0.5984209144274629,
-              0.5975915667494615,
-              0.5982835509801688,
-              0.5987078985505137,
-              0.5985439732247377
+              0.5981545691834782,
+              0.5985627351943077,
+              0.5985772504148581,
+              0.59866634071951,
+              0.5985381604898325
             ]
           },
           "rmsle": {
-            "mean": 0.7417077432444301,
-            "std": 0.00031052753427666816,
+            "mean": 0.7418227826237782,
+            "std": 0.00022913266791806103,
             "per_seed": [
-              0.7417395596608976,
-              0.7411166968417187,
-              0.7417629229318073,
-              0.7419305240490114,
-              0.741989012738716
+              0.7414785579655997,
+              0.7417558359289005,
+              0.741762421403603,
+              0.742169727733856,
+              0.7419473700869321
             ]
           }
         },
         "Y1": {
           "male": {
-            "mean": 0.5159508828111246,
-            "std": 0.0002278239640704422,
+            "mean": 0.5158586453243719,
+            "std": 0.0006391277066680905,
             "per_seed": [
-              0.516096026895372,
-              0.5157516899497785,
-              0.5156910734223928,
-              0.5159053028828597,
-              0.5163103209052198
+              0.5146125007787394,
+              0.5159910993912592,
+              0.5160327234156813,
+              0.5163398952396061,
+              0.5163170077965734
             ]
           },
           "rmsle": {
-            "mean": 0.6401680053842813,
-            "std": 0.0002719184938052047,
+            "mean": 0.6399765163439186,
+            "std": 0.0005436026386150761,
             "per_seed": [
-              0.64009201736184,
-              0.6399648941270619,
-              0.6402199667821665,
-              0.6398980549785495,
-              0.6406650936717894
+              0.6392304096267374,
+              0.6398085848172366,
+              0.6397563873646338,
+              0.6402265680171044,
+              0.6408606318938812
             ]
           }
         },
         "Y2": {
           "male": {
-            "mean": 0.5789994825805508,
-            "std": 0.0007569225684534578,
+            "mean": 0.5791120535835856,
+            "std": 0.0004892955306881953,
             "per_seed": [
-              0.5781138895716957,
-              0.5785303179578888,
-              0.5786758698452642,
-              0.5802552489122049,
-              0.5794220866157003
+              0.5798337783151023,
+              0.5791213596455834,
+              0.5792298766447015,
+              0.5790761615220767,
+              0.5782990917904647
             ]
           },
           "rmsle": {
-            "mean": 0.7196315101349366,
-            "std": 0.000540092791116581,
+            "mean": 0.7199131127368912,
+            "std": 0.0003868953399022199,
             "per_seed": [
-              0.7189754981551824,
-              0.7191891857958344,
-              0.7195861035786996,
-              0.7205003352212437,
-              0.7199064279237233
+              0.7197253734782348,
+              0.7199518196346278,
+              0.7204404756596344,
+              0.7201493984565234,
+              0.7192984964554353
             ]
           }
         },
         "Y3": {
           "male": {
-            "mean": 0.6213472097619226,
-            "std": 0.001365337696505935,
+            "mean": 0.6216413280876901,
+            "std": 0.0003541691013747807,
             "per_seed": [
-              0.6230146365424741,
-              0.6193149310458371,
-              0.6211067872657307,
-              0.6226913086270124,
-              0.6206083853285588
+              0.6212182119119003,
+              0.6217245523455769,
+              0.6217521976934963,
+              0.6213071146582096,
+              0.6222045638292678
             ]
           },
           "rmsle": {
-            "mean": 0.7697751336495594,
-            "std": 0.0009810030392877573,
+            "mean": 0.7697939865606582,
+            "std": 0.0005316663355568898,
             "per_seed": [
-              0.7707897936386182,
-              0.7681317468606397,
-              0.769919533272198,
-              0.770704116765321,
-              0.7693304777110204
+              0.7691142249757746,
+              0.7693409329890407,
+              0.7699344723515282,
+              0.7699481592345025,
+              0.770632143252445
             ]
           }
         },
         "Y4": {
           "male": {
-            "mean": 0.625657978575281,
-            "std": 0.00046384346984434016,
+            "mean": 0.6257348192033596,
+            "std": 0.00039943191154873407,
             "per_seed": [
-              0.6254584307026492,
-              0.6256829674006579,
-              0.626303972993567,
-              0.6249188348352479,
-              0.6259256869442832
+              0.6251024578352216,
+              0.6260099772891802,
+              0.6255136636543641,
+              0.6257938061539121,
+              0.62625419108412
             ]
           },
           "rmsle": {
-            "mean": 0.7757193538288627,
-            "std": 0.0006771674797261658,
+            "mean": 0.7757821216546533,
+            "std": 0.0003908659400795955,
             "per_seed": [
-              0.7749948213649225,
-              0.7756223472344476,
-              0.7763890877248761,
-              0.7749895407305897,
-              0.7766009720894778
+              0.7752414882305806,
+              0.7760962620295698,
+              0.7755016642922047,
+              0.7763234827311836,
+              0.775747710989728
             ]
           }
         },
         "Y5": {
           "male": {
-            "mean": 0.6495923502034656,
-            "std": 0.0005727339557741748,
+            "mean": 0.6501522098029788,
+            "std": 0.00040610196341277,
             "per_seed": [
-              0.6494215884251231,
-              0.6486779273931449,
-              0.6496400513738896,
-              0.6497687974952437,
-              0.6504533863299263
+              0.6500058970764272,
+              0.6499666872999388,
+              0.6503577906660469,
+              0.6508147260237448,
+              0.6496159479487364
             ]
           },
           "rmsle": {
-            "mean": 0.7928880925121797,
-            "std": 0.0004387295061664673,
+            "mean": 0.7932458171295477,
+            "std": 0.0003823487005385762,
             "per_seed": [
-              0.7934169364665447,
-              0.7923794766035466,
-              0.7923504903760801,
-              0.7931712519488618,
-              0.7931223071658657
+              0.7935969214026245,
+              0.7931658551420027,
+              0.7928006129254371,
+              0.7937732620729958,
+              0.792892434104678
             ]
           }
         }
@@ -2047,88 +2047,106 @@
         "comparison_role": "primary",
         "primary_metric": "rmsle",
         "Y1": {
-          "mean_delta_parent_minus_child": -0.10695961030406594,
-          "std_delta": 0.014693621050778987,
+          "mean_delta_parent_minus_child": -0.10715109934442871,
+          "std_delta": 0.015096525475938323,
           "per_seed": [
-            -0.12315861094664493,
-            -0.11350076607950821,
-            -0.1084338087325668,
-            -0.08338345502060596,
-            -0.10632141074100376
+            -0.12402021868174751,
+            -0.11365707538933356,
+            -0.10889738815009953,
+            -0.08305494198205099,
+            -0.10612587251891192
           ],
           "accept": false,
+          "outcome": "worse",
           "child_mean": 0.7471276156883474,
-          "parent_mean": 0.6401680053842813
+          "parent_mean": 0.6399765163439186,
+          "child_std": 0.014757270894477434,
+          "parent_std": 0.0006077662263457811
         },
         "Y2": {
-          "mean_delta_parent_minus_child": -0.08263430394907482,
-          "std_delta": 0.013522983742809443,
+          "mean_delta_parent_minus_child": -0.08235270134712032,
+          "std_delta": 0.01306938700346902,
           "per_seed": [
-            -0.09351670382538668,
-            -0.09970885058839463,
-            -0.07448377662025485,
-            -0.07815969320745397,
-            -0.06730249550388401
+            -0.0927668285023342,
+            -0.09894621674960113,
+            -0.07362940453931999,
+            -0.07851062997217428,
+            -0.06791042697217198
           ],
           "accept": false,
+          "outcome": "worse",
           "child_mean": 0.8022658140840114,
-          "parent_mean": 0.7196315101349366
+          "parent_mean": 0.7199131127368912,
+          "child_std": 0.01311578063568765,
+          "parent_std": 0.00043256214009962526
         },
         "Y3": {
-          "mean_delta_parent_minus_child": 0.001949762250255027,
-          "std_delta": 0.011745645373359767,
+          "mean_delta_parent_minus_child": 0.001968615161353804,
+          "std_delta": 0.012446875894308651,
           "per_seed": [
-            -0.013900049766157552,
-            -0.0027592580613046147,
-            -0.0005652997594711717,
-            0.011766027747468044,
-            0.01520739109074043
+            -0.015575618429001126,
+            -0.001550071932903574,
+            -0.0005503606801409155,
+            0.01101007021664957,
+            0.016509056632165064
           ],
           "accept": false,
+          "outcome": "no difference",
           "child_mean": 0.7678253713993044,
-          "parent_mean": 0.7697751336495594
+          "parent_mean": 0.7697939865606582,
+          "child_std": 0.011912363927718371,
+          "parent_std": 0.0005944210338267095
         },
         "Y4": {
-          "mean_delta_parent_minus_child": -0.0337359614971809,
-          "std_delta": 0.011204659774042735,
+          "mean_delta_parent_minus_child": -0.0336731936713903,
+          "std_delta": 0.01088597648335135,
           "per_seed": [
-            -0.04193078307568254,
-            -0.04922125520380527,
-            -0.026643601949847828,
-            -0.027359086049686288,
-            -0.02352508120688257
+            -0.041684116210024436,
+            -0.048747340408683004,
+            -0.02753102538251928,
+            -0.026025144049092397,
+            -0.024378342306632383
           ],
           "accept": false,
+          "outcome": "worse",
           "child_mean": 0.8094553153260435,
-          "parent_mean": 0.7757193538288627
+          "parent_mean": 0.7757821216546533,
+          "child_std": 0.010855814940216873,
+          "parent_std": 0.0004370014060536676
         },
         "Y5": {
-          "mean_delta_parent_minus_child": 0.028430489681602823,
-          "std_delta": 0.004450383889636885,
+          "mean_delta_parent_minus_child": 0.02878821429897067,
+          "std_delta": 0.004754586671547924,
           "per_seed": [
-            0.024582649858924444,
-            0.028755817099960113,
-            0.03295458728889422,
-            0.03258495820118967,
-            0.02327443595904566
+            0.02476263479500429,
+            0.029542195638416202,
+            0.03340470983825128,
+            0.03318696832532364,
+            0.023044562897857945
           ],
           "accept": true,
+          "outcome": "improved",
           "child_mean": 0.764457602830577,
-          "parent_mean": 0.7928880925121797
+          "parent_mean": 0.7932458171295477,
+          "child_std": 0.004730582782079257,
+          "parent_std": 0.0004274788427564835
         },
         "overall": {
-          "mean_delta_parent_minus_child": -0.03690730323474258,
-          "std_delta": 0.009323190395365158,
+          "mean_delta_parent_minus_child": -0.03679226385539449,
+          "std_delta": 0.009306840006176856,
           "per_seed": [
-            -0.047805480686926916,
-            -0.04578424970886186,
-            -0.03363632474326095,
-            -0.027385514495808283,
-            -0.029924946538854913
+            -0.04806648238222477,
+            -0.04514511062168003,
+            -0.03363682627146525,
+            -0.027146310810963636,
+            -0.02996658919063877
           ],
           "accept": false,
+          "outcome": "worse",
           "child_mean": 0.7786150464791727,
-          "parent_mean": 0.7417077432444301
+          "parent_mean": 0.7418227826237782,
+          "child_std": 0.009080726652603755,
+          "parent_std": 0.00025617811066533483
         }
       },
       "validity": "ok",
@@ -2287,88 +2305,106 @@
         "comparison_role": "primary",
         "primary_metric": "rmsle",
         "Y1": {
-          "mean_delta_parent_minus_child": -0.11073184318706415,
-          "std_delta": 0.012229517902317895,
+          "mean_delta_parent_minus_child": -0.11092333222742692,
+          "std_delta": 0.012646603597480816,
           "per_seed": [
-            -0.12619313013887368,
-            -0.11184436704335987,
-            -0.11230513045527002,
-            -0.09189045119789052,
-            -0.11142613709992666
+            -0.12705473787397625,
+            -0.11200067635318522,
+            -0.11276870987280274,
+            -0.09156193815933555,
+            -0.11123059887783482
           ],
           "accept": false,
+          "outcome": "worse",
           "child_mean": 0.7508998485713456,
-          "parent_mean": 0.6401680053842813
+          "parent_mean": 0.6399765163439186,
+          "child_std": 0.012317048016171311,
+          "parent_std": 0.0006077662263457811
         },
         "Y2": {
-          "mean_delta_parent_minus_child": -0.09080626003664587,
-          "std_delta": 0.011182918596328485,
+          "mean_delta_parent_minus_child": -0.09052465743469136,
+          "std_delta": 0.010994944203024692,
           "per_seed": [
-            -0.09557497184371977,
-            -0.10729716805113054,
-            -0.07782077961905864,
-            -0.08782820301224403,
-            -0.08551017765707636
+            -0.09482509652066728,
+            -0.10653453421233705,
+            -0.07696640753812378,
+            -0.08817913977696434,
+            -0.08611810912536433
           ],
           "accept": false,
+          "outcome": "worse",
           "child_mean": 0.8104377701715826,
-          "parent_mean": 0.7196315101349366
+          "parent_mean": 0.7199131127368912,
+          "child_std": 0.010885039117940499,
+          "parent_std": 0.00043256214009962526
         },
         "Y3": {
-          "mean_delta_parent_minus_child": -0.0075770824272529454,
-          "std_delta": 0.010348012058697498,
+          "mean_delta_parent_minus_child": -0.007558229516154169,
+          "std_delta": 0.010971658531911609,
           "per_seed": [
-            -0.019650680241711127,
-            -0.011289027365456783,
-            -0.01339752944248851,
-            0.002363324931908717,
-            0.004088499981482974
+            -0.0213262489045547,
+            -0.010079841237055742,
+            -0.013382590363158253,
+            0.0016073674010902428,
+            0.005390165522907608
           ],
           "accept": false,
+          "outcome": "no difference",
           "child_mean": 0.7773522160768124,
-          "parent_mean": 0.7697751336495594
+          "parent_mean": 0.7697939865606582,
+          "child_std": 0.010476455272228274,
+          "parent_std": 0.0005944210338267095
         },
         "Y4": {
-          "mean_delta_parent_minus_child": -0.04733638709422785,
-          "std_delta": 0.008479001597144502,
+          "mean_delta_parent_minus_child": -0.04727361926843725,
+          "std_delta": 0.008147768842081154,
           "per_seed": [
-            -0.05366078835195365,
-            -0.0588946728078904,
-            -0.04199756191337234,
-            -0.04290898375478769,
-            -0.03921992864313517
+            -0.05341412148629554,
+            -0.05842075801276814,
+            -0.04288498534604379,
+            -0.0415750417541938,
+            -0.040073189742884985
           ],
           "accept": false,
+          "outcome": "worse",
           "child_mean": 0.8230557409230904,
-          "parent_mean": 0.7757193538288627
+          "parent_mean": 0.7757821216546533,
+          "child_std": 0.00811572019216822,
+          "parent_std": 0.0004370014060536676
         },
         "Y5": {
-          "mean_delta_parent_minus_child": 0.020771804093836478,
-          "std_delta": 0.003212307197149433,
+          "mean_delta_parent_minus_child": 0.021129528711204326,
+          "std_delta": 0.0035678789965865394,
           "per_seed": [
-            0.019710306539077682,
-            0.021712581148288557,
-            0.02256698032331761,
-            0.024096262960678794,
-            0.015772889497819742
+            0.01989029147515753,
+            0.022498959686744646,
+            0.023017102872674666,
+            0.02469827308481276,
+            0.015543016436632029
           ],
           "accept": true,
+          "outcome": "improved",
           "child_mean": 0.7721162884183433,
-          "parent_mean": 0.7928880925121797
+          "parent_mean": 0.7932458171295477,
+          "child_std": 0.003417123239948767,
+          "parent_std": 0.0004274788427564835
         },
         "overall": {
-          "mean_delta_parent_minus_child": -0.04552944445875375,
-          "std_delta": 0.006848121769764185,
+          "mean_delta_parent_minus_child": -0.04541440507940566,
+          "std_delta": 0.0068389472182814656,
           "per_seed": [
-            -0.05334202192840687,
-            -0.052122198077468096,
-            -0.042846628467945735,
-            -0.03777343912321185,
-            -0.04156293469673622
+            -0.053603023623704726,
+            -0.05148305899028627,
+            -0.042847129996150035,
+            -0.0375342354383672,
+            -0.04160457734852008
           ],
           "accept": false,
+          "outcome": "worse",
           "child_mean": 0.7872371877031841,
-          "parent_mean": 0.7417077432444301
+          "parent_mean": 0.7418227826237782,
+          "child_std": 0.006610407422298418,
+          "parent_std": 0.00025617811066533483
         }
       },
       "validity": "ok",
@@ -4042,7 +4078,8 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (worse)",
+      "outcome": "worse"
     },
     {
       "stage": "stage1_concat",
@@ -4087,7 +4124,8 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (no difference)",
+      "outcome": "no difference"
     },
     {
       "stage": "stage3_recency",
@@ -4132,7 +4170,8 @@
       },
       "status": "ran",
       "roadmap_id": 3,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (no difference)",
+      "outcome": "no difference"
     },
     {
       "stage": "gcn",
@@ -4177,7 +4216,8 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (worse)",
+      "outcome": "worse"
     },
     {
       "stage": "stage2a_degree",
@@ -4222,7 +4262,8 @@
       },
       "status": "ran",
       "roadmap_id": 2,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (no difference)",
+      "outcome": "no difference"
     },
     {
       "stage": "stage2a_single",
@@ -4267,7 +4308,8 @@
       },
       "status": "ran",
       "roadmap_id": 2,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (no difference)",
+      "outcome": "no difference"
     },
     {
       "stage": "stage2a_sage_cites",
@@ -4312,7 +4354,8 @@
       },
       "status": "ran",
       "roadmap_id": 2,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (no difference)",
+      "outcome": "no difference"
     },
     {
       "stage": "gat",
@@ -4357,7 +4400,8 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (worse)",
+      "outcome": "worse"
     },
     {
       "stage": "gat",
@@ -4402,7 +4446,8 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (worse)",
+      "outcome": "worse"
     },
     {
       "stage": "tabemb_keyword",
@@ -4447,7 +4492,8 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (no difference)",
+      "outcome": "no difference"
     },
     {
       "stage": "tabemb_trajectory",
@@ -4492,7 +4538,8 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (no difference)",
+      "outcome": "no difference"
     },
     {
       "stage": "tabemb_both",
@@ -4537,7 +4584,8 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (no difference)",
+      "outcome": "no difference"
     },
     {
       "stage": "tabemb_title_abs",
@@ -4582,7 +4630,8 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Built"
+      "display_status": "Built",
+      "outcome": "improved"
     },
     {
       "stage": "emb_kw_sage",
@@ -4627,7 +4676,8 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (worse)",
+      "outcome": "worse"
     },
     {
       "stage": "emb_traj_sage",
@@ -4672,7 +4722,8 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (no difference)",
+      "outcome": "no difference"
     },
     {
       "stage": "emb_both_sage",
@@ -4717,7 +4768,8 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (no difference)",
+      "outcome": "no difference"
     },
     {
       "stage": "emb_title_sage",
@@ -4762,7 +4814,8 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (worse)",
+      "outcome": "worse"
     },
     {
       "stage": "lag_lightgbm",
@@ -4809,7 +4862,8 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Built"
+      "display_status": "Built",
+      "outcome": "improved"
     },
     {
       "stage": "stage1_pooled",
@@ -4856,7 +4910,8 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (worse)",
+      "outcome": "worse"
     },
     {
       "stage": "stage1_concat",
@@ -4903,7 +4958,8 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (no difference)",
+      "outcome": "no difference"
     },
     {
       "stage": "stage3_recency",
@@ -4950,7 +5006,8 @@
       },
       "status": "ran",
       "roadmap_id": 3,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (no difference)",
+      "outcome": "no difference"
     },
     {
       "stage": "gcn",
@@ -4997,7 +5054,8 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (worse)",
+      "outcome": "worse"
     },
     {
       "stage": "stage2a_single",
@@ -5044,7 +5102,8 @@
       },
       "status": "ran",
       "roadmap_id": 2,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (no difference)",
+      "outcome": "no difference"
     },
     {
       "stage": "stage2a_sage_cites",
@@ -5091,7 +5150,8 @@
       },
       "status": "ran",
       "roadmap_id": 2,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (no difference)",
+      "outcome": "no difference"
     },
     {
       "stage": "gat",
@@ -5138,7 +5198,8 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (worse)",
+      "outcome": "worse"
     },
     {
       "stage": "gat",
@@ -5185,7 +5246,8 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (no difference)",
+      "outcome": "no difference"
     },
     {
       "stage": "tabemb_keyword",
@@ -5232,7 +5294,8 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (no difference)",
+      "outcome": "no difference"
     },
     {
       "stage": "tabemb_trajectory",
@@ -5279,7 +5342,8 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (no difference)",
+      "outcome": "no difference"
     },
     {
       "stage": "tabemb_both",
@@ -5326,7 +5390,8 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Built"
+      "display_status": "Built",
+      "outcome": "improved"
     },
     {
       "stage": "tabemb_title_abs",
@@ -5373,7 +5438,8 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (worse)",
+      "outcome": "worse"
     },
     {
       "stage": "emb_kw_sage",
@@ -5420,7 +5486,8 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (no difference)",
+      "outcome": "no difference"
     },
     {
       "stage": "emb_traj_sage",
@@ -5467,7 +5534,8 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (no difference)",
+      "outcome": "no difference"
     },
     {
       "stage": "emb_both_sage",
@@ -5514,7 +5582,8 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Tested (null)"
+      "display_status": "Tested (no difference)",
+      "outcome": "no difference"
     },
     {
       "stage": "emb_title_sage",
@@ -5561,20 +5630,37 @@
       },
       "status": "ran",
       "roadmap_id": 1,
-      "display_status": "Built"
+      "display_status": "Built",
+      "outcome": "improved"
     },
     {
       "stage": "stage4_gnn",
       "cohort": "track_b",
       "parent": "lag_lightgbm_multi",
       "metric": "rmsle",
-      "mean_delta": -0.03690730323474258,
-      "std_delta": 0.009323190395365158,
+      "mean_delta": -0.03679226385539449,
+      "std_delta": 0.009306840006176856,
       "accepted": false,
-      "acceptance": "mean(parent_rmsle - child_rmsle) exceeds std over five seeds (lower RMSLE better)",
+      "outcome": "worse",
+      "acceptance": "GROUND_RULES (o): \u0394 = parent_rmsle - child_rmsle",
       "status": "ran",
       "roadmap_id": 4,
-      "display_status": "Tested (null)",
+      "display_status": "Tested (worse)",
+      "validity": "ok"
+    },
+    {
+      "stage": "stage4_gnn_pooled",
+      "cohort": "track_b",
+      "parent": "lag_lightgbm_multi",
+      "metric": "rmsle",
+      "mean_delta": -0.04541440507940566,
+      "std_delta": 0.0068389472182814656,
+      "accepted": false,
+      "outcome": "worse",
+      "acceptance": "GROUND_RULES (o): \u0394 = parent_rmsle - child_rmsle",
+      "status": "ran",
+      "roadmap_id": 4,
+      "display_status": "Tested (worse)",
       "validity": "ok"
     }
   ],
@@ -5594,5 +5680,6 @@
       "reason": "Learned attention (GATv2/TransformerConv) on citation age. The plan runs it only after weighted-mean Stage 3 shows a paired AUC lift. That lift was not accepted. (Distinct from the paper-paper GATv2 baseline, which did run.)"
     }
   ],
-  "note": "CDCHGN-style reimplementation on DBLP V18. Not a reproduction of the CDCHGN paper, and not scored on APS or AMiner. Stage 4 Track B uses primary metric RMSLE."
+  "note": "CDCHGN-style reimplementation on DBLP V18. Not a reproduction of the CDCHGN paper. Stage 4 Track B primary metric RMSLE. Paired outcomes use GROUND_RULES (o).",
+  "outcome_rule": "GROUND_RULES (o): improved / worse / no difference"
 }
