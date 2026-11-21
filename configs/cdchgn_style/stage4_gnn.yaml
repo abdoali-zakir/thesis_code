@@ -1,0 +1,68 @@
+# Stage 4 Track B five-horizon sage_cites GNN (docs/cdchgn_plan.md Track B).
+# Predicts log1p(Y1)..log1p(Y5) with MSE. Parent: multi-output lag LightGBM. Primary: RMSLE.
+
+name: stage4_gnn
+
+data:
+  subset: data/subset.jsonl
+  timeline: data/true_citation_timeline.json
+
+snapshots:
+  years: [2015, 2016, 2017, 2018, 2019]
+  out_dir: data/snapshots
+  train_max_pub_offset: 2
+  val_pub_offsets: [1, 0]
+
+track_b:
+  origins: [2015, 2016, 2017, 2018, 2019]
+  horizons: [1, 2, 3, 4, 5]
+  max_target_year: 2024
+  train_max_pub_year: 2017
+  eval_pub_years: [2018, 2019]
+  eval_origin: 2019
+  tune_fraction: 0.10
+  tune_seed: 20241
+
+training:
+  hidden: 64
+  lr: 0.001
+  epochs: 80
+  seeds: [0, 1, 2, 3, 4]
+  device: cuda                 # GPU only if Run 1 / outside-sandbox check shows cuda True
+  selection: tune              # checkpoint = best tuning-slice overall RMSLE (lower better)
+  max_projected_hours: 6       # after seed 0, stop if 5 * seed0_seconds > this
+
+model:
+  kind: sage_cites_multi       # MultiHorizonPaperSAGE (paper-paper cites only)
+  n_horizons: 5
+  predict: log1p               # MSE on log1p(count); decode with expm1 + clip at 0
+
+parent:
+  name: lag_lightgbm_multi
+  role: primary                # primary comparison before the run
+  metrics: docs/results/stage4_baselines_lag_lightgbm_metrics.json
+  primary_metric: rmsle        # lower is better; accept if mean(parent - child) > std over seeds
+
+sanity:
+  rmsle_abs_delta_trigger: 0.2 # if |GNN - parent| > this, run scale/persistence sanity before recording
+  label_bugs: invalid          # not null
+
+# Track A Y1: report best existing model's Track A numbers beside Track B (separate cohorts; not retrained here).
+track_a_y1_reference:
+  model: sage_cites
+  metrics: models/cdchgn_style/stage1_sage_cites/metrics.json
+  note: "Track A origin 2024 / label 2025 Y1 from existing sage_cites; not the Stage 4 head"
+
+variants:
+  stacked:                     # main: one graph per origin, shared weights, loss summed over origins
+    model: sage_cites_multi
+    snapshots: [2015, 2016, 2017, 2018, 2019]
+    pooled: false
+  pooled:                      # stretch: mean-pool states over T-4..T at eval origin 2019
+    model: sage_cites_multi_pooled
+    snapshots: [2015, 2016, 2017, 2018, 2019]
+    pooled: true
+
+output:
+  dir: models/cdchgn_style/stage4_gnn
+  results_md: docs/results/stage4_gnn.md

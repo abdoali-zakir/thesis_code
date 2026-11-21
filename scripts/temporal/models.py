@@ -121,6 +121,67 @@ class PaperSAGE(nn.Module):
         return self.heads(x)
 
 
+class MultiHorizonPaperSAGE(nn.Module):
+    """
+    Stage 4: same paper–paper SAGE backbone as PaperSAGE, but a single linear head with
+    n_horizons outputs that predict log1p(Yk) for k = 1..n_horizons. One snapshot at a time.
+    """
+
+    def __init__(self, paper_in_dim: int, hidden: int = 64, n_horizons: int = 5):
+        super().__init__()
+        self.n_horizons = int(n_horizons)
+        self.lin = nn.Linear(paper_in_dim, hidden)
+        self.conv1 = SAGEConv(hidden, hidden)
+        self.conv2 = SAGEConv(hidden, hidden)
+        self.reg_head = nn.Linear(hidden, self.n_horizons)
+
+    def encode(self, data: HeteroData) -> torch.Tensor:
+        x = self.lin(data["paper"].x)
+        x = F.relu(self.conv1(x, data[CITES].edge_index))
+        x = F.relu(self.conv2(x, data[CITES].edge_index))
+        return x
+
+    def forward(self, snapshots: list[HeteroData]) -> torch.Tensor:
+        assert len(snapshots) == 1
+        return self.reg_head(self.encode(snapshots[0]))
+
+
+class MultiHorizonPooledPaperSAGE(nn.Module):
+    """
+    Stage 4 pooled stretch: encode each snapshot with a shared PaperSAGE backbone, mean-pool
+    paper states over the snapshots where the paper exists (by global_idx), then a five-output
+    log1p head on the origin snapshot's pooled states.
+    """
+
+    def __init__(self, paper_in_dim: int, n_global_papers: int, hidden: int = 64, n_horizons: int = 5):
+        super().__init__()
+        self.n_horizons = int(n_horizons)
+        self.n_global_papers = int(n_global_papers)
+        self.hidden = int(hidden)
+        self.lin = nn.Linear(paper_in_dim, hidden)
+        self.conv1 = SAGEConv(hidden, hidden)
+        self.conv2 = SAGEConv(hidden, hidden)
+        self.reg_head = nn.Linear(hidden, self.n_horizons)
+
+    def encode(self, data: HeteroData) -> torch.Tensor:
+        x = self.lin(data["paper"].x)
+        x = F.relu(self.conv1(x, data[CITES].edge_index))
+        x = F.relu(self.conv2(x, data[CITES].edge_index))
+        return x
+
+    def forward(self, snapshots: list[HeteroData]) -> torch.Tensor:
+        dev = snapshots[0]["paper"].x.device
+        acc = torch.zeros(self.n_global_papers, self.hidden, device=dev)
+        cnt = torch.zeros(self.n_global_papers, 1, device=dev)
+        for snap in snapshots:
+            h = self.encode(snap)
+            g = snap["paper"].global_idx
+            acc = acc.index_add(0, g, h)
+            cnt = cnt.index_add(0, g, torch.ones(g.numel(), 1, device=dev))
+        pooled = acc / cnt.clamp(min=1.0)
+        return self.reg_head(pooled[snapshots[-1]["paper"].global_idx])
+
+
 class PaperGCN(nn.Module):
     """
     2-layer GCN on the paper-paper cites graph only (no author nodes). GCNConv adds self-loops and
