@@ -9,7 +9,7 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 | baseline_stageBC | 1 | 0.7270 | 0.5245 | 0.7066 | 0.7314 |
 | gnn | 1 | 0.7263 | 0.5118 | 0.7096 | 0.7249 |
 | lag_lightgbm | 5 | 0.7330 ± 0.0036 | 0.5198 ± 0.0027 | 0.7149 ± 0.0056 | 0.7383 ± 0.0026 |
-| stage1_single_clean | 5 | 0.7151 ± 0.0091 | 0.5383 ± 0.0139 | 0.6924 ± 0.0191 | 0.7207 ± 0.0035 |
+| stage1_single_clean | 5 | 0.7153 ± 0.0091 | 0.5387 ± 0.0134 | 0.6927 ± 0.0193 | 0.7206 ± 0.0036 |
 | stage1_pooled | 5 | 0.6895 ± 0.0137 | 0.6346 ± 0.0222 | 0.6799 ± 0.0188 | 0.6928 ± 0.0088 |
 | stage1_concat | 5 | 0.6919 ± 0.0327 | 0.5466 ± 0.0132 | 0.6662 ± 0.0477 | 0.7199 ± 0.0138 |
 | stage3_recency | 5 | 0.7248 ± 0.0072 | 0.5266 ± 0.0118 | 0.7086 ± 0.0119 | 0.7246 ± 0.0051 |
@@ -18,7 +18,7 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 | stage2a_degree | 5 | 0.7313 ± 0.0013 | 0.5152 ± 0.0027 | 0.7132 ± 0.0023 | 0.7361 ± 0.0014 |
 | stage2a_single | 5 | 0.7101 ± 0.0040 | 0.5476 ± 0.0291 | 0.6863 ± 0.0031 | 0.7197 ± 0.0032 |
 | stage2a_sage_cites | 5 | 0.7242 ± 0.0068 | 0.5268 ± 0.0074 | 0.7165 ± 0.0125 | 0.7253 ± 0.0034 |
-| gat | 5 | 0.6436 ± 0.0212 | 0.7056 ± 0.0592 | 0.6368 ± 0.0241 | 0.6654 ± 0.0118 |
+| gat | 5 | 0.6436 ± 0.0211 | 0.7147 ± 0.0468 | 0.6369 ± 0.0241 | 0.6655 ± 0.0115 |
 | tabemb_keyword | 5 | 0.7318 ± 0.0018 | 0.5159 ± 0.0019 | 0.7127 ± 0.0041 | 0.7365 ± 0.0017 |
 | tabemb_trajectory | 5 | 0.7330 ± 0.0020 | 0.5186 ± 0.0020 | 0.7127 ± 0.0043 | 0.7390 ± 0.0007 |
 | tabemb_both | 5 | 0.7337 ± 0.0018 | 0.5148 ± 0.0025 | 0.7179 ± 0.0046 | 0.7372 ± 0.0003 |
@@ -41,7 +41,7 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 | sage_cites | 5 | 0.7763 ± 0.0043 | 0.5111 ± 0.0056 | pub 2018 0.7800 ± 0.0033, pub 2019 0.8069 ± 0.0053, pub 2020 0.7657 ± 0.0039, pub 2021 0.7416 ± 0.0064 |
 | stage2a_single | 5 | 0.7776 ± 0.0047 | 0.5140 ± 0.0050 | pub 2018 0.7780 ± 0.0056, pub 2019 0.8100 ± 0.0035, pub 2020 0.7619 ± 0.0089, pub 2021 0.7477 ± 0.0077 |
 | stage2a_sage_cites | 5 | 0.7798 ± 0.0044 | 0.4937 ± 0.0047 | pub 2018 0.7866 ± 0.0053, pub 2019 0.8110 ± 0.0039, pub 2020 0.7671 ± 0.0037, pub 2021 0.7458 ± 0.0046 |
-| gat | 5 | 0.7473 ± 0.0049 | 0.5776 ± 0.0150 | pub 2018 0.7367 ± 0.0070, pub 2019 0.7704 ± 0.0047, pub 2020 0.7413 ± 0.0127, pub 2021 0.7142 ± 0.0105 |
+| gat | 5 | 0.7479 ± 0.0052 | 0.5716 ± 0.0168 | pub 2018 0.7379 ± 0.0072, pub 2019 0.7731 ± 0.0080, pub 2020 0.7431 ± 0.0129, pub 2021 0.7138 ± 0.0108 |
 | tabemb_keyword | 5 | 0.7916 ± 0.0014 | 0.5296 ± 0.0009 | pub 2018 0.8083 ± 0.0022, pub 2019 0.8113 ± 0.0042, pub 2020 0.7815 ± 0.0036, pub 2021 0.7556 ± 0.0041 |
 | tabemb_trajectory | 5 | 0.7923 ± 0.0018 | 0.5345 ± 0.0023 | pub 2018 0.8009 ± 0.0033, pub 2019 0.8198 ± 0.0027, pub 2020 0.7861 ± 0.0031, pub 2021 0.7501 ± 0.0040 |
 | tabemb_both | 5 | 0.7926 ± 0.0009 | 0.5267 ± 0.0018 | pub 2018 0.8098 ± 0.0086, pub 2019 0.8156 ± 0.0016, pub 2020 0.7799 ± 0.0029, pub 2021 0.7537 ± 0.0029 |
@@ -61,36 +61,36 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 | track_a | lag_lightgbm - baseline_stageBC | all | +0.0067 | [+0.0038, +0.0099] |
 | track_a | lag_lightgbm - baseline_stageBC | age_1y (pub 2024) | +0.0089 | [+0.0028, +0.0150] |
 | track_a | lag_lightgbm - baseline_stageBC | age_2y (pub 2023) | +0.0083 | [+0.0042, +0.0123] |
-| track_a | stage1_single_clean - gnn | all | -0.0059 | [-0.0107, -0.0007] |
-| track_a | stage1_single_clean - gnn | age_1y (pub 2024) | -0.0041 | [-0.0136, +0.0062] |
-| track_a | stage1_single_clean - gnn | age_2y (pub 2023) | -0.0064 | [-0.0113, -0.0015] |
-| track_a | stage1_pooled - stage1_single_clean | all | -0.0131 | [-0.0175, -0.0089] |
-| track_a | stage1_pooled - stage1_single_clean | age_1y (pub 2024) | -0.0009 | [-0.0088, +0.0065] |
-| track_a | stage1_pooled - stage1_single_clean | age_2y (pub 2023) | -0.0169 | [-0.0223, -0.0114] |
-| track_a | stage1_concat - stage1_single_clean | all | -0.0501 | [-0.0578, -0.0424] |
-| track_a | stage1_concat - stage1_single_clean | age_1y (pub 2024) | -0.0597 | [-0.0724, -0.0474] |
-| track_a | stage1_concat - stage1_single_clean | age_2y (pub 2023) | -0.0219 | [-0.0296, -0.0143] |
-| track_a | stage3_recency - stage1_single_clean | all | -0.0012 | [-0.0061, +0.0040] |
-| track_a | stage3_recency - stage1_single_clean | age_1y (pub 2024) | -0.0071 | [-0.0173, +0.0033] |
-| track_a | stage3_recency - stage1_single_clean | age_2y (pub 2023) | +0.0031 | [-0.0021, +0.0084] |
-| track_a | gcn - stage1_single_clean | all | -0.0369 | [-0.0449, -0.0287] |
-| track_a | gcn - stage1_single_clean | age_1y (pub 2024) | -0.0481 | [-0.0622, -0.0326] |
-| track_a | gcn - stage1_single_clean | age_2y (pub 2023) | -0.0244 | [-0.0333, -0.0152] |
+| track_a | stage1_single_clean - gnn | all | -0.0061 | [-0.0107, -0.0009] |
+| track_a | stage1_single_clean - gnn | age_1y (pub 2024) | -0.0041 | [-0.0135, +0.0061] |
+| track_a | stage1_single_clean - gnn | age_2y (pub 2023) | -0.0068 | [-0.0116, -0.0020] |
+| track_a | stage1_pooled - stage1_single_clean | all | -0.0130 | [-0.0174, -0.0088] |
+| track_a | stage1_pooled - stage1_single_clean | age_1y (pub 2024) | -0.0009 | [-0.0087, +0.0065] |
+| track_a | stage1_pooled - stage1_single_clean | age_2y (pub 2023) | -0.0165 | [-0.0219, -0.0110] |
+| track_a | stage1_concat - stage1_single_clean | all | -0.0500 | [-0.0577, -0.0423] |
+| track_a | stage1_concat - stage1_single_clean | age_1y (pub 2024) | -0.0597 | [-0.0724, -0.0472] |
+| track_a | stage1_concat - stage1_single_clean | age_2y (pub 2023) | -0.0214 | [-0.0292, -0.0138] |
+| track_a | stage3_recency - stage1_single_clean | all | -0.0011 | [-0.0060, +0.0041] |
+| track_a | stage3_recency - stage1_single_clean | age_1y (pub 2024) | -0.0071 | [-0.0173, +0.0031] |
+| track_a | stage3_recency - stage1_single_clean | age_2y (pub 2023) | +0.0035 | [-0.0016, +0.0088] |
+| track_a | gcn - stage1_single_clean | all | -0.0368 | [-0.0448, -0.0285] |
+| track_a | gcn - stage1_single_clean | age_1y (pub 2024) | -0.0481 | [-0.0623, -0.0327] |
+| track_a | gcn - stage1_single_clean | age_2y (pub 2023) | -0.0240 | [-0.0328, -0.0149] |
 | track_a | stage2a_degree - lag_lightgbm | all | -0.0031 | [-0.0062, -0.0000] |
 | track_a | stage2a_degree - lag_lightgbm | age_1y (pub 2024) | -0.0021 | [-0.0083, +0.0046] |
 | track_a | stage2a_degree - lag_lightgbm | age_2y (pub 2023) | -0.0039 | [-0.0073, -0.0005] |
-| track_a | stage2a_single - stage1_single_clean | all | -0.0065 | [-0.0133, +0.0004] |
-| track_a | stage2a_single - stage1_single_clean | age_1y (pub 2024) | -0.0167 | [-0.0308, -0.0034] |
-| track_a | stage2a_single - stage1_single_clean | age_2y (pub 2023) | +0.0045 | [-0.0030, +0.0121] |
+| track_a | stage2a_single - stage1_single_clean | all | -0.0064 | [-0.0132, +0.0005] |
+| track_a | stage2a_single - stage1_single_clean | age_1y (pub 2024) | -0.0167 | [-0.0308, -0.0030] |
+| track_a | stage2a_single - stage1_single_clean | age_2y (pub 2023) | +0.0049 | [-0.0026, +0.0125] |
 | track_a | stage2a_sage_cites - sage_cites | all | -0.0148 | [-0.0189, -0.0106] |
 | track_a | stage2a_sage_cites - sage_cites | age_1y (pub 2024) | -0.0293 | [-0.0390, -0.0189] |
 | track_a | stage2a_sage_cites - sage_cites | age_2y (pub 2023) | +0.0004 | [-0.0039, +0.0045] |
-| track_a | gat - sage_cites | all | -0.0546 | [-0.0625, -0.0469] |
-| track_a | gat - sage_cites | age_1y (pub 2024) | -0.0591 | [-0.0712, -0.0473] |
-| track_a | gat - sage_cites | age_2y (pub 2023) | -0.0410 | [-0.0508, -0.0311] |
-| track_a | gat - gcn | all | -0.0091 | [-0.0158, -0.0026] |
-| track_a | gat - gcn | age_1y (pub 2024) | +0.0148 | [+0.0042, +0.0253] |
-| track_a | gat - gcn | age_2y (pub 2023) | -0.0130 | [-0.0213, -0.0040] |
+| track_a | gat - sage_cites | all | -0.0548 | [-0.0627, -0.0470] |
+| track_a | gat - sage_cites | age_1y (pub 2024) | -0.0587 | [-0.0710, -0.0470] |
+| track_a | gat - sage_cites | age_2y (pub 2023) | -0.0406 | [-0.0505, -0.0308] |
+| track_a | gat - gcn | all | -0.0093 | [-0.0162, -0.0028] |
+| track_a | gat - gcn | age_1y (pub 2024) | +0.0151 | [+0.0043, +0.0258] |
+| track_a | gat - gcn | age_2y (pub 2023) | -0.0126 | [-0.0211, -0.0037] |
 | track_a | tabemb_keyword - lag_lightgbm | all | -0.0006 | [-0.0046, +0.0035] |
 | track_a | tabemb_keyword - lag_lightgbm | age_1y (pub 2024) | +0.0004 | [-0.0092, +0.0091] |
 | track_a | tabemb_keyword - lag_lightgbm | age_2y (pub 2023) | -0.0033 | [-0.0079, +0.0011] |
@@ -122,8 +122,8 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 | track_a_mature | gcn - stage1_single_clean | all | -0.0339 | [-0.0468, -0.0204] |
 | track_a_mature | stage2a_single - stage1_single_clean | all | +0.0016 | [-0.0072, +0.0099] |
 | track_a_mature | stage2a_sage_cites - sage_cites | all | +0.0035 | [-0.0021, +0.0092] |
-| track_a_mature | gat - sage_cites | all | -0.0222 | [-0.0326, -0.0118] |
-| track_a_mature | gat - gcn | all | +0.0124 | [+0.0023, +0.0232] |
+| track_a_mature | gat - sage_cites | all | -0.0214 | [-0.0321, -0.0111] |
+| track_a_mature | gat - gcn | all | +0.0131 | [+0.0031, +0.0239] |
 | track_a_mature | tabemb_keyword - lag_lightgbm | all | -0.0010 | [-0.0069, +0.0048] |
 | track_a_mature | tabemb_trajectory - lag_lightgbm | all | -0.0013 | [-0.0060, +0.0035] |
 | track_a_mature | tabemb_both - lag_lightgbm | all | +0.0009 | [-0.0051, +0.0070] |
@@ -144,8 +144,8 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 | track_a | stage2a_degree | lag_lightgbm | -0.0017 ± 0.0028 | no |
 | track_a | stage2a_single | stage1_single_clean | -0.0050 ± 0.0115 | no |
 | track_a | stage2a_sage_cites | stage1_sage_cites | -0.0043 ± 0.0100 | no |
-| track_a | gat | stage1_sage_cites | -0.0849 ± 0.0188 | no |
-| track_a | gat | gcn | -0.0411 ± 0.0183 | no |
+| track_a | gat | stage1_sage_cites | -0.0850 ± 0.0186 | no |
+| track_a | gat | gcn | -0.0412 ± 0.0182 | no |
 | track_a | tabemb_keyword | lag_lightgbm | -0.0012 ± 0.0031 | no |
 | track_a | tabemb_trajectory | lag_lightgbm | -0.0001 ± 0.0042 | no |
 | track_a | tabemb_both | lag_lightgbm | +0.0007 ± 0.0038 | no |
@@ -161,8 +161,8 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 | track_a_mature | gcn | stage1_single_clean_mature | -0.0316 ± 0.0036 | no |
 | track_a_mature | stage2a_single | stage1_single_clean_mature | +0.0019 ± 0.0050 | no |
 | track_a_mature | stage2a_sage_cites | stage1_sage_cites_mature | +0.0035 ± 0.0062 | no |
-| track_a_mature | gat | stage1_sage_cites_mature | -0.0290 ± 0.0061 | no |
-| track_a_mature | gat | gcn | +0.0032 ± 0.0082 | no |
+| track_a_mature | gat | stage1_sage_cites_mature | -0.0284 ± 0.0065 | no |
+| track_a_mature | gat | gcn | +0.0038 ± 0.0094 | no |
 | track_a_mature | tabemb_keyword | lag_lightgbm | +0.0008 ± 0.0010 | no |
 | track_a_mature | tabemb_trajectory | lag_lightgbm | +0.0015 ± 0.0027 | no |
 | track_a_mature | tabemb_both | lag_lightgbm | +0.0017 ± 0.0006 | yes |

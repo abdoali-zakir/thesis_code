@@ -5,7 +5,7 @@ import { PREDICTION } from "@/constants/testIds";
 export const MODEL_OPTIONS = [
     {
         key: "rf",
-        label: "Baseline · Random Forest",
+        label: "Baseline · LightGBM",
         description:
             "Two-stage tabular baseline (classify will-gain + regress magnitude). Features from true citation timelines.",
     },
@@ -51,7 +51,7 @@ export const ModelToggle = ({ value, onChange, extraModels = [] }) => {
                                 : "text-muted-foreground hover:text-foreground"
                         }`}
                     >
-                        {m.key === "rf" ? "Random Forest" : "GraphSAGE GNN"}
+                        {m.key === "rf" ? "LightGBM" : "GraphSAGE GNN"}
                     </button>
                 );
             })}

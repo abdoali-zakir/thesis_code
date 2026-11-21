@@ -356,12 +356,20 @@ def main() -> int:
     dev_name = args.device or tcfg.get("device", "auto")
     if dev_name == "auto":
         dev_name = "cuda" if torch.cuda.is_available() else "cpu"
+    if str(dev_name).startswith("cuda") and not torch.cuda.is_available():
+        raise SystemExit(
+            f"Requested device {dev_name!r} but torch.cuda.is_available() is False "
+            f"(torch {torch.__version__}). Fail fast per GROUND_RULES (l)/(n): "
+            "run outside the Cursor sandbox with a CUDA build."
+        )
     device = torch.device(dev_name)
     seeds = args.seeds if args.seeds is not None else [int(s) for s in tcfg["seeds"]]
     out_dir = ROOT / cfg["output"]["dir"] / f"stage1_{args.variant}{('_' + args.tag) if args.tag else ''}"
     out_dir.mkdir(parents=True, exist_ok=True)
-    print(f"variant {args.variant}: {vcfg}  device {device}  seeds {seeds}  epochs {tcfg['epochs']}  hidden {tcfg['hidden']}  "
-          f"selection {tcfg['selection']}" + (f"  alpha {args.alpha}" if args.alpha is not None else ""))
+    print(f"variant {args.variant}: {vcfg}  device {device}  torch {torch.__version__}  "
+          f"cuda_available {torch.cuda.is_available()}  seeds {seeds}  epochs {tcfg['epochs']}  "
+          f"hidden {tcfg['hidden']}  selection {tcfg['selection']}"
+          + (f"  alpha {args.alpha}" if args.alpha is not None else ""))
 
     snaps, info, gidx = load_variant_data(cfg, vcfg, device, args.alpha)
     strata = info.pop("strata")

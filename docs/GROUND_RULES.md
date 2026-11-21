@@ -64,3 +64,15 @@ Every new GNN variant that adds features needs a zero-column control of the same
 ## (k) Suspected bugs vs nulls
 
 If a variant differs from its parent by more than **0.05 AUC** on the primary metric, treat it as a suspected implementation bug: run the sanity ladder (zeros → noise → single blocks → full) before recording a scientific result. Label confirmed bug outcomes **invalid**, not **null**. Keep the run files.
+
+## (l) Record device and torch build
+
+Every training script prints and writes the **device** and **torch build** (`torch.__version__`) to `runtime.json`. If the requested device is `cuda` and `torch.cuda.is_available()` is False, **fail fast** (do not silently fall back to CPU).
+
+## (m) Same-device comparisons
+
+Controls and parents in the same comparison must run on the **same device**. Do not pair a CUDA parent with a CPU control (or the reverse).
+
+## (n) GPU runs outside the Cursor sandbox
+
+GPU runs must be executed **outside the Cursor sandbox**. The sandbox blocks GPU/NVML access, so `torch.cuda.is_available()` can be False even when a working CUDA wheel and driver are present.

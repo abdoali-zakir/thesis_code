@@ -85,7 +85,7 @@ export default function CitationGrowthPrediction() {
                     </h1>
                     <p className="mt-1 text-sm text-muted-foreground max-w-2xl">
                         Predicting one-year forward citation growth per paper.
-                        Baseline (Random Forest, tabular features) vs GraphSAGE
+                        Baseline (LightGBM, tabular features) vs GraphSAGE
                         (inductive GNN over the DBLP citation graph).
                     </p>
                 </div>
