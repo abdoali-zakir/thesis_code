@@ -1,0 +1,50 @@
+# Stage 4 Track B baselines only (docs/cdchgn_plan.md Track B; no GNN in this run).
+# Origins 2015–2019. Labels Yk = citation count in calendar year T+k, k=1..5.
+# Every origin satisfies T+5 <= 2024, so every row is fully observed (no masked loss, no 2025 targets).
+
+name: stage4_baselines
+
+data:
+  subset: data/subset.jsonl
+  timeline: data/true_citation_timeline.json
+  snapshots_dir: data/snapshots
+
+track_b:
+  origins: [2015, 2016, 2017, 2018, 2019]
+  horizons: [1, 2, 3, 4, 5]
+  max_target_year: 2024          # assert origin + k <= this for every row
+  train_max_pub_year: 2017       # train cohort: pub <= 2017, stacked over origins where paper exists
+  eval_pub_years: [2018, 2019]   # eval cohort: scored at eval_origin only
+  eval_origin: 2019
+  tune_fraction: 0.10            # fixed slice of train-cohort paper ids (not rows)
+  tune_seed: 20241               # recorded; same seed family as stage1 cohorts
+
+features:
+  thesis_b_tabular: true         # age, cites through T, authors, refs, expected_Y1_by_age, venue one-hots
+  lags: true                     # lag_count_T, lag_count_Tm1, lag_ratio, missing indicators at origin T
+
+leakage_check:
+  enabled: true
+
+baselines:
+  persistence: true              # Ŷk = count in calendar year T (same for all horizons)
+  mean_by_age: true              # train-only mean Yk by paper_age_years, one lookup per horizon
+  lag_lightgbm: true             # five LGBMRegressor heads, five seeds
+
+model:
+  regressor:
+    n_estimators: 200
+    learning_rate: 0.1
+    num_leaves: 31
+    feature_fraction: 0.9
+    bagging_fraction: 0.9
+    bagging_freq: 1
+
+seeds: [0, 1, 2, 3, 4]
+
+# Primary metric for Stage 4: RMSLE (GROUND_RULES (c)). MALE reported alongside.
+primary_metric: rmsle
+
+output:
+  dir: models/cdchgn_style/stage4_baselines
+  results_md: docs/results/stage4_baselines.md
