@@ -82,121 +82,129 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 | track_a | gcn - stage1_single_clean | all | -0.0368 | [-0.0448, -0.0285] |
 | track_a | gcn - stage1_single_clean | age_1y (pub 2024) | -0.0481 | [-0.0623, -0.0327] |
 | track_a | gcn - stage1_single_clean | age_2y (pub 2023) | -0.0240 | [-0.0328, -0.0149] |
-| track_a | stage2a_degree - lag_lightgbm | all | -0.0031 | [-0.0062, -0.0000] |
-| track_a | stage2a_degree - lag_lightgbm | age_1y (pub 2024) | -0.0021 | [-0.0083, +0.0046] |
+| track_a | sage_cites - stage1_single_clean | all | +0.0087 | [+0.0032, +0.0140] |
+| track_a | sage_cites - stage1_single_clean | age_1y (pub 2024) | +0.0257 | [+0.0149, +0.0371] |
+| track_a | sage_cites - stage1_single_clean | age_2y (pub 2023) | +0.0041 | [-0.0014, +0.0094] |
+| track_a | stage2a_degree - lag_lightgbm | all | -0.0031 | [-0.0060, -0.0002] |
+| track_a | stage2a_degree - lag_lightgbm | age_1y (pub 2024) | -0.0021 | [-0.0084, +0.0040] |
 | track_a | stage2a_degree - lag_lightgbm | age_2y (pub 2023) | -0.0039 | [-0.0073, -0.0005] |
-| track_a | stage2a_single - stage1_single_clean | all | -0.0064 | [-0.0132, +0.0005] |
-| track_a | stage2a_single - stage1_single_clean | age_1y (pub 2024) | -0.0167 | [-0.0308, -0.0030] |
-| track_a | stage2a_single - stage1_single_clean | age_2y (pub 2023) | +0.0049 | [-0.0026, +0.0125] |
-| track_a | stage2a_sage_cites - sage_cites | all | -0.0148 | [-0.0189, -0.0106] |
-| track_a | stage2a_sage_cites - sage_cites | age_1y (pub 2024) | -0.0293 | [-0.0390, -0.0189] |
-| track_a | stage2a_sage_cites - sage_cites | age_2y (pub 2023) | +0.0004 | [-0.0039, +0.0045] |
-| track_a | gat - sage_cites | all | -0.0548 | [-0.0627, -0.0470] |
-| track_a | gat - sage_cites | age_1y (pub 2024) | -0.0587 | [-0.0710, -0.0470] |
-| track_a | gat - sage_cites | age_2y (pub 2023) | -0.0406 | [-0.0505, -0.0308] |
-| track_a | gat - gcn | all | -0.0093 | [-0.0162, -0.0028] |
-| track_a | gat - gcn | age_1y (pub 2024) | +0.0151 | [+0.0043, +0.0258] |
-| track_a | gat - gcn | age_2y (pub 2023) | -0.0126 | [-0.0211, -0.0037] |
-| track_a | tabemb_keyword - lag_lightgbm | all | -0.0006 | [-0.0046, +0.0035] |
-| track_a | tabemb_keyword - lag_lightgbm | age_1y (pub 2024) | +0.0004 | [-0.0092, +0.0091] |
-| track_a | tabemb_keyword - lag_lightgbm | age_2y (pub 2023) | -0.0033 | [-0.0079, +0.0011] |
-| track_a | tabemb_trajectory - lag_lightgbm | all | -0.0029 | [-0.0059, +0.0002] |
-| track_a | tabemb_trajectory - lag_lightgbm | age_1y (pub 2024) | -0.0060 | [-0.0122, +0.0001] |
-| track_a | tabemb_trajectory - lag_lightgbm | age_2y (pub 2023) | -0.0019 | [-0.0050, +0.0011] |
-| track_a | tabemb_both - lag_lightgbm | all | -0.0019 | [-0.0064, +0.0025] |
-| track_a | tabemb_both - lag_lightgbm | age_1y (pub 2024) | -0.0024 | [-0.0118, +0.0076] |
-| track_a | tabemb_both - lag_lightgbm | age_2y (pub 2023) | -0.0026 | [-0.0072, +0.0022] |
-| track_a | tabemb_title_abs - lag_lightgbm | all | +0.0077 | [+0.0027, +0.0127] |
-| track_a | tabemb_title_abs - lag_lightgbm | age_1y (pub 2024) | +0.0104 | [-0.0006, +0.0218] |
-| track_a | tabemb_title_abs - lag_lightgbm | age_2y (pub 2023) | +0.0053 | [-0.0001, +0.0108] |
-| track_a | emb_kw_sage - sage_cites | all | -0.0064 | [-0.0112, -0.0012] |
-| track_a | emb_kw_sage - sage_cites | age_1y (pub 2024) | -0.0210 | [-0.0321, -0.0095] |
+| track_a | stage2a_single - stage1_single_clean | all | -0.0064 | [-0.0135, +0.0005] |
+| track_a | stage2a_single - stage1_single_clean | age_1y (pub 2024) | -0.0167 | [-0.0306, -0.0025] |
+| track_a | stage2a_single - stage1_single_clean | age_2y (pub 2023) | +0.0049 | [-0.0027, +0.0122] |
+| track_a | stage2a_sage_cites - sage_cites | all | -0.0148 | [-0.0189, -0.0104] |
+| track_a | stage2a_sage_cites - sage_cites | age_1y (pub 2024) | -0.0293 | [-0.0391, -0.0194] |
+| track_a | stage2a_sage_cites - sage_cites | age_2y (pub 2023) | +0.0004 | [-0.0039, +0.0050] |
+| track_a | gat - sage_cites | all | -0.0548 | [-0.0625, -0.0468] |
+| track_a | gat - sage_cites | age_1y (pub 2024) | -0.0587 | [-0.0709, -0.0466] |
+| track_a | gat - sage_cites | age_2y (pub 2023) | -0.0406 | [-0.0504, -0.0307] |
+| track_a | gat - gcn | all | -0.0093 | [-0.0158, -0.0021] |
+| track_a | gat - gcn | age_1y (pub 2024) | +0.0151 | [+0.0051, +0.0253] |
+| track_a | gat - gcn | age_2y (pub 2023) | -0.0126 | [-0.0215, -0.0039] |
+| track_a | tabemb_keyword - lag_lightgbm | all | -0.0006 | [-0.0048, +0.0037] |
+| track_a | tabemb_keyword - lag_lightgbm | age_1y (pub 2024) | +0.0004 | [-0.0088, +0.0096] |
+| track_a | tabemb_keyword - lag_lightgbm | age_2y (pub 2023) | -0.0033 | [-0.0078, +0.0012] |
+| track_a | tabemb_trajectory - lag_lightgbm | all | -0.0029 | [-0.0059, +0.0000] |
+| track_a | tabemb_trajectory - lag_lightgbm | age_1y (pub 2024) | -0.0060 | [-0.0125, +0.0005] |
+| track_a | tabemb_trajectory - lag_lightgbm | age_2y (pub 2023) | -0.0019 | [-0.0049, +0.0011] |
+| track_a | tabemb_both - lag_lightgbm | all | -0.0019 | [-0.0065, +0.0023] |
+| track_a | tabemb_both - lag_lightgbm | age_1y (pub 2024) | -0.0024 | [-0.0124, +0.0075] |
+| track_a | tabemb_both - lag_lightgbm | age_2y (pub 2023) | -0.0026 | [-0.0073, +0.0024] |
+| track_a | tabemb_title_abs - lag_lightgbm | all | +0.0077 | [+0.0024, +0.0122] |
+| track_a | tabemb_title_abs - lag_lightgbm | age_1y (pub 2024) | +0.0104 | [-0.0008, +0.0217] |
+| track_a | tabemb_title_abs - lag_lightgbm | age_2y (pub 2023) | +0.0053 | [-0.0004, +0.0108] |
+| track_a | emb_kw_sage - sage_cites | all | -0.0064 | [-0.0113, -0.0016] |
+| track_a | emb_kw_sage - sage_cites | age_1y (pub 2024) | -0.0210 | [-0.0320, -0.0093] |
 | track_a | emb_kw_sage - sage_cites | age_2y (pub 2023) | -0.0023 | [-0.0071, +0.0027] |
-| track_a | emb_traj_sage - sage_cites | all | +0.0152 | [+0.0112, +0.0193] |
-| track_a | emb_traj_sage - sage_cites | age_1y (pub 2024) | +0.0198 | [+0.0128, +0.0267] |
-| track_a | emb_traj_sage - sage_cites | age_2y (pub 2023) | +0.0033 | [-0.0010, +0.0075] |
-| track_a | emb_both_sage - sage_cites | all | +0.0078 | [+0.0035, +0.0124] |
-| track_a | emb_both_sage - sage_cites | age_1y (pub 2024) | +0.0052 | [-0.0025, +0.0134] |
-| track_a | emb_both_sage - sage_cites | age_2y (pub 2023) | -0.0019 | [-0.0069, +0.0030] |
-| track_a | emb_title_sage - sage_cites | all | -0.0097 | [-0.0147, -0.0048] |
-| track_a | emb_title_sage - sage_cites | age_1y (pub 2024) | -0.0227 | [-0.0335, -0.0114] |
-| track_a | emb_title_sage - sage_cites | age_2y (pub 2023) | -0.0052 | [-0.0108, +0.0001] |
+| track_a | emb_traj_sage - sage_cites | all | +0.0152 | [+0.0113, +0.0194] |
+| track_a | emb_traj_sage - sage_cites | age_1y (pub 2024) | +0.0198 | [+0.0134, +0.0270] |
+| track_a | emb_traj_sage - sage_cites | age_2y (pub 2023) | +0.0033 | [-0.0012, +0.0074] |
+| track_a | emb_both_sage - sage_cites | all | +0.0078 | [+0.0033, +0.0124] |
+| track_a | emb_both_sage - sage_cites | age_1y (pub 2024) | +0.0052 | [-0.0030, +0.0138] |
+| track_a | emb_both_sage - sage_cites | age_2y (pub 2023) | -0.0019 | [-0.0070, +0.0031] |
+| track_a | emb_title_sage - sage_cites | all | -0.0097 | [-0.0148, -0.0045] |
+| track_a | emb_title_sage - sage_cites | age_1y (pub 2024) | -0.0227 | [-0.0337, -0.0116] |
+| track_a | emb_title_sage - sage_cites | age_2y (pub 2023) | -0.0052 | [-0.0107, +0.0002] |
 | track_a | gat_recency_alpha - gat_recency_control | all | +0.0028 | [+0.0024, +0.0032] |
-| track_a | gat_recency_alpha - gat_recency_control | age_1y (pub 2024) | +0.0042 | [+0.0034, +0.0051] |
+| track_a | gat_recency_alpha - gat_recency_control | age_1y (pub 2024) | +0.0042 | [+0.0033, +0.0050] |
 | track_a | gat_recency_alpha - gat_recency_control | age_2y (pub 2023) | +0.0026 | [+0.0021, +0.0032] |
-| track_a | gat_recency_t2v - gat_recency_control | all | -0.0145 | [-0.0175, -0.0115] |
-| track_a | gat_recency_t2v - gat_recency_control | age_1y (pub 2024) | -0.0308 | [-0.0368, -0.0246] |
-| track_a | gat_recency_t2v - gat_recency_control | age_2y (pub 2023) | -0.0029 | [-0.0074, +0.0019] |
-| track_a | gat_recency_control - sage_cites | all | -0.0127 | [-0.0187, -0.0068] |
-| track_a | gat_recency_control - sage_cites | age_1y (pub 2024) | -0.0282 | [-0.0429, -0.0147] |
-| track_a | gat_recency_control - sage_cites | age_2y (pub 2023) | -0.0116 | [-0.0183, -0.0052] |
+| track_a | gat_recency_t2v - gat_recency_control | all | -0.0145 | [-0.0173, -0.0116] |
+| track_a | gat_recency_t2v - gat_recency_control | age_1y (pub 2024) | -0.0308 | [-0.0369, -0.0249] |
+| track_a | gat_recency_t2v - gat_recency_control | age_2y (pub 2023) | -0.0029 | [-0.0077, +0.0017] |
+| track_a | gat_recency_control - sage_cites | all | -0.0127 | [-0.0191, -0.0064] |
+| track_a | gat_recency_control - sage_cites | age_1y (pub 2024) | -0.0282 | [-0.0415, -0.0153] |
+| track_a | gat_recency_control - sage_cites | age_2y (pub 2023) | -0.0116 | [-0.0177, -0.0051] |
 | track_a_mature | lag_lightgbm - stage1_single_clean | all | +0.0163 | [+0.0068, +0.0262] |
-| track_a_mature | stage1_pooled - stage1_single_clean | all | -0.0160 | [-0.0230, -0.0089] |
-| track_a_mature | stage1_concat - stage1_single_clean | all | -0.0108 | [-0.0185, -0.0032] |
-| track_a_mature | stage3_recency - stage1_single_clean | all | +0.0039 | [-0.0035, +0.0113] |
-| track_a_mature | gcn - stage1_single_clean | all | -0.0339 | [-0.0468, -0.0204] |
-| track_a_mature | stage2a_single - stage1_single_clean | all | +0.0016 | [-0.0072, +0.0099] |
-| track_a_mature | stage2a_sage_cites - sage_cites | all | +0.0035 | [-0.0021, +0.0092] |
-| track_a_mature | gat - sage_cites | all | -0.0214 | [-0.0321, -0.0111] |
-| track_a_mature | gat - gcn | all | +0.0131 | [+0.0031, +0.0239] |
+| track_a_mature | sage_cites - stage1_single_clean | all | +0.0007 | [-0.0061, +0.0076] |
+| track_a_mature | stage1_pooled - stage1_single_clean | all | -0.0160 | [-0.0230, -0.0090] |
+| track_a_mature | stage1_concat - stage1_single_clean | all | -0.0108 | [-0.0187, -0.0029] |
+| track_a_mature | stage3_recency - stage1_single_clean | all | +0.0039 | [-0.0029, +0.0112] |
+| track_a_mature | gcn - stage1_single_clean | all | -0.0339 | [-0.0467, -0.0208] |
+| track_a_mature | stage2a_single - stage1_single_clean | all | +0.0016 | [-0.0074, +0.0102] |
+| track_a_mature | stage2a_sage_cites - sage_cites | all | +0.0035 | [-0.0018, +0.0092] |
+| track_a_mature | gat - sage_cites | all | -0.0214 | [-0.0318, -0.0113] |
+| track_a_mature | gat - gcn | all | +0.0131 | [+0.0029, +0.0237] |
 | track_a_mature | tabemb_keyword - lag_lightgbm | all | -0.0010 | [-0.0069, +0.0048] |
-| track_a_mature | tabemb_trajectory - lag_lightgbm | all | -0.0013 | [-0.0060, +0.0035] |
-| track_a_mature | tabemb_both - lag_lightgbm | all | +0.0009 | [-0.0051, +0.0070] |
-| track_a_mature | tabemb_title_abs - lag_lightgbm | all | -0.0050 | [-0.0126, +0.0019] |
-| track_a_mature | emb_kw_sage - sage_cites | all | +0.0043 | [-0.0015, +0.0101] |
-| track_a_mature | emb_traj_sage - sage_cites | all | +0.0025 | [-0.0036, +0.0085] |
-| track_a_mature | emb_both_sage - sage_cites | all | +0.0034 | [-0.0044, +0.0119] |
-| track_a_mature | emb_title_sage - sage_cites | all | +0.0064 | [+0.0006, +0.0129] |
-| track_a_mature | gat_recency_alpha - gat_recency_control | all | -0.0002 | [-0.0012, +0.0009] |
-| track_a_mature | gat_recency_t2v - gat_recency_control | all | -0.0040 | [-0.0116, +0.0037] |
-| track_a_mature | gat_recency_control - sage_cites | all | +0.0001 | [-0.0069, +0.0068] |
+| track_a_mature | tabemb_trajectory - lag_lightgbm | all | -0.0013 | [-0.0062, +0.0036] |
+| track_a_mature | tabemb_both - lag_lightgbm | all | +0.0009 | [-0.0051, +0.0066] |
+| track_a_mature | tabemb_title_abs - lag_lightgbm | all | -0.0050 | [-0.0125, +0.0020] |
+| track_a_mature | emb_kw_sage - sage_cites | all | +0.0043 | [-0.0015, +0.0104] |
+| track_a_mature | emb_traj_sage - sage_cites | all | +0.0025 | [-0.0031, +0.0088] |
+| track_a_mature | emb_both_sage - sage_cites | all | +0.0034 | [-0.0046, +0.0114] |
+| track_a_mature | emb_title_sage - sage_cites | all | +0.0064 | [+0.0002, +0.0125] |
+| track_a_mature | gat_recency_alpha - gat_recency_control | all | -0.0002 | [-0.0012, +0.0010] |
+| track_a_mature | gat_recency_t2v - gat_recency_control | all | -0.0040 | [-0.0114, +0.0031] |
+| track_a_mature | gat_recency_control - sage_cites | all | +0.0001 | [-0.0070, +0.0073] |
 
 ## Five-seed paired tests (GROUND_RULES (o): improved / worse / no difference)
 
-| cohort | stage | parent | metric | delta | outcome |
-|---|---|---|---|---|---|
-| track_a | stage1_pooled | stage1_single_clean | auc | -0.0256 ± 0.0076 | worse |
-| track_a | stage1_concat | stage1_single_clean | auc | -0.0232 ± 0.0382 | no difference |
-| track_a | stage3_recency | stage1_single_clean | auc | +0.0097 ± 0.0130 | no difference |
-| track_a | gcn | stage1_single_clean | auc | -0.0304 ± 0.0119 | worse |
-| track_a | stage2a_degree | lag_lightgbm | auc | -0.0017 ± 0.0028 | no difference |
-| track_a | stage2a_single | stage1_single_clean | auc | -0.0050 ± 0.0115 | no difference |
-| track_a | stage2a_sage_cites | stage1_sage_cites | auc | -0.0043 ± 0.0100 | no difference |
-| track_a | gat | stage1_sage_cites | auc | -0.0850 ± 0.0186 | worse |
-| track_a | gat | gcn | auc | -0.0412 ± 0.0182 | worse |
-| track_a | tabemb_keyword | lag_lightgbm | auc | -0.0012 ± 0.0031 | no difference |
-| track_a | tabemb_trajectory | lag_lightgbm | auc | -0.0001 ± 0.0042 | no difference |
-| track_a | tabemb_both | lag_lightgbm | auc | +0.0007 ± 0.0038 | no difference |
-| track_a | tabemb_title_abs | lag_lightgbm | auc | +0.0061 ± 0.0033 | improved |
-| track_a | emb_kw_sage | stage1_sage_cites | auc | -0.0184 ± 0.0118 | worse |
-| track_a | emb_traj_sage | stage1_sage_cites | auc | +0.0075 ± 0.0086 | no difference |
-| track_a | emb_both_sage | stage1_sage_cites | auc | +0.0020 ± 0.0070 | no difference |
-| track_a | emb_title_sage | stage1_sage_cites | auc | -0.0143 ± 0.0114 | worse |
-| track_a | gat_recency_alpha | stage1_gat_recency_control | auc | +0.0008 ± 0.0015 | no difference |
-| track_a | gat_recency_t2v | stage1_gat_recency_control | auc | -0.0071 ± 0.0106 | no difference |
-| track_a | gat_recency_control | stage1_sage_cites | auc | -0.0089 ± 0.0137 | no difference |
-| track_a_mature | lag_lightgbm | stage1_single_clean | auc | +0.0152 ± 0.0038 | improved |
-| track_a_mature | stage1_pooled | stage1_single_clean_mature | auc | -0.0191 ± 0.0070 | worse |
-| track_a_mature | stage1_concat | stage1_single_clean_mature | auc | +0.0010 ± 0.0079 | no difference |
-| track_a_mature | stage3_recency | stage1_single_clean_mature | auc | +0.0001 ± 0.0036 | no difference |
-| track_a_mature | gcn | stage1_single_clean_mature | auc | -0.0316 ± 0.0036 | worse |
-| track_a_mature | stage2a_single | stage1_single_clean_mature | auc | +0.0019 ± 0.0050 | no difference |
-| track_a_mature | stage2a_sage_cites | stage1_sage_cites_mature | auc | +0.0035 ± 0.0062 | no difference |
-| track_a_mature | gat | stage1_sage_cites_mature | auc | -0.0284 ± 0.0065 | worse |
-| track_a_mature | gat | gcn | auc | +0.0038 ± 0.0094 | no difference |
-| track_a_mature | tabemb_keyword | lag_lightgbm | auc | +0.0008 ± 0.0010 | no difference |
-| track_a_mature | tabemb_trajectory | lag_lightgbm | auc | +0.0015 ± 0.0027 | no difference |
-| track_a_mature | tabemb_both | lag_lightgbm | auc | +0.0017 ± 0.0006 | improved |
-| track_a_mature | tabemb_title_abs | lag_lightgbm | auc | -0.0021 ± 0.0021 | worse |
-| track_a_mature | emb_kw_sage | stage1_sage_cites_mature | auc | +0.0035 ± 0.0057 | no difference |
-| track_a_mature | emb_traj_sage | stage1_sage_cites_mature | auc | +0.0035 ± 0.0069 | no difference |
-| track_a_mature | emb_both_sage | stage1_sage_cites_mature | auc | +0.0005 ± 0.0052 | no difference |
-| track_a_mature | emb_title_sage | stage1_sage_cites_mature | auc | +0.0061 ± 0.0057 | improved |
-| track_a_mature | gat_recency_alpha | stage1_gat_recency_control_mature | auc | -0.0012 ± 0.0017 | no difference |
-| track_a_mature | gat_recency_t2v | stage1_gat_recency_control_mature | auc | -0.0017 ± 0.0113 | no difference |
-| track_a_mature | gat_recency_control | stage1_sage_cites_mature | auc | -0.0019 ± 0.0107 | no difference |
-| track_b | stage4_gnn | lag_lightgbm_multi | rmsle | -0.0368 ± 0.0093 | worse |
-| track_b | stage4_gnn_pooled | lag_lightgbm_multi | rmsle | -0.0454 ± 0.0068 | worse |
+Total comparisons in this table: **47** (37 primary, 10 exploratory). Noise floor from same-device zero-column controls: **≈ 0.01 AUC** (Same-device CUDA ladder (seeds 0–2): parent seed std ≈ 0.01 AUC; zero/noise-control mean shifts vs parent ~0.006, inside that floor.)
+
+| cohort | stage | parent | role | metric | delta | outcome |
+|---|---|---|---|---|---|---|
+| track_a | stage1_pooled | stage1_single_clean | primary | auc | -0.0256 ± 0.0076 | worse |
+| track_a | stage1_concat | stage1_single_clean | primary | auc | -0.0232 ± 0.0382 | no difference |
+| track_a | stage3_recency | stage1_single_clean | primary | auc | +0.0097 ± 0.0130 | no difference |
+| track_a | gcn | stage1_single_clean | primary | auc | -0.0304 ± 0.0119 | worse |
+| track_a | sage_cites | stage1_single_clean | primary | auc | +0.0134 ± 0.0065 | improved |
+| track_a | stage2a_degree | lag_lightgbm | exploratory | auc | -0.0017 ± 0.0028 | no difference |
+| track_a | stage2a_single | stage1_single_clean | primary | auc | -0.0050 ± 0.0115 | no difference |
+| track_a | stage2a_sage_cites | stage1_sage_cites | primary | auc | -0.0043 ± 0.0100 | no difference |
+| track_a | gat | stage1_sage_cites | primary | auc | -0.0850 ± 0.0186 | worse |
+| track_a | gat | gcn | primary | auc | -0.0412 ± 0.0182 | worse |
+| track_a | tabemb_keyword | lag_lightgbm | exploratory | auc | -0.0012 ± 0.0031 | no difference |
+| track_a | tabemb_trajectory | lag_lightgbm | exploratory | auc | -0.0001 ± 0.0042 | no difference |
+| track_a | tabemb_both | lag_lightgbm | exploratory | auc | +0.0007 ± 0.0038 | no difference |
+| track_a | tabemb_title_abs | lag_lightgbm | primary | auc | +0.0061 ± 0.0033 | improved |
+| track_a | emb_kw_sage | stage1_sage_cites | primary | auc | -0.0184 ± 0.0118 | worse |
+| track_a | emb_traj_sage | stage1_sage_cites | primary | auc | +0.0075 ± 0.0086 | no difference |
+| track_a | emb_both_sage | stage1_sage_cites | primary | auc | +0.0020 ± 0.0070 | no difference |
+| track_a | emb_title_sage | stage1_sage_cites | primary | auc | -0.0143 ± 0.0114 | worse |
+| track_a | gat_recency_alpha | stage1_gat_recency_control | primary | auc | +0.0008 ± 0.0015 | no difference |
+| track_a | gat_recency_t2v | stage1_gat_recency_control | primary | auc | -0.0071 ± 0.0106 | no difference |
+| track_a | gat_recency_control | stage1_sage_cites | exploratory | auc | -0.0089 ± 0.0137 | no difference |
+| track_a_mature | lag_lightgbm | stage1_single_clean | exploratory | auc | +0.0152 ± 0.0038 | improved |
+| track_a_mature | sage_cites | stage1_single_clean_mature | primary | auc | +0.0006 ± 0.0056 | no difference |
+| track_a_mature | stage1_pooled | stage1_single_clean_mature | primary | auc | -0.0191 ± 0.0070 | worse |
+| track_a_mature | stage1_concat | stage1_single_clean_mature | primary | auc | +0.0010 ± 0.0079 | no difference |
+| track_a_mature | stage3_recency | stage1_single_clean_mature | primary | auc | +0.0001 ± 0.0036 | no difference |
+| track_a_mature | gcn | stage1_single_clean_mature | primary | auc | -0.0316 ± 0.0036 | worse |
+| track_a_mature | stage2a_single | stage1_single_clean_mature | primary | auc | +0.0019 ± 0.0050 | no difference |
+| track_a_mature | stage2a_sage_cites | stage1_sage_cites_mature | primary | auc | +0.0035 ± 0.0062 | no difference |
+| track_a_mature | gat | stage1_sage_cites_mature | primary | auc | -0.0284 ± 0.0065 | worse |
+| track_a_mature | gat | gcn | primary | auc | +0.0038 ± 0.0094 | no difference |
+| track_a_mature | tabemb_keyword | lag_lightgbm | exploratory | auc | +0.0008 ± 0.0010 | no difference |
+| track_a_mature | tabemb_trajectory | lag_lightgbm | exploratory | auc | +0.0015 ± 0.0027 | no difference |
+| track_a_mature | tabemb_both | lag_lightgbm | exploratory | auc | +0.0017 ± 0.0006 | improved |
+| track_a_mature | tabemb_title_abs | lag_lightgbm | primary | auc | -0.0021 ± 0.0021 | worse |
+| track_a_mature | emb_kw_sage | stage1_sage_cites_mature | primary | auc | +0.0035 ± 0.0057 | no difference |
+| track_a_mature | emb_traj_sage | stage1_sage_cites_mature | primary | auc | +0.0035 ± 0.0069 | no difference |
+| track_a_mature | emb_both_sage | stage1_sage_cites_mature | primary | auc | +0.0005 ± 0.0052 | no difference |
+| track_a_mature | emb_title_sage | stage1_sage_cites_mature | primary | auc | +0.0061 ± 0.0057 | improved |
+| track_a_mature | gat_recency_alpha | stage1_gat_recency_control_mature | primary | auc | -0.0012 ± 0.0017 | no difference |
+| track_a_mature | gat_recency_t2v | stage1_gat_recency_control_mature | primary | auc | -0.0017 ± 0.0113 | no difference |
+| track_a_mature | gat_recency_control | stage1_sage_cites_mature | exploratory | auc | -0.0019 ± 0.0107 | no difference |
+| track_b | stage4_gnn | lag_lightgbm_multi | primary | rmsle | -0.0368 ± 0.0093 | worse |
+| track_b | stage4_gnn_pooled | lag_lightgbm_multi | primary | rmsle | -0.0454 ± 0.0068 | worse |
 
 ## Track B (Stage 4; eval pub 2018–2019 at origin 2019; Y1–Y5; primary RMSLE)
 

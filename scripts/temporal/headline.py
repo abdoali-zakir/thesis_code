@@ -85,55 +85,64 @@ MATURE = [
     ("gat_recency_alpha", STYLE / "stage1_gat_recency_alpha_mature" / "metrics.json", STYLE / "stage1_gat_recency_alpha_mature" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
     ("gat_recency_t2v", STYLE / "stage1_gat_recency_t2v_mature" / "metrics.json", STYLE / "stage1_gat_recency_t2v_mature" / "predictions.csv", "predicted_prob", "predicted_growth", ""),
 ]
+# (child, parent, role) — role tagged primary/exploratory before the run (GROUND_RULES (c)).
 PAIRS = {
     "track_a": [
-        ("lag_lightgbm", "gnn"),
-        ("lag_lightgbm", "baseline_stageBC"),
-        ("stage1_single_clean", "gnn"),
-        ("stage1_pooled", "stage1_single_clean"),
-        ("stage1_concat", "stage1_single_clean"),
-        ("stage3_recency", "stage1_single_clean"),
-        ("gcn", "stage1_single_clean"),
-        ("stage2a_degree", "lag_lightgbm"),
-        ("stage2a_single", "stage1_single_clean"),
-        ("stage2a_sage_cites", "sage_cites"),
-        ("gat", "sage_cites"),
-        ("gat", "gcn"),
-        ("tabemb_keyword", "lag_lightgbm"),
-        ("tabemb_trajectory", "lag_lightgbm"),
-        ("tabemb_both", "lag_lightgbm"),
-        ("tabemb_title_abs", "lag_lightgbm"),
-        ("emb_kw_sage", "sage_cites"),
-        ("emb_traj_sage", "sage_cites"),
-        ("emb_both_sage", "sage_cites"),
-        ("emb_title_sage", "sage_cites"),
-        ("gat_recency_alpha", "gat_recency_control"),
-        ("gat_recency_t2v", "gat_recency_control"),
-        ("gat_recency_control", "sage_cites"),
+        ("lag_lightgbm", "gnn", "primary"),
+        ("lag_lightgbm", "baseline_stageBC", "primary"),
+        ("stage1_single_clean", "gnn", "primary"),
+        ("stage1_pooled", "stage1_single_clean", "primary"),
+        ("stage1_concat", "stage1_single_clean", "primary"),
+        ("stage3_recency", "stage1_single_clean", "primary"),
+        ("gcn", "stage1_single_clean", "primary"),
+        ("sage_cites", "stage1_single_clean", "primary"),
+        ("stage2a_degree", "lag_lightgbm", "exploratory"),
+        ("stage2a_single", "stage1_single_clean", "primary"),
+        ("stage2a_sage_cites", "sage_cites", "primary"),
+        ("gat", "sage_cites", "primary"),
+        ("gat", "gcn", "primary"),
+        ("tabemb_keyword", "lag_lightgbm", "exploratory"),
+        ("tabemb_trajectory", "lag_lightgbm", "exploratory"),
+        ("tabemb_both", "lag_lightgbm", "exploratory"),
+        ("tabemb_title_abs", "lag_lightgbm", "primary"),
+        ("emb_kw_sage", "sage_cites", "primary"),
+        ("emb_traj_sage", "sage_cites", "primary"),
+        ("emb_both_sage", "sage_cites", "primary"),
+        ("emb_title_sage", "sage_cites", "primary"),
+        ("gat_recency_alpha", "gat_recency_control", "primary"),
+        ("gat_recency_t2v", "gat_recency_control", "primary"),
+        ("gat_recency_control", "sage_cites", "exploratory"),
     ],
     "track_a_mature": [
-        ("lag_lightgbm", "stage1_single_clean"),
-        ("stage1_pooled", "stage1_single_clean"),
-        ("stage1_concat", "stage1_single_clean"),
-        ("stage3_recency", "stage1_single_clean"),
-        ("gcn", "stage1_single_clean"),
-        ("stage2a_single", "stage1_single_clean"),
-        ("stage2a_sage_cites", "sage_cites"),
-        ("gat", "sage_cites"),
-        ("gat", "gcn"),
-        ("tabemb_keyword", "lag_lightgbm"),
-        ("tabemb_trajectory", "lag_lightgbm"),
-        ("tabemb_both", "lag_lightgbm"),
-        ("tabemb_title_abs", "lag_lightgbm"),
-        ("emb_kw_sage", "sage_cites"),
-        ("emb_traj_sage", "sage_cites"),
-        ("emb_both_sage", "sage_cites"),
-        ("emb_title_sage", "sage_cites"),
-        ("gat_recency_alpha", "gat_recency_control"),
-        ("gat_recency_t2v", "gat_recency_control"),
-        ("gat_recency_control", "sage_cites"),
+        ("lag_lightgbm", "stage1_single_clean", "exploratory"),
+        ("sage_cites", "stage1_single_clean", "primary"),
+        ("stage1_pooled", "stage1_single_clean", "primary"),
+        ("stage1_concat", "stage1_single_clean", "primary"),
+        ("stage3_recency", "stage1_single_clean", "primary"),
+        ("gcn", "stage1_single_clean", "primary"),
+        ("stage2a_single", "stage1_single_clean", "primary"),
+        ("stage2a_sage_cites", "sage_cites", "primary"),
+        ("gat", "sage_cites", "primary"),
+        ("gat", "gcn", "primary"),
+        ("tabemb_keyword", "lag_lightgbm", "exploratory"),
+        ("tabemb_trajectory", "lag_lightgbm", "exploratory"),
+        ("tabemb_both", "lag_lightgbm", "exploratory"),
+        ("tabemb_title_abs", "lag_lightgbm", "primary"),
+        ("emb_kw_sage", "sage_cites", "primary"),
+        ("emb_traj_sage", "sage_cites", "primary"),
+        ("emb_both_sage", "sage_cites", "primary"),
+        ("emb_title_sage", "sage_cites", "primary"),
+        ("gat_recency_alpha", "gat_recency_control", "primary"),
+        ("gat_recency_t2v", "gat_recency_control", "primary"),
+        ("gat_recency_control", "sage_cites", "exploratory"),
     ],
 }
+# Same-device CUDA zero-column controls (docs/results/cuda_ladder.md).
+NOISE_FLOOR_AUC = 0.01
+NOISE_FLOOR_NOTE = (
+    "Same-device CUDA ladder (seeds 0–2): parent seed std ≈ 0.01 AUC; "
+    "zero/noise-control mean shifts vs parent ~0.006, inside that floor."
+)
 AGE = {"age_1y (pub 2024)": 0, "age_2y (pub 2023)": 1}
 
 
@@ -214,16 +223,17 @@ def load_cohort(rows: list, cohort: str) -> dict:
     return out
 
 
-def bootstrap_pairs(models: dict, pairs: list[tuple[str, str]], cohort: str) -> dict:
+def bootstrap_pairs(models: dict, pairs: list[tuple], cohort: str) -> dict:
     frames = {}
-    for mid in {m for pair in pairs for m in pair}:
+    ids = {m for pair in pairs for m in pair[:2]}
+    for mid in ids:
         if mid not in models:
             continue
         df = pd.read_csv(ROOT / models[mid]["csv"], usecols=["paper_id", "actual_growth", "paper_age_years", models[mid]["prob_col"]])
         frames[mid] = df.rename(columns={models[mid]["prob_col"]: "prob"})
     out = {}
     rng = np.random.default_rng(BOOT_SEED)
-    for child, parent in pairs:
+    for child, parent, *_rest in pairs:
         if child not in frames or parent not in frames:
             continue
         merged = frames[child].merge(frames[parent], on="paper_id", suffixes=("_c", "_p"))
@@ -291,22 +301,31 @@ def main() -> int:
     }
     cohorts = {"track_a": track_a, "track_a_mature": mature}
     rows = []
+    n_comparisons = 0
+    n_primary = 0
+    n_exploratory = 0
     for cohort, models in cohorts.items():
-        for child_id, parent_id in PAIRS[cohort]:
+        for child_id, parent_id, role in PAIRS[cohort]:
             child = models.get(child_id)
             parent = models.get(parent_id)
             if not child:
                 continue
+            n_comparisons += 1
+            if role == "primary":
+                n_primary += 1
+            else:
+                n_exploratory += 1
             rec = five_seed_pair(child, parent or {}, parent_id) if parent else None
             b_all = boot[cohort].get(f"{child_id} - {parent_id}", {}).get("all")
             age1 = (child["strata"].get("age_1y (pub 2024)") or {}).get("auc")
             age2 = (child["strata"].get("age_2y (pub 2023)") or {}).get("auc")
             roadmap_id = 2 if child_id.startswith("stage2a") or child_id.startswith("keyword") else (
-                3 if child_id.startswith("stage3") else (1 if child_id in {"gat", "gcn", "sage_cites", "stage1_single_clean", "stage1_pooled", "stage1_concat", "lag_lightgbm"} or child_id.startswith("stage1") else 1)
+                3 if child_id.startswith("stage3") or "recency" in child_id else (1 if child_id in {"gat", "gcn", "sage_cites", "stage1_single_clean", "stage1_pooled", "stage1_concat", "lag_lightgbm"} or child_id.startswith("stage1") or child_id.startswith("emb_") or child_id.startswith("tabemb_") else 1)
             )
             if rec is None:
                 rows.append({
                     "stage": child_id, "cohort": cohort, "parent": parent_id, "metric": "auc",
+                    "comparison_role": role,
                     "mean_delta": None if not b_all else b_all["delta_auc"], "std_delta": None,
                     "accepted": None,
                     "acceptance": "Thesis B is one shipped run, so this row is the seed-0 bootstrap, not the five-seed test.",
@@ -322,6 +341,7 @@ def main() -> int:
                 "metric": "auc", "mean_delta": cell["mean_delta"], "std_delta": cell["std_delta"],
                 "accepted": accepted,
                 "outcome": oc,
+                "comparison_role": role,
                 "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
                 "auc_age_1y": age1, "auc_age_2y": age2,
                 "auc_by_stratum": {k: v["auc"] for k, v in child["strata"].items()},
@@ -381,11 +401,14 @@ def main() -> int:
                     else None
                 )
             )
+            n_comparisons += 1
+            n_primary += 1
             rows.append({
                 "stage": mid,
                 "cohort": "track_b",
                 "parent": "lag_lightgbm_multi",
                 "metric": "rmsle",
+                "comparison_role": "primary",
                 "mean_delta": mean_d,
                 "std_delta": std_d,
                 "accepted": pr.get("accept"),
@@ -409,6 +432,10 @@ def main() -> int:
         "track_b": track_b,
         "bootstrap_comparisons": boot,
         "rows": rows,
+        "n_comparisons": n_comparisons,
+        "n_primary_comparisons": n_primary,
+        "n_exploratory_comparisons": n_exploratory,
+        "noise_floor": {"auc": NOISE_FLOOR_AUC, "source": "docs/results/cuda_ladder.md", "note": NOISE_FLOOR_NOTE},
         "descoped": descoped,
         "note": "CDCHGN-style reimplementation on DBLP V18. Not a reproduction of the CDCHGN paper, and not scored on APS or AMiner. Stage 4 Track B uses primary metric RMSLE.",
     }
@@ -453,8 +480,18 @@ def main() -> int:
                     continue
                 lo, hi = cell["ci95"]
                 lines.append(f"| {cohort} | {name} | {lab} | {cell['delta_auc']:+.4f} | [{lo:+.4f}, {hi:+.4f}] |")
-    lines += ["", "## Five-seed paired tests (GROUND_RULES (o): improved / worse / no difference)", "",
-              "| cohort | stage | parent | metric | delta | outcome |", "|---|---|---|---|---|---|"]
+    lines += [
+        "",
+        "## Five-seed paired tests (GROUND_RULES (o): improved / worse / no difference)",
+        "",
+        f"Total comparisons in this table: **{n_comparisons}** "
+        f"({n_primary} primary, {n_exploratory} exploratory). "
+        f"Noise floor from same-device zero-column controls: **≈ {NOISE_FLOOR_AUC:.2f} AUC** "
+        f"({NOISE_FLOOR_NOTE})",
+        "",
+        "| cohort | stage | parent | role | metric | delta | outcome |",
+        "|---|---|---|---|---|---|---|",
+    ]
     for row in rows:
         if row.get("std_delta") is None or row.get("mean_delta") is None:
             continue
@@ -463,8 +500,9 @@ def main() -> int:
             # AUC rows store child-parent; RMSLE Track B stores parent-child already as mean_delta
             higher = row.get("metric", "auc") == "auc"
             oc = outcome_from_delta(row["mean_delta"], row["std_delta"], higher_better=higher)
+        role = row.get("comparison_role", "")
         lines.append(
-            f"| {row['cohort']} | {row['stage']} | {row['parent']} | {row.get('metric','auc')} | "
+            f"| {row['cohort']} | {row['stage']} | {row['parent']} | {role} | {row.get('metric','auc')} | "
             f"{row['mean_delta']:+.4f} ± {row['std_delta']:.4f} | {oc} |"
         )
     # Track B Stage 4 (RMSLE); separate from Track A / mature AUC tables.

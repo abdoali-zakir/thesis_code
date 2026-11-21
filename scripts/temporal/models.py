@@ -106,10 +106,12 @@ class PaperSAGE(nn.Module):
     """
     2-layer SAGE on the paper-paper cites graph only (no author nodes). Same depth as
     HeteroSAGEEncoder: a linear map into the hidden size, then two SAGEConv layers with ReLU.
+    Optional dropout after each ReLU (sensitivity grid; default 0).
     """
 
-    def __init__(self, paper_in_dim: int, hidden: int = 64):
+    def __init__(self, paper_in_dim: int, hidden: int = 64, dropout: float = 0.0):
         super().__init__()
+        self.dropout = float(dropout)
         self.lin = nn.Linear(paper_in_dim, hidden)
         self.conv1 = SAGEConv(hidden, hidden)
         self.conv2 = SAGEConv(hidden, hidden)
@@ -120,7 +122,9 @@ class PaperSAGE(nn.Module):
         data = snapshots[0]
         x = self.lin(data["paper"].x)
         x = F.relu(self.conv1(x, data[CITES].edge_index))
+        x = F.dropout(x, p=self.dropout, training=self.training)
         x = F.relu(self.conv2(x, data[CITES].edge_index))
+        x = F.dropout(x, p=self.dropout, training=self.training)
         return self.heads(x)
 
 

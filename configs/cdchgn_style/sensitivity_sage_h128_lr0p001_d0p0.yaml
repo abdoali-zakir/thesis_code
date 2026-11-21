@@ -1,0 +1,84 @@
+name: stage1
+data:
+  subset: data/subset.jsonl
+  timeline: data/true_citation_timeline.json
+snapshots:
+  years:
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  out_dir: data/snapshots
+  train_max_pub_offset: 2
+  val_pub_offsets:
+  - 1
+  - 0
+features:
+  thesis_b_columns: true
+  extra_tensors: true
+debug:
+  enabled: false
+  n_papers: 5000
+  years:
+  - 2023
+  - 2024
+training:
+  hidden: 128
+  author_dim: 32
+  lr: 0.001
+  epochs: 80
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  device: auto
+  selection: tune
+  thesis_b_reference_auc: 0.726
+  reproduction_tolerance: 0.005
+  neighbour_sampling: false
+  gat_heads: 4
+  dropout: 0.0
+cohorts:
+  dir: data/snapshots/cohorts
+  tune_fraction: 0.1
+  tune_seed: 20241
+  track_a: {}
+  track_a_mature:
+    holdout_pub_years:
+    - 2018
+    - 2019
+    - 2020
+    - 2021
+    holdout_fraction: 0.15
+    holdout_seed: 18212
+stage3:
+  alpha_grid:
+  - 0.1
+  - 0.5
+  - 1.0
+variants:
+  sage_sens_h128_lr0p001_d0p0:
+    snapshots:
+    - 2024
+    shell_nodes: false
+    model: sage_cites
+    dropout: 0.0
+    parents:
+    - name: sage_cites
+      role: exploratory
+  sage_sens_h128_lr0p001_d0p0_mature:
+    snapshots:
+    - 2024
+    shell_nodes: false
+    model: sage_cites
+    dropout: 0.0
+    cohort: track_a_mature
+    parents:
+    - name: sage_cites_mature
+      role: exploratory
+output:
+  dir: models/cdchgn_style
+  results_md: docs/results/stage1.md

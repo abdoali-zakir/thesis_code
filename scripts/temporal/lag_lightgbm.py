@@ -67,6 +67,8 @@ def lgb_params(block: dict, seed: int) -> dict:
         "bagging_fraction": block.get("bagging_fraction", 1.0),
         "bagging_freq": block.get("bagging_freq", 0),
         "random_state": seed,
+        "bagging_seed": seed,
+        "feature_fraction_seed": seed,
         "n_jobs": 2,   # this laptop has 6 GB RAM; -1 (one thread per core) swaps and does not finish
         "verbose": -1,
     }

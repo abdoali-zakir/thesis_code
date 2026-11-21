@@ -194,7 +194,7 @@ def build_model(vcfg: dict, tcfg: dict, in_dim: int, n_auth: int, n_pap: int) ->
     if kind == "gcn":
         return PaperGCN(in_dim, tcfg["hidden"])
     if kind == "sage_cites":
-        return PaperSAGE(in_dim, tcfg["hidden"])
+        return PaperSAGE(in_dim, tcfg["hidden"], dropout=float(tcfg.get("dropout", vcfg.get("dropout", 0.0))))
     if kind == "gat":
         return PaperGATv2(in_dim, tcfg["hidden"], heads=int(tcfg.get("gat_heads", 4)))
     if kind.startswith("gat_recency"):

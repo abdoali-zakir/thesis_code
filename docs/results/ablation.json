@@ -2907,33 +2907,65 @@
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         }
       },
+      "sage_cites - stage1_single_clean": {
+        "all": {
+          "delta_auc": 0.008679072509867214,
+          "boot_se": 0.002718333153389519,
+          "ci95": [
+            0.0032463095231042047,
+            0.01396846309363194
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        },
+        "age_1y (pub 2024)": {
+          "delta_auc": 0.025703042842763257,
+          "boot_se": 0.00579711918285128,
+          "ci95": [
+            0.014944384231951777,
+            0.03714148020035727
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        },
+        "age_2y (pub 2023)": {
+          "delta_auc": 0.004057735528974593,
+          "boot_se": 0.002741955803152171,
+          "ci95": [
+            -0.0013593843315221732,
+            0.00939413228343635
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        }
+      },
       "stage2a_degree - lag_lightgbm": {
         "all": {
           "delta_auc": -0.0030756858314995306,
-          "boot_se": 0.0015295018293606175,
+          "boot_se": 0.0014999423235870426,
           "ci95": [
-            -0.0061672291568300504,
-            -4.14710990014764e-05
+            -0.006025427273496262,
+            -0.00018014678042101295
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_1y (pub 2024)": {
           "delta_auc": -0.0021062794960734488,
-          "boot_se": 0.0032336263815193407,
+          "boot_se": 0.0032248382737928225,
           "ci95": [
-            -0.008312263335527276,
-            0.004573775439240098
+            -0.008437426937551062,
+            0.004033435496265934
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_2y (pub 2023)": {
           "delta_auc": -0.003909837704085595,
-          "boot_se": 0.0017663933882526473,
+          "boot_se": 0.0017379145770947955,
           "ci95": [
-            -0.007349504735133941,
-            -0.00045524910937446697
+            -0.007340139506567459,
+            -0.0005147624374266044
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -2942,30 +2974,30 @@
       "stage2a_single - stage1_single_clean": {
         "all": {
           "delta_auc": -0.006387070279290419,
-          "boot_se": 0.003585397789929756,
+          "boot_se": 0.003549579549439469,
           "ci95": [
-            -0.013205035511191043,
-            0.0005452016836973046
+            -0.013508468525551405,
+            0.0005291523282857702
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_1y (pub 2024)": {
           "delta_auc": -0.0167090728647864,
-          "boot_se": 0.007094651297218199,
+          "boot_se": 0.007149614556645522,
           "ci95": [
-            -0.03083172874058441,
-            -0.002991116907583694
+            -0.030582026233168885,
+            -0.002545016525307806
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_2y (pub 2023)": {
           "delta_auc": 0.004899875198547843,
-          "boot_se": 0.0038346000411565054,
+          "boot_se": 0.0037765301629579685,
           "ci95": [
-            -0.002565393658906115,
-            0.012545665442739459
+            -0.0026546551509795237,
+            0.012195804715287948
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -2974,30 +3006,30 @@
       "stage2a_sage_cites - sage_cites": {
         "all": {
           "delta_auc": -0.014765180630421093,
-          "boot_se": 0.002140127402647381,
+          "boot_se": 0.0021625275208975773,
           "ci95": [
-            -0.01892012747404779,
-            -0.01057051865265241
+            -0.01889131617306009,
+            -0.010422300427092234
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_1y (pub 2024)": {
           "delta_auc": -0.029284806058693547,
-          "boot_se": 0.005084112225845966,
+          "boot_se": 0.005106278471087508,
           "ci95": [
-            -0.03902947586220106,
-            -0.018910777969581134
+            -0.03910332160433779,
+            -0.0193967128898366
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_2y (pub 2023)": {
           "delta_auc": 0.00036738089835419707,
-          "boot_se": 0.0021369490953703483,
+          "boot_se": 0.002231025364474242,
           "ci95": [
-            -0.0038833418539879596,
-            0.004508832211157714
+            -0.0038599180496948575,
+            0.004953756893431884
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -3006,30 +3038,30 @@
       "gat - sage_cites": {
         "all": {
           "delta_auc": -0.05475804396355566,
-          "boot_se": 0.004022059143432711,
+          "boot_se": 0.004065585169213054,
           "ci95": [
-            -0.06272181365501124,
-            -0.047026506178325184
+            -0.06249215989642328,
+            -0.04684054845200688
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_1y (pub 2024)": {
           "delta_auc": -0.0586947404670044,
-          "boot_se": 0.0060882487808492855,
+          "boot_se": 0.006256852593456335,
           "ci95": [
-            -0.07096296760832428,
-            -0.04701534661429647
+            -0.07086681886072073,
+            -0.04661683002842758
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_2y (pub 2023)": {
           "delta_auc": -0.040647589873253676,
-          "boot_se": 0.0050610883593365024,
+          "boot_se": 0.005029445910921209,
           "ci95": [
-            -0.05050912558587395,
-            -0.03075758845045686
+            -0.05040314342061061,
+            -0.03065209985535218
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -3038,30 +3070,30 @@
       "gat - gcn": {
         "all": {
           "delta_auc": -0.009292130393685483,
-          "boot_se": 0.0034375648040224803,
+          "boot_se": 0.003440152828569766,
           "ci95": [
-            -0.016205445192890907,
-            -0.00275277190969638
+            -0.015815103401585935,
+            -0.0021200352065069983
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_1y (pub 2024)": {
           "delta_auc": 0.015144968494571476,
-          "boot_se": 0.005504792837489064,
+          "boot_se": 0.005230674195935945,
           "ci95": [
-            0.004310518441711842,
-            0.025801050024788576
+            0.005145778329688569,
+            0.025281498194885763
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_2y (pub 2023)": {
           "delta_auc": -0.012624103608616988,
-          "boot_se": 0.004477703737075426,
+          "boot_se": 0.0043904524010243565,
           "ci95": [
-            -0.021094387393927633,
-            -0.0036529035189368903
+            -0.02147517395090664,
+            -0.003929480254390696
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -3070,30 +3102,30 @@
       "tabemb_keyword - lag_lightgbm": {
         "all": {
           "delta_auc": -0.0006303937108669277,
-          "boot_se": 0.0021080262189265993,
+          "boot_se": 0.0021933069505845316,
           "ci95": [
-            -0.004629727108164167,
-            0.003462973361973008
+            -0.004840343268945316,
+            0.003723369263800363
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_1y (pub 2024)": {
           "delta_auc": 0.00042162813457968795,
-          "boot_se": 0.0047689225581390915,
+          "boot_se": 0.0047928258222700035,
           "ci95": [
-            -0.009164537947813831,
-            0.009103256929159788
+            -0.008845294774737417,
+            0.009590891334166598
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_2y (pub 2023)": {
           "delta_auc": -0.0033156576298168927,
-          "boot_se": 0.0023118013400612687,
+          "boot_se": 0.0023369051477154035,
           "ci95": [
-            -0.007921989554816062,
-            0.0011041635595051159
+            -0.007846355766198191,
+            0.0011931099614351862
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -3102,30 +3134,30 @@
       "tabemb_trajectory - lag_lightgbm": {
         "all": {
           "delta_auc": -0.0029491241264026913,
-          "boot_se": 0.001515946181610744,
+          "boot_se": 0.0015081976801555328,
           "ci95": [
-            -0.005883698796301845,
-            0.0002253016233737826
+            -0.005876248457144903,
+            1.2218017577854395e-05
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_1y (pub 2024)": {
           "delta_auc": -0.006022672760636838,
-          "boot_se": 0.0032406009717567876,
+          "boot_se": 0.00333317624583684,
           "ci95": [
-            -0.012230130343451415,
-            0.00013404200844615742
+            -0.012494443609680998,
+            0.00046412731084168144
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_2y (pub 2023)": {
           "delta_auc": -0.0019378104278546804,
-          "boot_se": 0.0015275847869909904,
+          "boot_se": 0.0015051642455203341,
           "ci95": [
-            -0.0049506152927316525,
-            0.0010536303344402531
+            -0.004888062385937744,
+            0.0010528557078135136
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -3134,30 +3166,30 @@
       "tabemb_both - lag_lightgbm": {
         "all": {
           "delta_auc": -0.001895311736553107,
-          "boot_se": 0.002250195606577305,
+          "boot_se": 0.0022605819418804077,
           "ci95": [
-            -0.0063763501701538244,
-            0.0024963082732841397
+            -0.006529150894156741,
+            0.0022704848185697087
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_1y (pub 2024)": {
           "delta_auc": -0.002444679620839163,
-          "boot_se": 0.004939561692212851,
+          "boot_se": 0.004975154503117988,
           "ci95": [
-            -0.011791102552342864,
-            0.007560167966281343
+            -0.01237518120414077,
+            0.007498472694513794
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_2y (pub 2023)": {
           "delta_auc": -0.002612017407371381,
-          "boot_se": 0.002441510565298617,
+          "boot_se": 0.0024886854226432915,
           "ci95": [
-            -0.00722767673465243,
-            0.002211543660455219
+            -0.007324600626268876,
+            0.0024004164321767296
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -3166,30 +3198,30 @@
       "tabemb_title_abs - lag_lightgbm": {
         "all": {
           "delta_auc": 0.007686456606264436,
-          "boot_se": 0.002553987969811514,
+          "boot_se": 0.0025072123039719257,
           "ci95": [
-            0.0026792896742641515,
-            0.012711616846301382
+            0.002438954867728313,
+            0.012224761551480657
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_1y (pub 2024)": {
           "delta_auc": 0.010391618328564056,
-          "boot_se": 0.005554875944813166,
+          "boot_se": 0.005673474805304138,
           "ci95": [
-            -0.0005767868869585551,
-            0.021789381339039893
+            -0.000767635999742039,
+            0.02171273828715662
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_2y (pub 2023)": {
           "delta_auc": 0.005261290659520856,
-          "boot_se": 0.002808523975120942,
+          "boot_se": 0.002806704683352044,
           "ci95": [
-            -0.00011601435105277331,
-            0.010758173969965543
+            -0.0004432728080013326,
+            0.0107900516065728
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -3198,30 +3230,30 @@
       "emb_kw_sage - sage_cites": {
         "all": {
           "delta_auc": -0.006374297180914867,
-          "boot_se": 0.002553032623843862,
+          "boot_se": 0.0025643054719862992,
           "ci95": [
-            -0.011213374786745367,
-            -0.0011736633098492677
+            -0.011279108429044065,
+            -0.001571857944130284
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_1y (pub 2024)": {
           "delta_auc": -0.02099035223200907,
-          "boot_se": 0.005704275131486607,
+          "boot_se": 0.0057608133116121875,
           "ci95": [
-            -0.03205491074201489,
-            -0.009546032503510337
+            -0.03196242680184441,
+            -0.00927948258706756
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_2y (pub 2023)": {
           "delta_auc": -0.0023421095047201357,
-          "boot_se": 0.0024959623181965906,
+          "boot_se": 0.0025175882306773026,
           "ci95": [
-            -0.007146691761920482,
-            0.0027262799315233457
+            -0.007079534145393454,
+            0.0026856694957251345
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -3230,30 +3262,30 @@
       "emb_traj_sage - sage_cites": {
         "all": {
           "delta_auc": 0.015166777010985122,
-          "boot_se": 0.002021819872508005,
+          "boot_se": 0.0020500163546815268,
           "ci95": [
-            0.011249930841201846,
-            0.01927410011954222
+            0.011280850559608957,
+            0.019412999515202495
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_1y (pub 2024)": {
           "delta_auc": 0.019760066628221606,
-          "boot_se": 0.00347871167000821,
+          "boot_se": 0.0034442984992312554,
           "ci95": [
-            0.012824522647821615,
-            0.02665726420777765
+            0.013441732439001364,
+            0.02703849544514352
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_2y (pub 2023)": {
           "delta_auc": 0.0032633756361630795,
-          "boot_se": 0.0022157221301098533,
+          "boot_se": 0.002185625727526319,
           "ci95": [
-            -0.0009972888711293343,
-            0.007543638424889141
+            -0.001161445289151694,
+            0.007436679036064668
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -3262,30 +3294,30 @@
       "emb_both_sage - sage_cites": {
         "all": {
           "delta_auc": 0.007799965602872216,
-          "boot_se": 0.0023537841737449154,
+          "boot_se": 0.0023039319001336477,
           "ci95": [
-            0.003492987384981486,
-            0.012427836007482918
+            0.0032593628418990882,
+            0.012394810118713177
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_1y (pub 2024)": {
           "delta_auc": 0.005236922083120876,
-          "boot_se": 0.004126811027872694,
+          "boot_se": 0.004355325248956104,
           "ci95": [
-            -0.002504297630759089,
-            0.013438346691245072
+            -0.0030425767478214766,
+            0.013841366278755264
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_2y (pub 2023)": {
           "delta_auc": -0.0019269488296036474,
-          "boot_se": 0.0025556078797264606,
+          "boot_se": 0.0025748928713326537,
           "ci95": [
-            -0.006895604019622833,
-            0.002996473851346522
+            -0.006995986669238943,
+            0.0031123130861151808
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -3294,30 +3326,30 @@
       "emb_title_sage - sage_cites": {
         "all": {
           "delta_auc": -0.00966453293646985,
-          "boot_se": 0.002579500897085241,
+          "boot_se": 0.002631101628150225,
           "ci95": [
-            -0.014650425623462146,
-            -0.004800824594753797
+            -0.01479171751750447,
+            -0.0044605953892667
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_1y (pub 2024)": {
           "delta_auc": -0.022665172762068364,
-          "boot_se": 0.005588140718857789,
+          "boot_se": 0.005566283718978922,
           "ci95": [
-            -0.03349999280189085,
-            -0.011351210048974035
+            -0.03371490246166051,
+            -0.011605830911624716
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_2y (pub 2023)": {
           "delta_auc": -0.0051751857614690255,
-          "boot_se": 0.002802820503924014,
+          "boot_se": 0.0027711380807346818,
           "ci95": [
-            -0.010764779007189171,
-            0.00012849462835381008
+            -0.010683837300133295,
+            0.00017426604824709291
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -3326,30 +3358,30 @@
       "gat_recency_alpha - gat_recency_control": {
         "all": {
           "delta_auc": 0.002789301527327148,
-          "boot_se": 0.00020479710617275795,
+          "boot_se": 0.0002026546560247764,
           "ci95": [
-            0.002381401068683733,
-            0.003190154577979615
+            0.002381888929017806,
+            0.0031831081798174288
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_1y (pub 2024)": {
           "delta_auc": 0.0042103637579432585,
-          "boot_se": 0.0004318567235394857,
+          "boot_se": 0.000432430044026483,
           "ci95": [
-            0.003401810615767914,
-            0.005100070713930821
+            0.003342467173360025,
+            0.005024910281477093
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_2y (pub 2023)": {
           "delta_auc": 0.0026447147575465735,
-          "boot_se": 0.0002701383795289441,
+          "boot_se": 0.0002719690503893121,
           "ci95": [
-            0.002120643587005605,
-            0.003180658990551671
+            0.002115591884371773,
+            0.0031684538101396007
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -3358,30 +3390,30 @@
       "gat_recency_t2v - gat_recency_control": {
         "all": {
           "delta_auc": -0.014472784708804087,
-          "boot_se": 0.0015283553759404282,
+          "boot_se": 0.001509355591214668,
           "ci95": [
-            -0.017460761228970584,
-            -0.01149940027613132
+            -0.017313729510384762,
+            -0.011554562823494612
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_1y (pub 2024)": {
           "delta_auc": -0.030801903783457485,
-          "boot_se": 0.003098048831204469,
+          "boot_se": 0.0030824387280087217,
           "ci95": [
-            -0.03675690337217315,
-            -0.024607314224997612
+            -0.03686727319259002,
+            -0.024868640493210137
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_2y (pub 2023)": {
           "delta_auc": -0.002879167702176555,
-          "boot_se": 0.0023770345504438182,
+          "boot_se": 0.002352811857159363,
           "ci95": [
-            -0.007420351712619458,
-            0.0019168122239427235
+            -0.00767020620759234,
+            0.0017456025473734052
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -3390,30 +3422,30 @@
       "gat_recency_control - sage_cites": {
         "all": {
           "delta_auc": -0.012667329495150703,
-          "boot_se": 0.0030345061877373922,
+          "boot_se": 0.003197400664905406,
           "ci95": [
-            -0.018745479248786275,
-            -0.006833244284498762
+            -0.01909665803820098,
+            -0.006354669600496577
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_1y (pub 2024)": {
           "delta_auc": -0.028202221538836225,
-          "boot_se": 0.0071254552742181015,
+          "boot_se": 0.00679468763269485,
           "ci95": [
-            -0.04287438548303344,
-            -0.014699161516171967
+            -0.041453903358736666,
+            -0.01531023363903987
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "age_2y (pub 2023)": {
           "delta_auc": -0.01162286684963676,
-          "boot_se": 0.003301524859002332,
+          "boot_se": 0.0032872443943070574,
           "ci95": [
-            -0.018293335036031352,
-            -0.005245941201797636
+            -0.017722455847579713,
+            -0.005135774827031437
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -3473,53 +3505,105 @@
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         }
       },
+      "sage_cites - stage1_single_clean": {
+        "all": {
+          "delta_auc": 0.0006805889694843081,
+          "boot_se": 0.003494233499643009,
+          "ci95": [
+            -0.006056008885119845,
+            0.007610692940182731
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        },
+        "pub 2021": {
+          "delta_auc": 0.009402405412177517,
+          "boot_se": 0.007165051894787145,
+          "ci95": [
+            -0.004780640771944395,
+            0.023756667128551637
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        },
+        "pub 2020": {
+          "delta_auc": 0.0042674532940020216,
+          "boot_se": 0.007356284702880731,
+          "ci95": [
+            -0.009889476237143546,
+            0.01905624423236164
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        },
+        "pub 2019": {
+          "delta_auc": 0.002918969409200556,
+          "boot_se": 0.007811638824059324,
+          "ci95": [
+            -0.012878069280268429,
+            0.01793852560165425
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        },
+        "pub 2018": {
+          "delta_auc": -0.012577699192475311,
+          "boot_se": 0.007157494528838773,
+          "ci95": [
+            -0.026513958722812255,
+            0.0015899368498238891
+          ],
+          "n_boot": 2000,
+          "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+        }
+      },
       "stage1_pooled - stage1_single_clean": {
         "all": {
           "delta_auc": -0.015977851625790462,
-          "boot_se": 0.00367632074260784,
+          "boot_se": 0.003533054520654133,
           "ci95": [
-            -0.022958525680592045,
-            -0.008942257911361414
+            -0.022950293516408926,
+            -0.00904280889495166
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2021": {
           "delta_auc": -0.02269481332999257,
-          "boot_se": 0.00719580147613504,
+          "boot_se": 0.007291121675309513,
           "ci95": [
-            -0.036744775675276814,
-            -0.008272874765821328
+            -0.037218374708581595,
+            -0.008878422103204817
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2020": {
           "delta_auc": -0.012271386430678377,
-          "boot_se": 0.007906269699663826,
+          "boot_se": 0.00806483684932293,
           "ci95": [
-            -0.02811092432678427,
-            0.002985227262727298
+            -0.02769294816722436,
+            0.0033520949066528096
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2019": {
           "delta_auc": -0.010988298175968358,
-          "boot_se": 0.006462066718811866,
+          "boot_se": 0.006543243406224712,
           "ci95": [
-            -0.02372317972995843,
-            0.0017858443639693314
+            -0.024044971262400117,
+            0.0014902154420875433
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2018": {
           "delta_auc": -0.02059826099637252,
-          "boot_se": 0.008486877839298163,
+          "boot_se": 0.008340295736471317,
           "ci95": [
-            -0.03746623397288289,
-            -0.004158192574554822
+            -0.03803446219767551,
+            -0.00460848112741933
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -3528,50 +3612,50 @@
       "stage1_concat - stage1_single_clean": {
         "all": {
           "delta_auc": -0.010755696016083505,
-          "boot_se": 0.0039873785781330265,
+          "boot_se": 0.004029703091333686,
           "ci95": [
-            -0.018459679877965887,
-            -0.003233397650156597
+            -0.018700211489878125,
+            -0.00293844293852195
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2021": {
           "delta_auc": -0.013461538461538525,
-          "boot_se": 0.0078073110867410665,
+          "boot_se": 0.007963774507537134,
           "ci95": [
-            -0.028846222242840253,
-            0.0015715573163018737
+            -0.028878421207217283,
+            0.003095137265713057
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2020": {
           "delta_auc": -0.010648967551622368,
-          "boot_se": 0.008093025182428779,
+          "boot_se": 0.008316914864180519,
           "ci95": [
-            -0.025878917946137493,
-            0.005137486629260365
+            -0.026369243955068053,
+            0.005871375218865957
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2019": {
           "delta_auc": -0.004475753094107526,
-          "boot_se": 0.007616472397993206,
+          "boot_se": 0.007598957676558617,
           "ci95": [
-            -0.019565011419195207,
-            0.009500813503022894
+            -0.020171929968559512,
+            0.009771337302604327
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2018": {
           "delta_auc": -0.008421589894092252,
-          "boot_se": 0.00829079800412775,
+          "boot_se": 0.008439496296890349,
           "ci95": [
-            -0.024704534829359536,
-            0.007150245515699369
+            -0.024103633083637353,
+            0.007791268283707715
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -3580,50 +3664,50 @@
       "stage3_recency - stage1_single_clean": {
         "all": {
           "delta_auc": 0.003943023042475069,
-          "boot_se": 0.003816864000602297,
+          "boot_se": 0.003665888163216259,
           "ci95": [
-            -0.0034755554886383598,
-            0.011313869091821383
+            -0.002881391028362104,
+            0.011154522147436336
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2021": {
           "delta_auc": 0.010542470558757233,
-          "boot_se": 0.006704054506401716,
+          "boot_se": 0.006728734058725275,
           "ci95": [
-            -0.002631271512807026,
-            0.023466301264502894
+            -0.002517614852242589,
+            0.023820076212873593
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2020": {
           "delta_auc": 0.0036971484759096285,
-          "boot_se": 0.0075308277913226996,
+          "boot_se": 0.00764455161387544,
           "ci95": [
-            -0.01110494664272628,
-            0.018700024176030363
+            -0.010814898052142963,
+            0.01908990200151353
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2019": {
           "delta_auc": 0.006551464673983487,
-          "boot_se": 0.007793037094848899,
+          "boot_se": 0.0076818914884919575,
           "ci95": [
-            -0.00859578602033136,
-            0.021785704521596286
+            -0.008362237494350328,
+            0.0219863769003254
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2018": {
           "delta_auc": 0.0018410835049855745,
-          "boot_se": 0.008645425603483622,
+          "boot_se": 0.008640126134013727,
           "ci95": [
-            -0.014783440176003651,
-            0.019026180044149434
+            -0.01599186217840972,
+            0.018119881956120246
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -3632,50 +3716,50 @@
       "gcn - stage1_single_clean": {
         "all": {
           "delta_auc": -0.03387149498295783,
-          "boot_se": 0.0067442625845891505,
+          "boot_se": 0.0066817865750437595,
           "ci95": [
-            -0.046762880599675795,
-            -0.02038415246081742
+            -0.04668001220305422,
+            -0.020824050215335153
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2021": {
           "delta_auc": -0.020427211225256925,
-          "boot_se": 0.011687389499460665,
+          "boot_se": 0.011969090028257379,
           "ci95": [
-            -0.043717752644680336,
-            0.0018987695808873285
+            -0.043667124340235564,
+            0.004050155911526859
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2020": {
           "delta_auc": -0.025299901671583025,
-          "boot_se": 0.013430047026490843,
+          "boot_se": 0.013620214926884429,
           "ci95": [
-            -0.05169857818092577,
-            0.00015505440315572862
+            -0.051309161226396366,
+            0.0023330096609101123
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2019": {
           "delta_auc": -0.021172258114734888,
-          "boot_se": 0.014815327671668982,
+          "boot_se": 0.014985643370357396,
           "ci95": [
-            -0.04977556236868412,
-            0.008684624845014978
+            -0.05023842828999046,
+            0.007281486804285324
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2018": {
           "delta_auc": -0.06432855137716686,
-          "boot_se": 0.016619568747384905,
+          "boot_se": 0.01673103904672187,
           "ci95": [
-            -0.09709407406353399,
-            -0.0329556509758218
+            -0.0969230801931449,
+            -0.0321114871680285
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -3684,50 +3768,50 @@
       "stage2a_single - stage1_single_clean": {
         "all": {
           "delta_auc": 0.0016315400497699528,
-          "boot_se": 0.004365401212270839,
+          "boot_se": 0.004487331438615362,
           "ci95": [
-            -0.007181996230164206,
-            0.009854461945874669
+            -0.007430642339830993,
+            0.010244697413262817
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2021": {
           "delta_auc": 0.009602856426960793,
-          "boot_se": 0.009779362515351983,
+          "boot_se": 0.00960598420122509,
           "ci95": [
-            -0.009830187982853733,
-            0.028870082185677624
+            -0.00907615225556191,
+            0.02951591391633028
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2020": {
           "delta_auc": 0.012261553588987395,
-          "boot_se": 0.008669406914166088,
+          "boot_se": 0.008571853483580097,
           "ci95": [
-            -0.0038828075906944784,
-            0.029614201736100913
+            -0.004346798660898929,
+            0.028846606306972167
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2019": {
           "delta_auc": 0.0020108455930049063,
-          "boot_se": 0.008477013267110377,
+          "boot_se": 0.008514581041778576,
           "ci95": [
-            -0.01468108024296452,
-            0.018410990344241485
+            -0.014830007491961542,
+            0.01820239916333438
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2018": {
           "delta_auc": -0.01755409322080237,
-          "boot_se": 0.009097796603744362,
+          "boot_se": 0.009114730241320531,
           "ci95": [
-            -0.03610084430075447,
-            4.445673865339393e-06
+            -0.03591865989129217,
+            0.0009288755942332342
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -3736,50 +3820,50 @@
       "stage2a_sage_cites - sage_cites": {
         "all": {
           "delta_auc": 0.003458826143919125,
-          "boot_se": 0.002858943264974757,
+          "boot_se": 0.0028236492496594204,
           "ci95": [
-            -0.0021048980199459056,
-            0.009153082957076132
+            -0.0017754884775786656,
+            0.00920594764308053
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2021": {
           "delta_auc": 0.00298170884490101,
-          "boot_se": 0.005376040916873243,
+          "boot_se": 0.005232247605952718,
           "ci95": [
-            -0.007599547891511035,
-            0.013215199492644596
+            -0.00721545595847988,
+            0.01323814761196812
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2020": {
           "delta_auc": 0.003923303834808323,
-          "boot_se": 0.005470406889829548,
+          "boot_se": 0.005524168315166423,
           "ci95": [
-            -0.006714389497018791,
-            0.014672528001656675
+            -0.006722051736907228,
+            0.015104138999790843
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2019": {
           "delta_auc": 0.008549337069614249,
-          "boot_se": 0.0059760500136584425,
+          "boot_se": 0.005897367407837208,
           "ci95": [
-            -0.0025134066211959434,
-            0.020346821862403677
+            -0.0029449722719290024,
+            0.020087538388774077
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2018": {
           "delta_auc": 0.005249822271641835,
-          "boot_se": 0.006247048840921076,
+          "boot_se": 0.006317428979091006,
           "ci95": [
-            -0.007158575908088971,
-            0.017564358497084393
+            -0.007088861146092226,
+            0.017655700500312368
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -3788,50 +3872,50 @@
       "gat - sage_cites": {
         "all": {
           "delta_auc": -0.021442267191412512,
-          "boot_se": 0.005363572310122738,
+          "boot_se": 0.005153691034939565,
           "ci95": [
-            -0.03208925864978947,
-            -0.011084150547125755
+            -0.0317501717615785,
+            -0.011305130750306135
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2021": {
           "delta_auc": -0.019255825607617294,
-          "boot_se": 0.010650813825999288,
+          "boot_se": 0.010526207293712932,
           "ci95": [
-            -0.039999570827830386,
-            0.0016202762030266594
+            -0.03991567219540857,
+            0.0009436788720489771
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2020": {
           "delta_auc": 0.00011799410029500468,
-          "boot_se": 0.010410746988957819,
+          "boot_se": 0.01057973616319054,
           "ci95": [
-            -0.02149187049935469,
-            0.02014849068542113
+            -0.01997675159903617,
+            0.02095594900246809
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2019": {
           "delta_auc": -0.04269479255857389,
-          "boot_se": 0.012138493019715691,
+          "boot_se": 0.011803231745217767,
           "ci95": [
-            -0.06667084062688375,
-            -0.018793134852025016
+            -0.06571397634657693,
+            -0.01999084249084253
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2018": {
           "delta_auc": -0.03188173317049159,
-          "boot_se": 0.012019461343536007,
+          "boot_se": 0.011952248169677365,
           "ci95": [
-            -0.05566846149547276,
-            -0.007386762921653604
+            -0.056035883295920116,
+            -0.009469150248720595
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -3840,50 +3924,50 @@
       "gat - gcn": {
         "all": {
           "delta_auc": 0.013109816761029625,
-          "boot_se": 0.005280959031175638,
+          "boot_se": 0.005280499417989296,
           "ci95": [
-            0.003119834420415821,
-            0.023880502372120523
+            0.0028928081271804434,
+            0.023683588996928573
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2021": {
           "delta_auc": 0.010573791029817148,
-          "boot_se": 0.009896966046461073,
+          "boot_se": 0.00979163046909989,
           "ci95": [
-            -0.009079455145408649,
-            0.029616356019319945
+            -0.008256471189155736,
+            0.029987050185889548
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2020": {
           "delta_auc": 0.02968534906588005,
-          "boot_se": 0.00988442356987828,
+          "boot_se": 0.010056476626507483,
           "ci95": [
-            0.010987533549513248,
-            0.04916240524541997
+            0.010075130254188675,
+            0.04961469134417257
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2019": {
           "delta_auc": -0.018603565034638447,
-          "boot_se": 0.011783877343379713,
+          "boot_se": 0.012213982497690094,
           "ci95": [
-            -0.04183958671095523,
-            0.004855672613067
+            -0.043116671021688036,
+            0.0057169930277406345
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2018": {
           "delta_auc": 0.019869119014199965,
-          "boot_se": 0.011919636201386702,
+          "boot_se": 0.012261242222749342,
           "ci95": [
-            -0.0018512455996123555,
-            0.04386199423554203
+            -0.003541340663928061,
+            0.04419360228812325
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -3892,50 +3976,50 @@
       "tabemb_keyword - lag_lightgbm": {
         "all": {
           "delta_auc": -0.001043332876807912,
-          "boot_se": 0.002973405313827405,
+          "boot_se": 0.003016976698165279,
           "ci95": [
-            -0.0069265146584907315,
-            0.00482287085054962
+            -0.006937241936039129,
+            0.004793243836521543
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2021": {
           "delta_auc": -0.002843898772237563,
-          "boot_se": 0.0050644441701951795,
+          "boot_se": 0.005121196645780817,
           "ci95": [
-            -0.013058146556079194,
-            0.0071889184595605735
+            -0.012971433692717554,
+            0.006857378612627839
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2020": {
           "delta_auc": -0.0022123893805309214,
-          "boot_se": 0.006057768317573913,
+          "boot_se": 0.005748336614805063,
           "ci95": [
-            -0.014084730797522732,
-            0.00951445236170237
+            -0.013734458329059498,
+            0.008963907779724568
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2019": {
           "delta_auc": -0.00655795127267067,
-          "boot_se": 0.0070299633099094065,
+          "boot_se": 0.007052896940377506,
           "ci95": [
-            -0.02056430688406443,
-            0.0068676102204588375
+            -0.020525075885197176,
+            0.007126849001965502
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2018": {
           "delta_auc": 0.010217102025191882,
-          "boot_se": 0.008743453809966977,
+          "boot_se": 0.00863908606905075,
           "ci95": [
-            -0.006986085641280643,
-            0.027563391649103625
+            -0.006094949237448432,
+            0.028060173654966207
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -3944,50 +4028,50 @@
       "tabemb_trajectory - lag_lightgbm": {
         "all": {
           "delta_auc": -0.0012552295849149742,
-          "boot_se": 0.0024355783647078094,
+          "boot_se": 0.0024177520492135976,
           "ci95": [
-            -0.006043203068473757,
-            0.0035108561762067633
+            -0.006151906035675639,
+            0.0035557533542938053
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2021": {
           "delta_auc": -0.008575544976196392,
-          "boot_se": 0.003655160688421369,
+          "boot_se": 0.003590552762118171,
           "ci95": [
-            -0.01594681669562694,
-            -0.001744064577613461
+            -0.015477594549121163,
+            -0.0014921895207536447
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2020": {
           "delta_auc": 0.0034906588003932315,
-          "boot_se": 0.004936763322535476,
+          "boot_se": 0.005005722331712316,
           "ci95": [
-            -0.00608761453639344,
-            0.013043680386513113
+            -0.006589511091607203,
+            0.01326108475092387
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2019": {
           "delta_auc": 0.0016346228691523912,
-          "boot_se": 0.006077831285750066,
+          "boot_se": 0.0060955372295456375,
           "ci95": [
-            -0.010395495060659083,
-            0.013120527716841846
+            -0.010948558806124147,
+            0.01332203627237425
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2018": {
           "delta_auc": -0.003299367469330461,
-          "boot_se": 0.008103294538215696,
+          "boot_se": 0.007921396679136678,
           "ci95": [
-            -0.020137426586217786,
-            0.011879719796999633
+            -0.019905704477176944,
+            0.011270983735188173
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -3996,50 +4080,50 @@
       "tabemb_both - lag_lightgbm": {
         "all": {
           "delta_auc": 0.0009493360139128937,
-          "boot_se": 0.0030417855894034253,
+          "boot_se": 0.0030146938450412476,
           "ci95": [
-            -0.005141853902285531,
-            0.00701529976265238
+            -0.005098616771501502,
+            0.006579987623748548
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2021": {
           "delta_auc": -0.0014156852919067209,
-          "boot_se": 0.005116629850445276,
+          "boot_se": 0.005258185897781262,
           "ci95": [
-            -0.011494205228288815,
-            0.008387613659312704
+            -0.011762122671982603,
+            0.009052422177351761
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2020": {
           "delta_auc": -0.002674532940019736,
-          "boot_se": 0.005747765902332272,
+          "boot_se": 0.0058721975947871674,
           "ci95": [
-            -0.014405839523488164,
-            0.008469375690037117
+            -0.014592199838552714,
+            0.0091257758287299
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2019": {
           "delta_auc": -0.0018681404218883202,
-          "boot_se": 0.007724978991043829,
+          "boot_se": 0.007853666812458606,
           "ci95": [
-            -0.0172463242585405,
-            0.013317492302268493
+            -0.016974465767538624,
+            0.013572429343398093
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2018": {
           "delta_auc": 0.00784739058313133,
-          "boot_se": 0.008150147002690697,
+          "boot_se": 0.008286696888923308,
           "ci95": [
-            -0.007975517399267482,
-            0.023236925187907754
+            -0.0076566189137928925,
+            0.025013996986598508
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -4048,50 +4132,50 @@
       "tabemb_title_abs - lag_lightgbm": {
         "all": {
           "delta_auc": -0.004990555091851978,
-          "boot_se": 0.003769491186389102,
+          "boot_se": 0.00371135227049534,
           "ci95": [
-            -0.012604173838791834,
-            0.0019052978416409596
+            -0.012511574898557221,
+            0.0020255685958201113
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2021": {
           "delta_auc": -0.00836569782009522,
-          "boot_se": 0.0065393874283306555,
+          "boot_se": 0.006441624775149118,
           "ci95": [
-            -0.021256273849253306,
-            0.0038333979121362525
+            -0.020583641564266758,
+            0.003893777517195354
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2020": {
           "delta_auc": -0.008869223205506538,
-          "boot_se": 0.008230117711379522,
+          "boot_se": 0.008116797150552602,
           "ci95": [
-            -0.024899685853922836,
-            0.007142773278464013
+            -0.024610443735070847,
+            0.007063716821970306
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2019": {
           "delta_auc": -0.005124412962818847,
-          "boot_se": 0.008682819909741771,
+          "boot_se": 0.008525723218912026,
           "ci95": [
-            -0.02225759046231773,
-            0.010648154851006746
+            -0.021372575741399898,
+            0.012125482950685246
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2018": {
           "delta_auc": -0.0005559707614065657,
-          "boot_se": 0.011443667412980233,
+          "boot_se": 0.011275464291696879,
           "ci95": [
-            -0.022783760374596417,
-            0.022403209733455057
+            -0.023331189320551126,
+            0.021461100848533244
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -4100,50 +4184,50 @@
       "emb_kw_sage - sage_cites": {
         "all": {
           "delta_auc": 0.004339037317077521,
-          "boot_se": 0.002985908195272084,
+          "boot_se": 0.0030509915392559987,
           "ci95": [
-            -0.0015495398114464016,
-            0.01011313340556271
+            -0.001509677134403775,
+            0.010420765843224105
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2021": {
           "delta_auc": 0.0033356301678776346,
-          "boot_se": 0.006167555060990695,
+          "boot_se": 0.0063153291854829265,
           "ci95": [
-            -0.008463662946099357,
-            0.01581932908630455
+            -0.009041995496390575,
+            0.01540504870695786
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2020": {
           "delta_auc": 0.0028023598820058337,
-          "boot_se": 0.005733439634711002,
+          "boot_se": 0.00570199207677262,
           "ci95": [
-            -0.00804462177765923,
-            0.014025310030521185
+            -0.008337006960038537,
+            0.013569753380465586
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2019": {
           "delta_auc": 0.01033963830725726,
-          "boot_se": 0.006559638920239759,
+          "boot_se": 0.006834286799472706,
           "ci95": [
-            -0.0026178370564021525,
-            0.022882532009763167
+            -0.0033895282177749757,
+            0.02342722977041284
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2018": {
           "delta_auc": 0.004666508685903903,
-          "boot_se": 0.006700981496889712,
+          "boot_se": 0.006730797136235429,
           "ci95": [
-            -0.008563285413338822,
-            0.017137489053419316
+            -0.00791697366578419,
+            0.01782649864383137
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -4152,50 +4236,50 @@
       "emb_traj_sage - sage_cites": {
         "all": {
           "delta_auc": 0.0024645912848434426,
-          "boot_se": 0.0030204768875433624,
+          "boot_se": 0.0030738361627545494,
           "ci95": [
-            -0.0036133801375274636,
-            0.008541577302732445
+            -0.0031344667888618337,
+            0.008825493157775434
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2021": {
           "delta_auc": -0.0011338010523679332,
-          "boot_se": 0.006753627546554597,
+          "boot_se": 0.006700633507695563,
           "ci95": [
-            -0.01446325553988111,
-            0.011855886493640595
+            -0.014388057826680975,
+            0.011495280591553652
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2020": {
           "delta_auc": -0.000914454277286092,
-          "boot_se": 0.005995382258451312,
+          "boot_se": 0.005987673109653513,
           "ci95": [
-            -0.012780299163570544,
-            0.01059181931458067
+            -0.011856450407847382,
+            0.010975262435918188
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2019": {
           "delta_auc": 1.2973197374255285e-05,
-          "boot_se": 0.006213962049774282,
+          "boot_se": 0.006377500678874761,
           "ci95": [
-            -0.011351955488639673,
-            0.012149100177628132
+            -0.012423821234788779,
+            0.012582170027892976
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2018": {
           "delta_auc": 0.009387703020470761,
-          "boot_se": 0.0062772798855917555,
+          "boot_se": 0.006465265211622736,
           "ci95": [
-            -0.0032065791188413376,
-            0.021668450618769135
+            -0.0032575403306693757,
+            0.021947795752045487
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -4204,50 +4288,50 @@
       "emb_both_sage - sage_cites": {
         "all": {
           "delta_auc": 0.0034326620686804254,
-          "boot_se": 0.004183002729086848,
+          "boot_se": 0.00405127936311144,
           "ci95": [
-            -0.00444298639098088,
-            0.011875469607359211
+            -0.0046104323901229845,
+            0.011354322583344878
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2021": {
           "delta_auc": -0.003254196943122234,
-          "boot_se": 0.008661552001652872,
+          "boot_se": 0.008984516292960609,
           "ci95": [
-            -0.021185728792706627,
-            0.013340321550768187
+            -0.020613404207400703,
+            0.01467497411293896
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2020": {
           "delta_auc": 0.007482792527040316,
-          "boot_se": 0.008487585519800828,
+          "boot_se": 0.008388096307677667,
           "ci95": [
-            -0.008746080882644728,
-            0.024044736568770358
+            -0.00873944361341385,
+            0.02380293829191617
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2019": {
           "delta_auc": 0.005487662489297107,
-          "boot_se": 0.00819082416636763,
+          "boot_se": 0.008404772348907585,
           "ci95": [
-            -0.010837947602401556,
-            0.020807041582068527
+            -0.010910459739859343,
+            0.02160074614275993
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2018": {
           "delta_auc": 0.005924278605151434,
-          "boot_se": 0.008607195348070213,
+          "boot_se": 0.00870638146037254,
           "ci95": [
-            -0.010708119483491324,
-            0.023194856719929272
+            -0.010803484905139221,
+            0.022973216837169717
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -4256,50 +4340,50 @@
       "emb_title_sage - sage_cites": {
         "all": {
           "delta_auc": 0.0064337784025571,
-          "boot_se": 0.0031199839404353266,
+          "boot_se": 0.0031033451130602313,
           "ci95": [
-            0.0005771593884454947,
-            0.012854733148264885
+            0.0002440737973210289,
+            0.012537035865713527
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2021": {
           "delta_auc": 0.0012590829366073697,
-          "boot_se": 0.006237341401872538,
+          "boot_se": 0.006392438874764417,
           "ci95": [
-            -0.010395976942053848,
-            0.013552816269127882
+            -0.011514640553986575,
+            0.013265869860168089
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2020": {
           "delta_auc": 0.012045231071779794,
-          "boot_se": 0.006208236483737774,
+          "boot_se": 0.006211839214025817,
           "ci95": [
-            8.820423334953422e-05,
-            0.023941240675384043
+            -0.00027823851955129645,
+            0.023671892369505836
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2019": {
           "delta_auc": 0.006966606989958768,
-          "boot_se": 0.006363071621157426,
+          "boot_se": 0.006463352414962377,
           "ci95": [
-            -0.005433296906810988,
-            0.019842048933806644
+            -0.0054821376308360455,
+            0.019955780172498237
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2018": {
           "delta_auc": 0.008567418290526652,
-          "boot_se": 0.006882925745538232,
+          "boot_se": 0.0068489313116704255,
           "ci95": [
-            -0.004926737135288364,
-            0.02184640706866439
+            -0.0044577706565673,
+            0.021989518230585075
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -4308,50 +4392,50 @@
       "gat_recency_alpha - gat_recency_control": {
         "all": {
           "delta_auc": -0.00020220630987033417,
-          "boot_se": 0.0005373219655344669,
+          "boot_se": 0.0005473497330575592,
           "ci95": [
-            -0.0012161956616420055,
-            0.0008947532894737014
+            -0.0012279983416440237,
+            0.0009518546155715252
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2021": {
           "delta_auc": -0.00035078927587073316,
-          "boot_se": 0.0006121472124944984,
+          "boot_se": 0.0006183641393761621,
           "ci95": [
-            -0.001543983049865455,
-            0.0008845427862810922
+            -0.0016019675094684522,
+            0.0008426969064598772
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2020": {
           "delta_auc": -0.0022320550639134407,
-          "boot_se": 0.001183810340717994,
+          "boot_se": 0.0012225510221842016,
           "ci95": [
-            -0.004647408456946281,
-            -8.20738250514547e-05
+            -0.004797568601272275,
+            3.0022874498421263e-05
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2019": {
           "delta_auc": 0.001764354842894611,
-          "boot_se": 0.0016325556012220805,
+          "boot_se": 0.001602094370870021,
           "ci95": [
-            -0.0011185357994046186,
-            0.005244534565090288
+            -0.0009985079505958616,
+            0.0052298064607798215
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2018": {
           "delta_auc": -0.0012759984688018866,
-          "boot_se": 0.0012672360063117358,
+          "boot_se": 0.0012582799052548695,
           "ci95": [
-            -0.003750088441041385,
-            0.001160646125334937
+            -0.0038775237111465578,
+            0.001090883854424848
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -4360,50 +4444,50 @@
       "gat_recency_t2v - gat_recency_control": {
         "all": {
           "delta_auc": -0.003965633971693583,
-          "boot_se": 0.003849506815090207,
+          "boot_se": 0.0036736188314556734,
           "ci95": [
-            -0.011583062602917204,
-            0.003709399591064058
+            -0.011387173710578754,
+            0.003058286731325969
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2021": {
           "delta_auc": -0.0050238035580055795,
-          "boot_se": 0.006858822609277029,
+          "boot_se": 0.007315958970353619,
           "ci95": [
-            -0.017827154484969295,
-            0.008921797900503702
+            -0.019902321219763784,
+            0.008589468193331926
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2020": {
           "delta_auc": -0.02026548672566364,
-          "boot_se": 0.007677764569270665,
+          "boot_se": 0.007588886684970167,
           "ci95": [
-            -0.03504376637813151,
-            -0.005599051045499333
+            -0.03558076847231717,
+            -0.006221300054824553
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2019": {
           "delta_auc": 0.0020627383825017054,
-          "boot_se": 0.009089902976206585,
+          "boot_se": 0.008525588804170835,
           "ci95": [
-            -0.016379882747303606,
-            0.02009402309641787
+            -0.014796756883191247,
+            0.01850828039302426
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2018": {
           "delta_auc": 0.0020598260996371742,
-          "boot_se": 0.008051575015121151,
+          "boot_se": 0.008119054117537522,
           "ci95": [
-            -0.014199839594099333,
-            0.017170758188344837
+            -0.014460593886793913,
+            0.01756360207148316
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -4412,50 +4496,50 @@
       "gat_recency_control - sage_cites": {
         "all": {
           "delta_auc": 0.00010401027440609667,
-          "boot_se": 0.0035795212488558873,
+          "boot_se": 0.003595945626220968,
           "ci95": [
-            -0.006918758359248711,
-            0.006831428535342169
+            -0.007028475832386102,
+            0.007282586193321879
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2021": {
           "delta_auc": -0.004209471310448576,
-          "boot_se": 0.007103959329141183,
+          "boot_se": 0.007180453817231871,
           "ci95": [
-            -0.017693694270876616,
-            0.009943058388463316
+            -0.0184302933889511,
+            0.00947444262934152
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2020": {
           "delta_auc": 0.019213372664700024,
-          "boot_se": 0.006593626758512436,
+          "boot_se": 0.006463119355551924,
           "ci95": [
-            0.006227812354820339,
-            0.0322316438659738
+            0.00600304615265834,
+            0.03119642754166545
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2019": {
           "delta_auc": -0.0009210970135699048,
-          "boot_se": 0.007694233421174483,
+          "boot_se": 0.007793736687818915,
           "ci95": [
-            -0.015542639465172843,
-            0.013689472839158725
+            -0.015667641832896033,
+            0.014252665234808086
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
         },
         "pub 2018": {
           "delta_auc": 0.0021874259465175516,
-          "boot_se": 0.007018331955119024,
+          "boot_se": 0.007001039545303947,
           "ci95": [
-            -0.011431404371285809,
-            0.015885259127733104
+            -0.010779628357753373,
+            0.016171532544671602
           ],
           "n_boot": 2000,
           "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -4469,6 +4553,7 @@
       "cohort": "track_a",
       "parent": "gnn",
       "metric": "auc",
+      "comparison_role": "primary",
       "mean_delta": 0.007396704271176557,
       "std_delta": null,
       "accepted": null,
@@ -4500,6 +4585,7 @@
       "cohort": "track_a",
       "parent": "baseline_stageBC",
       "metric": "auc",
+      "comparison_role": "primary",
       "mean_delta": 0.006699992125162368,
       "std_delta": null,
       "accepted": null,
@@ -4531,6 +4617,7 @@
       "cohort": "track_a",
       "parent": "gnn",
       "metric": "auc",
+      "comparison_role": "primary",
       "mean_delta": -0.006064794204160173,
       "std_delta": null,
       "accepted": null,
@@ -4566,6 +4653,7 @@
       "std_delta": 0.007571852662345806,
       "accepted": false,
       "outcome": "worse",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.6799030317329693,
@@ -4612,6 +4700,7 @@
       "std_delta": 0.03823971948478299,
       "accepted": false,
       "outcome": "no difference",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.6662338523821439,
@@ -4658,6 +4747,7 @@
       "std_delta": 0.012975981220243406,
       "accepted": false,
       "outcome": "no difference",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.7086288166294146,
@@ -4704,6 +4794,7 @@
       "std_delta": 0.011937597863013431,
       "accepted": false,
       "outcome": "worse",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.6673681967067288,
@@ -4742,6 +4833,53 @@
       "display_status": "Tested (worse)"
     },
     {
+      "stage": "sage_cites",
+      "cohort": "track_a",
+      "parent": "stage1_single_clean",
+      "metric": "auc",
+      "mean_delta": 0.013422853815714664,
+      "std_delta": 0.006500928745038963,
+      "accepted": true,
+      "outcome": "improved",
+      "comparison_role": "primary",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
+      "auc_age_1y": {
+        "mean": 0.7282680117534748,
+        "std": 0.0054120233575585
+      },
+      "auc_age_2y": {
+        "mean": 0.7217535301882647,
+        "std": 0.0053501682615247756
+      },
+      "auc_by_stratum": {
+        "all": {
+          "mean": 0.7285384164215122,
+          "std": 0.004936802839342102
+        },
+        "age_1y (pub 2024)": {
+          "mean": 0.7282680117534748,
+          "std": 0.0054120233575585
+        },
+        "age_2y (pub 2023)": {
+          "mean": 0.7217535301882647,
+          "std": 0.0053501682615247756
+        }
+      },
+      "bootstrap_all": {
+        "delta_auc": 0.008679072509867214,
+        "boot_se": 0.002718333153389519,
+        "ci95": [
+          0.0032463095231042047,
+          0.01396846309363194
+        ],
+        "n_boot": 2000,
+        "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+      },
+      "status": "ran",
+      "roadmap_id": 1,
+      "display_status": "Built"
+    },
+    {
       "stage": "stage2a_degree",
       "cohort": "track_a",
       "parent": "lag_lightgbm",
@@ -4750,6 +4888,7 @@
       "std_delta": 0.00277643753417811,
       "accepted": false,
       "outcome": "no difference",
+      "comparison_role": "exploratory",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.7131874208880543,
@@ -4775,10 +4914,10 @@
       },
       "bootstrap_all": {
         "delta_auc": -0.0030756858314995306,
-        "boot_se": 0.0015295018293606175,
+        "boot_se": 0.0014999423235870426,
         "ci95": [
-          -0.0061672291568300504,
-          -4.14710990014764e-05
+          -0.006025427273496262,
+          -0.00018014678042101295
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -4796,6 +4935,7 @@
       "std_delta": 0.011510497105091022,
       "accepted": false,
       "outcome": "no difference",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.6863314314969531,
@@ -4821,10 +4961,10 @@
       },
       "bootstrap_all": {
         "delta_auc": -0.006387070279290419,
-        "boot_se": 0.003585397789929756,
+        "boot_se": 0.003549579549439469,
         "ci95": [
-          -0.013205035511191043,
-          0.0005452016836973046
+          -0.013508468525551405,
+          0.0005291523282857702
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -4842,6 +4982,7 @@
       "std_delta": 0.009961967489092451,
       "accepted": false,
       "outcome": "no difference",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.7164713576340034,
@@ -4867,10 +5008,10 @@
       },
       "bootstrap_all": {
         "delta_auc": -0.014765180630421093,
-        "boot_se": 0.002140127402647381,
+        "boot_se": 0.0021625275208975773,
         "ci95": [
-          -0.01892012747404779,
-          -0.01057051865265241
+          -0.01889131617306009,
+          -0.010422300427092234
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -4888,6 +5029,7 @@
       "std_delta": 0.01864431101353531,
       "accepted": false,
       "outcome": "worse",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.6369052179953465,
@@ -4913,10 +5055,10 @@
       },
       "bootstrap_all": {
         "delta_auc": -0.05475804396355566,
-        "boot_se": 0.004022059143432711,
+        "boot_se": 0.004065585169213054,
         "ci95": [
-          -0.06272181365501124,
-          -0.047026506178325184
+          -0.06249215989642328,
+          -0.04684054845200688
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -4934,6 +5076,7 @@
       "std_delta": 0.01815007820158839,
       "accepted": false,
       "outcome": "worse",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.6369052179953465,
@@ -4959,10 +5102,10 @@
       },
       "bootstrap_all": {
         "delta_auc": -0.009292130393685483,
-        "boot_se": 0.0034375648040224803,
+        "boot_se": 0.003440152828569766,
         "ci95": [
-          -0.016205445192890907,
-          -0.00275277190969638
+          -0.015815103401585935,
+          -0.0021200352065069983
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -4980,6 +5123,7 @@
       "std_delta": 0.0030759986753490357,
       "accepted": false,
       "outcome": "no difference",
+      "comparison_role": "exploratory",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.712738352325927,
@@ -5005,10 +5149,10 @@
       },
       "bootstrap_all": {
         "delta_auc": -0.0006303937108669277,
-        "boot_se": 0.0021080262189265993,
+        "boot_se": 0.0021933069505845316,
         "ci95": [
-          -0.004629727108164167,
-          0.003462973361973008
+          -0.004840343268945316,
+          0.003723369263800363
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -5026,6 +5170,7 @@
       "std_delta": 0.004233830579346963,
       "accepted": false,
       "outcome": "no difference",
+      "comparison_role": "exploratory",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.7127091843445058,
@@ -5051,10 +5196,10 @@
       },
       "bootstrap_all": {
         "delta_auc": -0.0029491241264026913,
-        "boot_se": 0.001515946181610744,
+        "boot_se": 0.0015081976801555328,
         "ci95": [
-          -0.005883698796301845,
-          0.0002253016233737826
+          -0.005876248457144903,
+          1.2218017577854395e-05
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -5072,6 +5217,7 @@
       "std_delta": 0.003828295607160815,
       "accepted": false,
       "outcome": "no difference",
+      "comparison_role": "exploratory",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.717906305877062,
@@ -5097,10 +5243,10 @@
       },
       "bootstrap_all": {
         "delta_auc": -0.001895311736553107,
-        "boot_se": 0.002250195606577305,
+        "boot_se": 0.0022605819418804077,
         "ci95": [
-          -0.0063763501701538244,
-          0.0024963082732841397
+          -0.006529150894156741,
+          0.0022704848185697087
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -5118,6 +5264,7 @@
       "std_delta": 0.0033336089026637997,
       "accepted": true,
       "outcome": "improved",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.7257405718031521,
@@ -5143,10 +5290,10 @@
       },
       "bootstrap_all": {
         "delta_auc": 0.007686456606264436,
-        "boot_se": 0.002553987969811514,
+        "boot_se": 0.0025072123039719257,
         "ci95": [
-          0.0026792896742641515,
-          0.012711616846301382
+          0.002438954867728313,
+          0.012224761551480657
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -5164,6 +5311,7 @@
       "std_delta": 0.011814210042485847,
       "accepted": false,
       "outcome": "worse",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.6873872818820068,
@@ -5189,10 +5337,10 @@
       },
       "bootstrap_all": {
         "delta_auc": -0.006374297180914867,
-        "boot_se": 0.002553032623843862,
+        "boot_se": 0.0025643054719862992,
         "ci95": [
-          -0.011213374786745367,
-          -0.0011736633098492677
+          -0.011279108429044065,
+          -0.001571857944130284
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -5210,6 +5358,7 @@
       "std_delta": 0.00859425025814314,
       "accepted": false,
       "outcome": "no difference",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.7321218026652434,
@@ -5235,10 +5384,10 @@
       },
       "bootstrap_all": {
         "delta_auc": 0.015166777010985122,
-        "boot_se": 0.002021819872508005,
+        "boot_se": 0.0020500163546815268,
         "ci95": [
-          0.011249930841201846,
-          0.01927410011954222
+          0.011280850559608957,
+          0.019412999515202495
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -5256,6 +5405,7 @@
       "std_delta": 0.006972029644163843,
       "accepted": false,
       "outcome": "no difference",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.7222757954812918,
@@ -5281,10 +5431,10 @@
       },
       "bootstrap_all": {
         "delta_auc": 0.007799965602872216,
-        "boot_se": 0.0023537841737449154,
+        "boot_se": 0.0023039319001336477,
         "ci95": [
-          0.003492987384981486,
-          0.012427836007482918
+          0.0032593628418990882,
+          0.012394810118713177
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -5302,6 +5452,7 @@
       "std_delta": 0.011356706724548119,
       "accepted": false,
       "outcome": "worse",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.6950604748845164,
@@ -5327,10 +5478,10 @@
       },
       "bootstrap_all": {
         "delta_auc": -0.00966453293646985,
-        "boot_se": 0.002579500897085241,
+        "boot_se": 0.002631101628150225,
         "ci95": [
-          -0.014650425623462146,
-          -0.004800824594753797
+          -0.01479171751750447,
+          -0.0044605953892667
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -5348,6 +5499,7 @@
       "std_delta": 0.001520306062122036,
       "accepted": false,
       "outcome": "no difference",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.7111911226255917,
@@ -5373,16 +5525,16 @@
       },
       "bootstrap_all": {
         "delta_auc": 0.002789301527327148,
-        "boot_se": 0.00020479710617275795,
+        "boot_se": 0.0002026546560247764,
         "ci95": [
-          0.002381401068683733,
-          0.003190154577979615
+          0.002381888929017806,
+          0.0031831081798174288
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
       },
       "status": "ran",
-      "roadmap_id": 1,
+      "roadmap_id": 3,
       "display_status": "Tested (no difference)"
     },
     {
@@ -5394,6 +5546,7 @@
       "std_delta": 0.010611948547210951,
       "accepted": false,
       "outcome": "no difference",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.691679031561932,
@@ -5419,16 +5572,16 @@
       },
       "bootstrap_all": {
         "delta_auc": -0.014472784708804087,
-        "boot_se": 0.0015283553759404282,
+        "boot_se": 0.001509355591214668,
         "ci95": [
-          -0.017460761228970584,
-          -0.01149940027613132
+          -0.017313729510384762,
+          -0.011554562823494612
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
       },
       "status": "ran",
-      "roadmap_id": 1,
+      "roadmap_id": 3,
       "display_status": "Tested (no difference)"
     },
     {
@@ -5440,6 +5593,7 @@
       "std_delta": 0.013706266274685519,
       "accepted": false,
       "outcome": "no difference",
+      "comparison_role": "exploratory",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": {
         "mean": 0.7093473263288183,
@@ -5465,16 +5619,16 @@
       },
       "bootstrap_all": {
         "delta_auc": -0.012667329495150703,
-        "boot_se": 0.0030345061877373922,
+        "boot_se": 0.003197400664905406,
         "ci95": [
-          -0.018745479248786275,
-          -0.006833244284498762
+          -0.01909665803820098,
+          -0.006354669600496577
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
       },
       "status": "ran",
-      "roadmap_id": 1,
+      "roadmap_id": 3,
       "display_status": "Tested (no difference)"
     },
     {
@@ -5486,6 +5640,7 @@
       "std_delta": 0.003800400063067421,
       "accepted": true,
       "outcome": "improved",
+      "comparison_role": "exploratory",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
@@ -5526,6 +5681,55 @@
       "display_status": "Built"
     },
     {
+      "stage": "sage_cites",
+      "cohort": "track_a_mature",
+      "parent": "stage1_single_clean_mature",
+      "metric": "auc",
+      "mean_delta": 0.0006260643287396394,
+      "std_delta": 0.00557415389401236,
+      "accepted": false,
+      "outcome": "no difference",
+      "comparison_role": "primary",
+      "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
+      "auc_age_1y": null,
+      "auc_age_2y": null,
+      "auc_by_stratum": {
+        "all": {
+          "mean": 0.7763077515433574,
+          "std": 0.00430484299392817
+        },
+        "pub 2018": {
+          "mean": 0.7800433839479393,
+          "std": 0.0033185373598732665
+        },
+        "pub 2019": {
+          "mean": 0.8068731999688643,
+          "std": 0.005338187760727377
+        },
+        "pub 2020": {
+          "mean": 0.7657364798426746,
+          "std": 0.003940029604030968
+        },
+        "pub 2021": {
+          "mean": 0.74164745677775,
+          "std": 0.006412253739817546
+        }
+      },
+      "bootstrap_all": {
+        "delta_auc": 0.0006805889694843081,
+        "boot_se": 0.003494233499643009,
+        "ci95": [
+          -0.006056008885119845,
+          0.007610692940182731
+        ],
+        "n_boot": 2000,
+        "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
+      },
+      "status": "ran",
+      "roadmap_id": 1,
+      "display_status": "Tested (no difference)"
+    },
+    {
       "stage": "stage1_pooled",
       "cohort": "track_a_mature",
       "parent": "stage1_single_clean_mature",
@@ -5534,6 +5738,7 @@
       "std_delta": 0.006970036011107862,
       "accepted": false,
       "outcome": "worse",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
@@ -5561,10 +5766,10 @@
       },
       "bootstrap_all": {
         "delta_auc": -0.015977851625790462,
-        "boot_se": 0.00367632074260784,
+        "boot_se": 0.003533054520654133,
         "ci95": [
-          -0.022958525680592045,
-          -0.008942257911361414
+          -0.022950293516408926,
+          -0.00904280889495166
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -5582,6 +5787,7 @@
       "std_delta": 0.007904926850985317,
       "accepted": false,
       "outcome": "no difference",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
@@ -5609,10 +5815,10 @@
       },
       "bootstrap_all": {
         "delta_auc": -0.010755696016083505,
-        "boot_se": 0.0039873785781330265,
+        "boot_se": 0.004029703091333686,
         "ci95": [
-          -0.018459679877965887,
-          -0.003233397650156597
+          -0.018700211489878125,
+          -0.00293844293852195
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -5630,6 +5836,7 @@
       "std_delta": 0.0035837147455000033,
       "accepted": false,
       "outcome": "no difference",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
@@ -5657,10 +5864,10 @@
       },
       "bootstrap_all": {
         "delta_auc": 0.003943023042475069,
-        "boot_se": 0.003816864000602297,
+        "boot_se": 0.003665888163216259,
         "ci95": [
-          -0.0034755554886383598,
-          0.011313869091821383
+          -0.002881391028362104,
+          0.011154522147436336
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -5678,6 +5885,7 @@
       "std_delta": 0.003601966159510098,
       "accepted": false,
       "outcome": "worse",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
@@ -5705,10 +5913,10 @@
       },
       "bootstrap_all": {
         "delta_auc": -0.03387149498295783,
-        "boot_se": 0.0067442625845891505,
+        "boot_se": 0.0066817865750437595,
         "ci95": [
-          -0.046762880599675795,
-          -0.02038415246081742
+          -0.04668001220305422,
+          -0.020824050215335153
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -5726,6 +5934,7 @@
       "std_delta": 0.004995800915799496,
       "accepted": false,
       "outcome": "no difference",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
@@ -5753,10 +5962,10 @@
       },
       "bootstrap_all": {
         "delta_auc": 0.0016315400497699528,
-        "boot_se": 0.004365401212270839,
+        "boot_se": 0.004487331438615362,
         "ci95": [
-          -0.007181996230164206,
-          0.009854461945874669
+          -0.007430642339830993,
+          0.010244697413262817
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -5774,6 +5983,7 @@
       "std_delta": 0.006245433899491683,
       "accepted": false,
       "outcome": "no difference",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
@@ -5801,10 +6011,10 @@
       },
       "bootstrap_all": {
         "delta_auc": 0.003458826143919125,
-        "boot_se": 0.002858943264974757,
+        "boot_se": 0.0028236492496594204,
         "ci95": [
-          -0.0021048980199459056,
-          0.009153082957076132
+          -0.0017754884775786656,
+          0.00920594764308053
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -5822,6 +6032,7 @@
       "std_delta": 0.006528729638455971,
       "accepted": false,
       "outcome": "worse",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
@@ -5849,10 +6060,10 @@
       },
       "bootstrap_all": {
         "delta_auc": -0.021442267191412512,
-        "boot_se": 0.005363572310122738,
+        "boot_se": 0.005153691034939565,
         "ci95": [
-          -0.03208925864978947,
-          -0.011084150547125755
+          -0.0317501717615785,
+          -0.011305130750306135
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -5870,6 +6081,7 @@
       "std_delta": 0.009431045053083321,
       "accepted": false,
       "outcome": "no difference",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
@@ -5897,10 +6109,10 @@
       },
       "bootstrap_all": {
         "delta_auc": 0.013109816761029625,
-        "boot_se": 0.005280959031175638,
+        "boot_se": 0.005280499417989296,
         "ci95": [
-          0.003119834420415821,
-          0.023880502372120523
+          0.0028928081271804434,
+          0.023683588996928573
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -5918,6 +6130,7 @@
       "std_delta": 0.0010340836659725437,
       "accepted": false,
       "outcome": "no difference",
+      "comparison_role": "exploratory",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
@@ -5945,10 +6158,10 @@
       },
       "bootstrap_all": {
         "delta_auc": -0.001043332876807912,
-        "boot_se": 0.002973405313827405,
+        "boot_se": 0.003016976698165279,
         "ci95": [
-          -0.0069265146584907315,
-          0.00482287085054962
+          -0.006937241936039129,
+          0.004793243836521543
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -5966,6 +6179,7 @@
       "std_delta": 0.0027063560118666488,
       "accepted": false,
       "outcome": "no difference",
+      "comparison_role": "exploratory",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
@@ -5993,10 +6207,10 @@
       },
       "bootstrap_all": {
         "delta_auc": -0.0012552295849149742,
-        "boot_se": 0.0024355783647078094,
+        "boot_se": 0.0024177520492135976,
         "ci95": [
-          -0.006043203068473757,
-          0.0035108561762067633
+          -0.006151906035675639,
+          0.0035557533542938053
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -6014,6 +6228,7 @@
       "std_delta": 0.0005807358546402957,
       "accepted": true,
       "outcome": "improved",
+      "comparison_role": "exploratory",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
@@ -6041,10 +6256,10 @@
       },
       "bootstrap_all": {
         "delta_auc": 0.0009493360139128937,
-        "boot_se": 0.0030417855894034253,
+        "boot_se": 0.0030146938450412476,
         "ci95": [
-          -0.005141853902285531,
-          0.00701529976265238
+          -0.005098616771501502,
+          0.006579987623748548
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -6062,6 +6277,7 @@
       "std_delta": 0.0020983598251421197,
       "accepted": false,
       "outcome": "worse",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
@@ -6089,10 +6305,10 @@
       },
       "bootstrap_all": {
         "delta_auc": -0.004990555091851978,
-        "boot_se": 0.003769491186389102,
+        "boot_se": 0.00371135227049534,
         "ci95": [
-          -0.012604173838791834,
-          0.0019052978416409596
+          -0.012511574898557221,
+          0.0020255685958201113
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -6110,6 +6326,7 @@
       "std_delta": 0.0057154789726347865,
       "accepted": false,
       "outcome": "no difference",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
@@ -6137,10 +6354,10 @@
       },
       "bootstrap_all": {
         "delta_auc": 0.004339037317077521,
-        "boot_se": 0.002985908195272084,
+        "boot_se": 0.0030509915392559987,
         "ci95": [
-          -0.0015495398114464016,
-          0.01011313340556271
+          -0.001509677134403775,
+          0.010420765843224105
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -6158,6 +6375,7 @@
       "std_delta": 0.006899347781529927,
       "accepted": false,
       "outcome": "no difference",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
@@ -6185,10 +6403,10 @@
       },
       "bootstrap_all": {
         "delta_auc": 0.0024645912848434426,
-        "boot_se": 0.0030204768875433624,
+        "boot_se": 0.0030738361627545494,
         "ci95": [
-          -0.0036133801375274636,
-          0.008541577302732445
+          -0.0031344667888618337,
+          0.008825493157775434
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -6206,6 +6424,7 @@
       "std_delta": 0.005245792893402492,
       "accepted": false,
       "outcome": "no difference",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
@@ -6233,10 +6452,10 @@
       },
       "bootstrap_all": {
         "delta_auc": 0.0034326620686804254,
-        "boot_se": 0.004183002729086848,
+        "boot_se": 0.00405127936311144,
         "ci95": [
-          -0.00444298639098088,
-          0.011875469607359211
+          -0.0046104323901229845,
+          0.011354322583344878
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -6254,6 +6473,7 @@
       "std_delta": 0.005675530225544465,
       "accepted": true,
       "outcome": "improved",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
@@ -6281,10 +6501,10 @@
       },
       "bootstrap_all": {
         "delta_auc": 0.0064337784025571,
-        "boot_se": 0.0031199839404353266,
+        "boot_se": 0.0031033451130602313,
         "ci95": [
-          0.0005771593884454947,
-          0.012854733148264885
+          0.0002440737973210289,
+          0.012537035865713527
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
@@ -6302,6 +6522,7 @@
       "std_delta": 0.0017364904391699212,
       "accepted": false,
       "outcome": "no difference",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
@@ -6329,16 +6550,16 @@
       },
       "bootstrap_all": {
         "delta_auc": -0.00020220630987033417,
-        "boot_se": 0.0005373219655344669,
+        "boot_se": 0.0005473497330575592,
         "ci95": [
-          -0.0012161956616420055,
-          0.0008947532894737014
+          -0.0012279983416440237,
+          0.0009518546155715252
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
       },
       "status": "ran",
-      "roadmap_id": 1,
+      "roadmap_id": 3,
       "display_status": "Tested (no difference)"
     },
     {
@@ -6350,6 +6571,7 @@
       "std_delta": 0.011271410072950846,
       "accepted": false,
       "outcome": "no difference",
+      "comparison_role": "primary",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
@@ -6377,16 +6599,16 @@
       },
       "bootstrap_all": {
         "delta_auc": -0.003965633971693583,
-        "boot_se": 0.003849506815090207,
+        "boot_se": 0.0036736188314556734,
         "ci95": [
-          -0.011583062602917204,
-          0.003709399591064058
+          -0.011387173710578754,
+          0.003058286731325969
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
       },
       "status": "ran",
-      "roadmap_id": 1,
+      "roadmap_id": 3,
       "display_status": "Tested (no difference)"
     },
     {
@@ -6398,6 +6620,7 @@
       "std_delta": 0.010686617584710073,
       "accepted": false,
       "outcome": "no difference",
+      "comparison_role": "exploratory",
       "acceptance": "GROUND_RULES (o): improved / worse / no difference on primary metric",
       "auc_age_1y": null,
       "auc_age_2y": null,
@@ -6425,16 +6648,16 @@
       },
       "bootstrap_all": {
         "delta_auc": 0.00010401027440609667,
-        "boot_se": 0.0035795212488558873,
+        "boot_se": 0.003595945626220968,
         "ci95": [
-          -0.006918758359248711,
-          0.006831428535342169
+          -0.007028475832386102,
+          0.007282586193321879
         ],
         "n_boot": 2000,
         "note": "seed-0 or the single shipped run; resamples papers, not training seeds"
       },
       "status": "ran",
-      "roadmap_id": 1,
+      "roadmap_id": 3,
       "display_status": "Tested (no difference)"
     },
     {
@@ -6442,6 +6665,7 @@
       "cohort": "track_b",
       "parent": "lag_lightgbm_multi",
       "metric": "rmsle",
+      "comparison_role": "primary",
       "mean_delta": -0.03679226385539449,
       "std_delta": 0.009306840006176856,
       "accepted": false,
@@ -6457,6 +6681,7 @@
       "cohort": "track_b",
       "parent": "lag_lightgbm_multi",
       "metric": "rmsle",
+      "comparison_role": "primary",
       "mean_delta": -0.04541440507940566,
       "std_delta": 0.0068389472182814656,
       "accepted": false,
@@ -6468,6 +6693,14 @@
       "validity": "ok"
     }
   ],
+  "n_comparisons": 47,
+  "n_primary_comparisons": 37,
+  "n_exploratory_comparisons": 10,
+  "noise_floor": {
+    "auc": 0.01,
+    "source": "docs/results/cuda_ladder.md",
+    "note": "Same-device CUDA ladder (seeds 0\u20132): parent seed std \u2248 0.01 AUC; zero/noise-control mean shifts vs parent ~0.006, inside that floor."
+  },
   "descoped": [
     {
       "stage": "keyword clustering",
