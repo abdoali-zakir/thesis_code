@@ -310,18 +310,66 @@ def main() -> int:
          "reason": "Plan: starts only after a recorded Stage 3 AUC lift. Stage 3 AUC was not accepted (+0.0097 ± 0.0130 on Track A). A tabular MiniLM+KMeans probe did run separately."},
         {"stage": "recency attention", "status": "descoped", "roadmap_id": 3, "display_status": "Descoped",
          "reason": "Learned attention (GATv2/TransformerConv) on citation age. The plan runs it only after weighted-mean Stage 3 shows a paired AUC lift. That lift was not accepted. (Distinct from the paper-paper GATv2 baseline, which did run.)"},
-        {"stage": "five-horizon head", "status": "descoped", "roadmap_id": 4, "display_status": "Descoped",
-         "reason": "Stage 4 stretch: five outputs at origin 2019 for papers published 2018-2019. On the cut list, and 10-23 Nov is unused, so it is not carried into the report window."},
     ]
+    # Stage 4 Track B (RMSLE primary); separate cohort from Track A / mature AUC tables.
+    track_b = {}
+    s4_parent = ROOT / "docs" / "results" / "stage4_baselines_lag_lightgbm_metrics.json"
+    s4_gnn = STYLE / "stage4_gnn" / "metrics.json"
+    s4_pooled = STYLE / "stage4_gnn_pooled" / "metrics.json"
+    if s4_parent.is_file():
+        pm = json.loads(s4_parent.read_text(encoding="utf-8"))
+        track_b["lag_lightgbm_multi"] = {
+            "n_seeds": len(pm.get("seeds", [0, 1, 2, 3, 4])),
+            "summary": pm.get("summary"),
+            "role": "parent",
+        }
+    if s4_gnn.is_file():
+        gm = json.loads(s4_gnn.read_text(encoding="utf-8"))
+        track_b["stage4_gnn"] = {
+            "n_seeds": len(gm.get("seeds", [])),
+            "summary": gm.get("summary"),
+            "paired_vs_parent": gm.get("paired_vs_parent"),
+            "validity": gm.get("validity", "ok"),
+            "variant": gm.get("variant", "stacked"),
+        }
+    if s4_pooled.is_file():
+        pm2 = json.loads(s4_pooled.read_text(encoding="utf-8"))
+        track_b["stage4_gnn_pooled"] = {
+            "n_seeds": len(pm2.get("seeds", [])),
+            "summary": pm2.get("summary"),
+            "paired_vs_parent": pm2.get("paired_vs_parent"),
+            "validity": pm2.get("validity", "ok"),
+            "variant": "pooled",
+        }
+    if track_b:
+        rows.append({
+            "stage": "stage4_gnn",
+            "cohort": "track_b",
+            "parent": "lag_lightgbm_multi",
+            "metric": "rmsle",
+            "mean_delta": (track_b.get("stage4_gnn", {}).get("paired_vs_parent") or {}).get("overall", {}).get("mean_delta_parent_minus_child"),
+            "std_delta": (track_b.get("stage4_gnn", {}).get("paired_vs_parent") or {}).get("overall", {}).get("std_delta"),
+            "accepted": (track_b.get("stage4_gnn", {}).get("paired_vs_parent") or {}).get("overall", {}).get("accept"),
+            "acceptance": "mean(parent_rmsle - child_rmsle) exceeds std over five seeds (lower RMSLE better)",
+            "status": "ran",
+            "roadmap_id": 4,
+            "display_status": (
+                "Built" if (track_b.get("stage4_gnn", {}).get("paired_vs_parent") or {}).get("overall", {}).get("accept")
+                else "Tested (null)"
+            ),
+            "validity": track_b.get("stage4_gnn", {}).get("validity"),
+        })
+
     payload = {
         "primary_metric": "auc",
         "seeds": [0, 1, 2, 3, 4],
         "bootstrap": {"n": N_BOOT, "seed": BOOT_SEED, "what": "paper resample of seed-0 or single-run probabilities"},
         "models": {c: {k: {"n_seeds": v["n_seeds"], "strata": v["strata"]} for k, v in models.items()} for c, models in cohorts.items()},
+        "track_b": track_b,
         "bootstrap_comparisons": boot,
         "rows": rows,
         "descoped": descoped,
-        "note": "CDCHGN-style reimplementation on DBLP V18. Not a reproduction of the CDCHGN paper, and not scored on APS or AMiner.",
+        "note": "CDCHGN-style reimplementation on DBLP V18. Not a reproduction of the CDCHGN paper, and not scored on APS or AMiner. Stage 4 Track B uses primary metric RMSLE.",
     }
     text = json.dumps(payload, indent=2)
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
@@ -372,6 +420,57 @@ def main() -> int:
         lines.append(
             f"| {row['cohort']} | {row['stage']} | {row['parent']} | {row['mean_delta']:+.4f} ± {row['std_delta']:.4f} | {'yes' if row['accepted'] else 'no'} |"
         )
+    # Track B Stage 4 (RMSLE); separate from Track A / mature AUC tables.
+    if track_b:
+        lines += [
+            "",
+            "## Track B (Stage 4; eval pub 2018–2019 at origin 2019; Y1–Y5; primary RMSLE)",
+            "",
+            "Separate cohort from Track A. Parent = multi-output lag LightGBM. "
+            "GNN predicts log1p counts with MSE; checkpoints on the tuning slice.",
+            "",
+            "| model | seeds | overall RMSLE | overall MALE | paired vs parent (RMSLE) |",
+            "|---|---:|---|---|---|",
+        ]
+        if "lag_lightgbm_multi" in track_b:
+            s = track_b["lag_lightgbm_multi"]["summary"]["overall"]
+            lines.append(
+                f"| lag_lightgbm_multi | {track_b['lag_lightgbm_multi']['n_seeds']} | "
+                f"{s['rmsle']['mean']:.4f} ± {s['rmsle']['std']:.4f} | "
+                f"{s['male']['mean']:.4f} ± {s['male']['std']:.4f} | parent |"
+            )
+        for mid in ("stage4_gnn", "stage4_gnn_pooled"):
+            if mid not in track_b:
+                continue
+            rec = track_b[mid]
+            s = rec["summary"]["overall"]
+            pr = (rec.get("paired_vs_parent") or {}).get("overall") or {}
+            if "mean_delta_parent_minus_child" in pr:
+                pair = (
+                    f"{pr['mean_delta_parent_minus_child']:+.4f} ± {pr['std_delta']:.4f} "
+                    f"accept={pr['accept']}"
+                )
+            else:
+                pair = ""
+            lines.append(
+                f"| {mid} | {rec['n_seeds']} | "
+                f"{s['rmsle']['mean']:.4f} ± {s['rmsle']['std']:.4f} | "
+                f"{s['male']['mean']:.4f} ± {s['male']['std']:.4f} | {pair} |"
+            )
+        # Track A Y1 reference beside Track B
+        ta_ref = STYLE / "stage1_sage_cites" / "metrics.json"
+        if ta_ref.is_file():
+            ta = json.loads(ta_ref.read_text(encoding="utf-8"))
+            sa = ta["summary"]["all"]
+            lines += [
+                "",
+                "Track A Y1 (existing `sage_cites`, separate cohort — origin 2024 / label 2025): "
+                f"AUC {sa['auc']['mean']:.4f} ± {sa['auc']['std']:.4f}, "
+                f"RMSLE {sa['rmsle']['mean']:.4f} ± {sa['rmsle']['std']:.4f}, "
+                f"MALE {sa['male']['mean']:.4f} ± {sa['male']['std']:.4f}.",
+            ]
+        lines += ["", "Details: `docs/results/stage4_baselines.md`, `docs/results/stage4_gnn.md`."]
+
     lines += ["", "## Descoped", ""]
     for d in descoped:
         lines += [f"- **{d['stage']}.** {d['reason']}", ""]

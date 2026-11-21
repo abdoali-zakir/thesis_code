@@ -171,12 +171,25 @@ Not a CDCHGN reproduction. Thesis B models are one shipped run (no ±). Every ot
 | track_a_mature | emb_traj_sage | stage1_sage_cites_mature | +0.0035 ± 0.0069 | no |
 | track_a_mature | emb_both_sage | stage1_sage_cites_mature | +0.0005 ± 0.0052 | no |
 | track_a_mature | emb_title_sage | stage1_sage_cites_mature | +0.0061 ± 0.0057 | yes |
+| track_b | stage4_gnn | lag_lightgbm_multi | -0.0369 ± 0.0093 | no |
+
+## Track B (Stage 4; eval pub 2018–2019 at origin 2019; Y1–Y5; primary RMSLE)
+
+Separate cohort from Track A. Parent = multi-output lag LightGBM. GNN predicts log1p counts with MSE; checkpoints on the tuning slice.
+
+| model | seeds | overall RMSLE | overall MALE | paired vs parent (RMSLE) |
+|---|---:|---|---|---|
+| lag_lightgbm_multi | 5 | 0.7417 ± 0.0003 | 0.5983 ± 0.0004 | parent |
+| stage4_gnn | 5 | 0.7786 ± 0.0091 | 0.6262 ± 0.0066 | -0.0369 ± 0.0093 accept=False |
+| stage4_gnn_pooled | 5 | 0.7872 ± 0.0066 | 0.6323 ± 0.0049 | -0.0455 ± 0.0068 accept=False |
+
+Track A Y1 (existing `sage_cites`, separate cohort — origin 2024 / label 2025): AUC 0.7285 ± 0.0049, RMSLE 0.5313 ± 0.0062, MALE 0.3304 ± 0.0065.
+
+Details: `docs/results/stage4_baselines.md`, `docs/results/stage4_gnn.md`.
 
 ## Descoped
 
 - **keyword clustering.** Plan: starts only after a recorded Stage 3 AUC lift. Stage 3 AUC was not accepted (+0.0097 ± 0.0130 on Track A). A tabular MiniLM+KMeans probe did run separately.
 
 - **recency attention.** Learned attention (GATv2/TransformerConv) on citation age. The plan runs it only after weighted-mean Stage 3 shows a paired AUC lift. That lift was not accepted. (Distinct from the paper-paper GATv2 baseline, which did run.)
-
-- **five-horizon head.** Stage 4 stretch: five outputs at origin 2019 for papers published 2018-2019. On the cut list, and 10-23 Nov is unused, so it is not carried into the report window.
 

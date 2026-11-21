@@ -477,9 +477,14 @@ def main() -> int:
         )
     device = torch.device(dev_name)
     seeds = args.seeds if args.seeds is not None else [int(s) for s in tcfg["seeds"]]
-    out_dir = cfg["output"]["dir"] if args.variant == "stacked" else cfg["output"]["dir"].parent / "stage4_gnn_pooled"
-    out_dir = Path(out_dir)
+    if args.variant == "stacked":
+        out_dir = Path(cfg["output"]["dir"])
+        results_md = Path(cfg["output"]["results_md"])
+    else:
+        out_dir = Path(cfg["output"]["dir"]).parent / "stage4_gnn_pooled"
+        results_md = ROOT / "docs" / "results" / "stage4_gnn_pooled.md"
     out_dir.mkdir(parents=True, exist_ok=True)
+    cfg["output"]["results_md"] = results_md
 
     print(
         f"stage4_gnn variant={args.variant} device={device} torch={torch.__version__} "

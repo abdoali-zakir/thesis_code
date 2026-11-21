@@ -198,3 +198,12 @@ Nothing above this section is rewritten. GROUND_RULES (l)(m)(n) added: record de
 - **Same-device CUDA ladder** (Track A, seeds 0–2, all on cuda / 2.11.0+cu128): parent `single_clean` mean3 0.7142; zeros 0.7205 (Δ +0.0063); noise 0.7199 (Δ +0.0057); delta 0.7170 (Δ +0.0028); author 0.7219 (Δ +0.0077). Noise floor ≈ parent seed std **0.01 AUC**; zero/noise shifts ~0.006 inside that floor. Replaces the mixed-device ladder. Details: `docs/results/cuda_ladder.md`.
 - **GAT CUDA replace** (five seeds, both cohorts): Track A 0.6436 ± 0.0211; seeds 0.6741, 0.6196, 0.6284, 0.6497, 0.6461; vs sage_cites −0.0850 ± 0.0186 (null); vs gcn −0.0412 ± 0.0182 (null). Mature 0.7479 ± 0.0052; seeds 0.7541, 0.7495, 0.7507, 0.7443, 0.7411; vs sage_cites_mature −0.0284 ± 0.0065 (null); vs gcn_mature +0.0038 ± 0.0094 (null). Parents kept. Details: `docs/results/gat.md`.
 
+## Amendments (Stage 4 Track B, 21 Nov 2026)
+
+Nothing above this section is rewritten. Ground rules: `docs/GROUND_RULES.md`. CUDA outside the Cursor sandbox (`venv-cuda`, torch 2.11.0+cu128, RTX 2050). Neo4j not required. Leakage: `tests/test_stage4_leakage.py` + `tests/test_stage4_gnn_leakage.py` (14 passed). Tune seed 20241 (sha `ee414d84f5e2adc1`), matching the Stage 4 baselines.
+
+- **Baselines (no GNN):** persistence / mean-by-age / multi-output lag LightGBM on origins 2015–2019, Yk = cites in T+k (fully observed; T+5 ≤ 2024). Eval pub ∈ {2018,2019} at origin 2019. Lag LightGBM overall RMSLE **0.7417 ± 0.0003**, MALE 0.5983 ± 0.0004. Details: `docs/results/stage4_baselines.md`.
+- **Five-horizon sage_cites GNN (stacked):** paper–paper cites, hidden 64, MSE on log1p(Y1..Y5), tune-slice checkpoint, five seeds, CUDA. Overall RMSLE **0.7786 ± 0.0091**, MALE 0.6262 ± 0.0066. Paired vs lag LightGBM (RMSLE, lower better): overall Δ −0.0369 ± 0.0093, **accept=False (null)**; keep the LightGBM parent. |Δ| < 0.2 → no sanity ladder. Seed-0 ~15 s; five-seed ~62 s; peak ~196 MiB. Validity **ok**. Details: `docs/results/stage4_gnn.md`.
+- **Pooled stretch (T-4…T mean-pool):** overall RMSLE 0.7872 ± 0.0066; paired Δ −0.0455 ± 0.0068 (null). No OOM (peak ~467 MiB). Details: `docs/results/stage4_gnn_pooled.md`.
+- Track A Y1 reported beside Track B from existing `sage_cites` (AUC 0.7285 ± 0.0049, RMSLE 0.5313 ± 0.0062) as a separate cohort. Five-horizon head removed from the descoped list (ran). Headline/ablation regenerated.
+
