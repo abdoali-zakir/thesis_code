@@ -6,23 +6,23 @@ No training. No model/config/seed edits. Tag `thesis-c-freeze` points at this co
 
 | item | value |
 |---|---|
-| HEAD (pre-report) | `8a2b61b` |
-| branch | `thesis-c-final-train` (up to date with origin before report commit) |
+| HEAD / `thesis-c-freeze` | `2ce3b33` |
+| branch | `thesis-c-final-train` (= origin) |
 | remote | `https://github.com/abdoali-zakir/thesis_code.git` |
-| visibility | **PRIVATE** (`gh repo view`) |
-| uncommitted at freeze start | only untracked `logs/` (not committed) |
+| visibility | **PRIVATE** (`gh repo view --json visibility`) |
+| uncommitted | only untracked `logs/` (not committed) |
 
-Tags on GitHub after push (from `git ls-remote --tags origin`):
+Exact `git ls-remote --tags origin` (re-checked 22 Nov 2026):
 
 ```
-b812e446…  refs/tags/thesis-b-final
-0a06e821…  refs/tags/thesis-b-final^{}
-36078daa…  refs/tags/thesis-c-demo
-d67df303…  refs/tags/thesis-c-demo-final
-3e328cfe…  refs/tags/thesis-c-final
-2036fa56…  refs/tags/thesis-c-final-train
-8a2b61bb…  refs/tags/thesis-c-final2
-8a2b61bb…  refs/tags/thesis-c-freeze   (moved to freeze-report commit if appended)
+b812e446ddd6af13576ceb813efff410fbf1240e	refs/tags/thesis-b-final
+0a06e8218662cb09bcb5c66d15d0849b6a3f4af8	refs/tags/thesis-b-final^{}
+36078daa588cf5fb7bb8e53bb15942b6868000a5	refs/tags/thesis-c-demo
+d67df303a183b6ab245fd5919c83f458bce086c0	refs/tags/thesis-c-demo-final
+3e328cfe635b249e2ace1e678f0dac8c2cebad1d	refs/tags/thesis-c-final
+2036fa5636a12518dfd19bb9e91d3d23e83ba4a0	refs/tags/thesis-c-final-train
+8a2b61bbf1c5b42f07b92a6f96835fcf3ccafa17	refs/tags/thesis-c-final2
+2ce3b33b31076a1ae989859369908f0273b9e89d	refs/tags/thesis-c-freeze
 ```
 
 ## Step 2 — Ledger vs sources
