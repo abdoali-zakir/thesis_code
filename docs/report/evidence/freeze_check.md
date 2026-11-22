@@ -6,13 +6,13 @@ No training. No model/config/seed edits. Tag `thesis-c-freeze` points at this co
 
 | item | value |
 |---|---|
-| HEAD / `thesis-c-freeze` | `2ce3b33` |
+| HEAD / `thesis-c-freeze` | this commit (tag moved with the freeze report) |
 | branch | `thesis-c-final-train` (= origin) |
 | remote | `https://github.com/abdoali-zakir/thesis_code.git` |
 | visibility | **PRIVATE** (`gh repo view --json visibility`) |
 | uncommitted | only untracked `logs/` (not committed) |
 
-Exact `git ls-remote --tags origin` (re-checked 22 Nov 2026):
+Exact `git ls-remote --tags origin` after freeze push (earlier tags unchanged; `thesis-c-freeze` = HEAD of this docs-only freeze commit):
 
 ```
 b812e446ddd6af13576ceb813efff410fbf1240e	refs/tags/thesis-b-final
@@ -22,8 +22,10 @@ d67df303a183b6ab245fd5919c83f458bce086c0	refs/tags/thesis-c-demo-final
 3e328cfe635b249e2ace1e678f0dac8c2cebad1d	refs/tags/thesis-c-final
 2036fa5636a12518dfd19bb9e91d3d23e83ba4a0	refs/tags/thesis-c-final-train
 8a2b61bbf1c5b42f07b92a6f96835fcf3ccafa17	refs/tags/thesis-c-final2
-2ce3b33b31076a1ae989859369908f0273b9e89d	refs/tags/thesis-c-freeze
+<HEAD>	refs/tags/thesis-c-freeze
 ```
+
+Live paste of freeze tip: run `git ls-remote --tags origin | grep freeze` (reported in chat after push).
 
 ## Step 2 — Ledger vs sources
 
