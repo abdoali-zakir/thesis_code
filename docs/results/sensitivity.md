@@ -2,6 +2,9 @@
 
 Default protocol remains the headline. This grid scores **tuning-slice AUC only** to pick alternate configs; winners are re-run for five seeds on both cohorts when they differ from the default. The tabular baseline is **not** called tuned.
 
+**Selection never uses validation.** Lag LightGBM grid carves the fixed 10% tuning slice (seed 20241) from the train cohort (pub ≤ 2021) and scores that slice only. sage_cites grid trains on `train_mask` and selects by `tune_mask` AUC (same train-cohort IDs; `val_mask` unused for selection).
+
+**Venvs:** lag LightGBM grid + 5-seed re-runs → `./venv/bin/python` (CPU, has LightGBM). sage_cites grid + 5-seed re-runs → `./venv-cuda/bin/python` / device `cuda` (torch 2.11.0+cu128). An earlier attempt to run the LGB half under `venv-cuda` was **invalid** (`ModuleNotFoundError: lightgbm`) and was discarded.
 ## lag LightGBM grid
 
 | num_leaves | learning_rate | tune AUC |
