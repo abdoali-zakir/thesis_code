@@ -241,3 +241,15 @@ Nothing above this section is rewritten. Audit against GROUND_RULES; fix only ga
 - **Audit gap fixed — origin-2023 paired:** Same cohorts for every model (pub-2023; tabular all-existing / GNN Track A val at T=2023). Five-seed paired Δ: sage_cites vs single_clean **no difference** on both cohorts; every GNN vs lag LightGBM **worse** on both cohorts. Details: `docs/results/origin2023_robustness.md`, `models/cdchgn_style/origin2023/paired_deltas.json`.
 - **Primary comparisons (37):** among five-seed (o) outcomes: **3 improved**, **12 worse**, **19 no difference**; **3** Thesis B single-run bootstrap rows have no five-seed (o) label. Improved: Track A `sage_cites` vs `single_clean` (+0.0134 ± 0.0065); Track A `tabemb_title_abs` vs `lag_lightgbm` (+0.0061 ± 0.0033); mature `emb_title_sage` vs `sage_cites` (+0.0061 ± 0.0057).
 
+## Amendments (evidence pack + age strata, 22 Nov 2026)
+
+Nothing above this section is rewritten. Tag `thesis-c-final2` (does not move `thesis-c-final` or `thesis-c-final-train`).
+
+- **Stage 4 (from saved metrics):** Per-horizon Y1–Y5 + overall RMSLE/MALE for persistence, mean-by-age, lag_lightgbm_multi, stage4_gnn, stage4_gnn_pooled; paired vs lag per horizon; beats-persistence; prediction-scale sanity. Details: `docs/results/stage4_gnn.md`.
+- **GAT device:** `stage1_gat` and `stage1_gat_mature` already **cuda** / `2.11.0+cu128` — no CPU re-run. Runtime: `models/cdchgn_style/stage1_gat/runtime.json`, `stage1_gat_mature/runtime.json`.
+- **Sensitivity:** Full tune-slice grids + both-cohort selected vs defaults in `docs/results/sensitivity.md` / `sensitivity_status.json` (selection never uses val).
+- **Age strata (exploratory):** five-seed + bootstrap CIs for sage_cites vs lag, tabemb_title_abs vs lag, emb_traj_sage vs sage_cites on age 1 and age 2 — `docs/results/age_strata_exploratory.md`.
+- **UI:** LightGBM labels confirmed; `frontend` `npm run build` succeeded.
+- **Claims ledger:** `docs/report/evidence/claims_ledger.md` (includes GCN/GAT lack SAGE-style root weight, verified in `scripts/temporal/models.py`).
+- Headline / ablation regenerated for tag `thesis-c-final2`.
+
