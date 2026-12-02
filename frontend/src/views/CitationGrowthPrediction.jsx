@@ -105,7 +105,7 @@ export default function CitationGrowthPrediction() {
                     }}
                 >
                     {model === "rf"
-                        ? "MODEL · RF"
+                        ? "MODEL · LIGHTGBM"
                         : model === "gnn"
                           ? "MODEL · GNN"
                           : "CDCHGN-STYLE"}

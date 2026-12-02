@@ -119,7 +119,8 @@ def thesis_b_model_ids() -> dict[str, dict[str, Any]]:
     return {
         "baseline_stageBC": {
             "id": "baseline_stageBC",
-            "label": "Random Forest / LightGBM (two-stage)",
+            "label": "LightGBM (two-stage, Thesis B)",
+            "short_label": "LightGBM (Thesis B)",
             "path": BASELINE_PRED_PATH,
             "pred_col": "predicted_growth_stageC",
             "will_gain_col": "predicted_will_gain_stageB",
