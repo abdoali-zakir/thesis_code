@@ -12,6 +12,7 @@ import { SkeletonKPIGrid } from "@/components/common/LoadingSkeleton";
 import { EmptyState } from "@/components/common/EmptyState";
 import { api, MODEL_API_IDS } from "@/lib/api";
 import ablation from "@/ablationData.json";
+import keywordProbe from "@/keywordProbe.json";
 import { adaptMetrics, adaptPredictionPoints } from "@/lib/adapters";
 import { useApi } from "@/hooks/useApi";
 
@@ -54,7 +55,7 @@ export default function CitationGrowthPrediction() {
     const isExtra = model !== "rf" && model !== "gnn";
     const trackA = useMemo(() => {
         const id = MODEL_API_IDS[model] || model;
-        const rec = ablation.models?.track_a?.[id];
+        const rec = ablation.models?.track_a?.[id] || keywordProbe.track_a?.[id];
         if (!rec?.strata?.all) return null;
         return {
             nSeeds: rec.n_seeds,

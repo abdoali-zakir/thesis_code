@@ -66,6 +66,7 @@ export const MetricCards = ({ metrics, modelLabel, detail, trackA }) => {
                 <MetricCard
                     label="Classifier AUC"
                     value={fmtMeanStd(trackA?.auc, nSeeds)}
+                    unit={nSeeds > 1 ? `(${nSeeds} seeds)` : nSeeds === 1 ? "(1 run)" : undefined}
                     sub={seedLine}
                     icon={Crosshair}
                     testId={PREDICTION.metricAuc}
@@ -73,6 +74,7 @@ export const MetricCards = ({ metrics, modelLabel, detail, trackA }) => {
                 <MetricCard
                     label="RMSLE"
                     value={fmtMeanStd(trackA?.rmsle, nSeeds)}
+                    unit={nSeeds > 1 ? `(${nSeeds} seeds)` : nSeeds === 1 ? "(1 run)" : undefined}
                     sub={seedLine}
                     icon={Target}
                     testId={PREDICTION.metricMae}
