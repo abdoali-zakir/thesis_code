@@ -72,12 +72,36 @@ EXTRA_TRACK_A_CSVS = {
     "stage1_single_clean": (OUT_DIR / "stage1_single_clean" / "predictions.csv", "predicted_growth"),
     "stage1_pooled": (OUT_DIR / "stage1_pooled" / "predictions.csv", "predicted_growth"),
     "stage1_concat": (OUT_DIR / "stage1_concat" / "predictions.csv", "predicted_growth"),
+    # Paper–paper / hetero Track A (five-seed); all-seeds sibling preferred by all_seeds_path().
+    "sage_cites": (OUT_DIR / "stage1_sage_cites" / "predictions.csv", "predicted_growth"),
+    "sage_cites_h128": (OUT_DIR / "stage1_sage_sens_h128_lr0p001_d0p0" / "predictions.csv", "predicted_growth"),
+    "gcn": (OUT_DIR / "stage1_gcn" / "predictions.csv", "predicted_growth"),
+    "gat": (OUT_DIR / "stage1_gat" / "predictions.csv", "predicted_growth"),
+    "gat_recency_control": (OUT_DIR / "stage1_gat_recency_control" / "predictions.csv", "predicted_growth"),
+    "gat_recency_alpha": (OUT_DIR / "stage1_gat_recency_alpha" / "predictions.csv", "predicted_growth"),
+    "gat_recency_t2v": (OUT_DIR / "stage1_gat_recency_t2v" / "predictions.csv", "predicted_growth"),
+    "stage2a_single": (OUT_DIR / "stage1_stage2a_single" / "predictions.csv", "predicted_growth"),
+    "stage2a_sage_cites": (OUT_DIR / "stage1_stage2a_sage_cites" / "predictions.csv", "predicted_growth"),
+    "tabemb_title_abs": (OUT_DIR / "tabemb_title_abs_predictions.csv", "predicted_growth"),
+    "tabemb_keyword": (OUT_DIR / "tabemb_keyword_predictions.csv", "predicted_growth"),
+    "tabemb_trajectory": (OUT_DIR / "tabemb_trajectory_predictions.csv", "predicted_growth"),
+    "tabemb_both": (OUT_DIR / "tabemb_both_predictions.csv", "predicted_growth"),
+    "emb_kw_sage": (OUT_DIR / "stage1_emb_kw_sage" / "predictions.csv", "predicted_growth"),
+    "emb_traj_sage": (OUT_DIR / "stage1_emb_traj_sage" / "predictions.csv", "predicted_growth"),
+    "emb_both_sage": (OUT_DIR / "stage1_emb_both_sage" / "predictions.csv", "predicted_growth"),
+    "emb_title_sage": (OUT_DIR / "stage1_emb_title_sage" / "predictions.csv", "predicted_growth"),
+    "keyword_k20": (OUT_DIR / "keyword_k20_predictions.csv", "predicted_growth"),
+    "keyword_k50": (OUT_DIR / "keyword_k50_predictions.csv", "predicted_growth"),
 }
 # Stage 3 decay run chosen on the tuning slice (models/cdchgn_style/stage3_alpha.json).
 _alpha_path = OUT_DIR / "stage3_alpha.json"
 if _alpha_path.is_file():
     _alpha = json.loads(_alpha_path.read_text(encoding="utf-8"))["chosen_alpha"]
     EXTRA_TRACK_A_CSVS["stage1_decay"] = (OUT_DIR / f"stage1_decay_alpha{_alpha}" / "predictions.csv", "predicted_growth")
+# Light-grid lag LightGBM (sensitivity): no predictions_all_seeds.csv on disk — skipped at job build.
+SKIPPED_NO_ALL_SEEDS = [
+    "lag_lightgbm_leaves15_lr0p05 (metrics only under models/cdchgn_style/sensitivity/; no predictions CSV)",
+]
 
 
 def all_seeds_path(path: Path) -> Path:
@@ -345,7 +369,11 @@ def main() -> int:
         print(f"ERROR: timeline not found: {args.timeline}", file=sys.stderr)
         return 1
 
-    jobs: list[tuple[str, Path, str]] = [(n, all_seeds_path(Path(p)), c) for n, (p, c) in {**THESIS_B_CSVS, **EXTRA_TRACK_A_CSVS}.items() if Path(p).is_file()]
+    registered = {**THESIS_B_CSVS, **EXTRA_TRACK_A_CSVS}
+    missing = [n for n, (p, _) in registered.items() if not Path(p).is_file()]
+    jobs: list[tuple[str, Path, str]] = [
+        (n, all_seeds_path(Path(p)), c) for n, (p, c) in registered.items() if Path(p).is_file()
+    ]
     if args.csv:
         cols = args.pred_col or []
         names = args.name or []
@@ -359,6 +387,12 @@ def main() -> int:
         return 1
 
     print(f"Timeline: {args.timeline}")
+    if missing:
+        print("SKIPPED (registered path missing on disk):")
+        for n in missing:
+            print(f"  - {n}: {registered[n][0]}")
+    for note in SKIPPED_NO_ALL_SEEDS:
+        print(f"SKIPPED (no predictions CSV): {note}")
     timeline = load_timeline(args.timeline)
 
     all_tables, all_diags, all_slices, md = [], [], [], []
@@ -371,6 +405,12 @@ def main() -> int:
               "tercile is for age-2 papers only, on cites_2024 minus cites_2023, with edges reported per table.\n")
     md.append("Where a CSV has one row per seed, MAE and RMSLE are the mean ± std across seeds (n is the paper count "
               "of one seed). A single shipped run (Thesis B, or a model with only seed 0 saved) has no ±.\n")
+    if SKIPPED_NO_ALL_SEEDS or missing:
+        md.append("\n**Skipped (no usable predictions on disk):**\n")
+        for note in SKIPPED_NO_ALL_SEEDS:
+            md.append(f"- {note}\n")
+        for n in missing:
+            md.append(f"- `{n}` — missing `{registered[n][0]}`\n")
 
     for model, csv_path, pred_col in jobs:
         print(f"\n=== {model}  ({csv_path.name}, {pred_col}) ===")
