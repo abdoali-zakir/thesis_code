@@ -44,10 +44,12 @@ FULL_YEARS = [2020, 2021, 2022, 2023, 2024]
 @pytest.fixture(scope="module")
 def cfg():
     if not CFG_PATH.is_file():
-        pytest.skip("stage1.yaml missing")
+        pytest.skip(f"config missing: {CFG_PATH.relative_to(ROOT)}")
     c = snap.load_config(CFG_PATH)
-    if not (c["data"]["subset"].is_file() and c["data"]["timeline"].is_file()):
-        pytest.skip("raw data missing")
+    missing = [p for p in (c["data"]["subset"], c["data"]["timeline"]) if not p.is_file()]
+    if missing:
+        names = ", ".join(str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else str(p) for p in missing)
+        pytest.skip(f"private data not present: {names} (DBLP V18 subset, not in the repo)")
     return c
 
 
@@ -79,7 +81,9 @@ def debug_snapshots(debug_cfg, raw):
 def _full(cfg, T):
     d = snap.snapshot_dir(cfg, T)
     if not (d / "graph.pt").is_file():
-        pytest.skip(f"full snapshot {T} not built (run scripts/07_build_snapshots.py)")
+        gp = d / "graph.pt"
+        shown = gp.relative_to(ROOT) if gp.is_relative_to(ROOT) else gp
+        pytest.skip(f"snapshot not built: {shown} (run scripts/07_build_snapshots.py)")
     return snap.load_snapshot(cfg, T)
 
 
