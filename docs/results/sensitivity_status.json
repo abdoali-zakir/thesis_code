@@ -173,7 +173,7 @@
     "sage": {
       "sage_sens_h128_lr0p001_d0p0": {
         "returncode": 0,
-        "metrics": "/home/abdoali/thesis_code/models/cdchgn_style/stage1_sage_sens_h128_lr0p001_d0p0/metrics.json",
+        "metrics": "models/cdchgn_style/stage1_sage_sens_h128_lr0p001_d0p0/metrics.json",
         "auc": {
           "mean": 0.7356535024699994,
           "std": 0.00815351408317781
@@ -181,7 +181,7 @@
       },
       "sage_sens_h128_lr0p001_d0p0_mature": {
         "returncode": 0,
-        "metrics": "/home/abdoali/thesis_code/models/cdchgn_style/stage1_sage_sens_h128_lr0p001_d0p0_mature/metrics.json",
+        "metrics": "models/cdchgn_style/stage1_sage_sens_h128_lr0p001_d0p0_mature/metrics.json",
         "auc": {
           "mean": 0.783342528444549,
           "std": 0.0013052826059857816

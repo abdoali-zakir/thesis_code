@@ -159,7 +159,7 @@ def rerun_sage(hidden, lr, dropout, device, python, tag: str) -> dict:
         with log.open("w") as f:
             rc = subprocess.run(cmd, cwd=str(ROOT), stdout=f, stderr=subprocess.STDOUT).returncode
         mp = ROOT / "models" / "cdchgn_style" / f"stage1_{v}" / "metrics.json"
-        results[v] = {"returncode": rc, "metrics": str(mp) if mp.is_file() else None}
+        results[v] = {"returncode": rc, "metrics": str(mp.relative_to(ROOT)) if mp.is_file() else None}
         if mp.is_file():
             m = json.loads(mp.read_text())
             results[v]["auc"] = m["summary"]["all"]["auc"]
