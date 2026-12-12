@@ -41,7 +41,7 @@ async def lifespan(app: FastAPI):
     neo4j_client.close_driver()
 
 
-app = FastAPI(title="Emergent Thesis API", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="DBLP Citation Prediction API", version="0.1.0", lifespan=lifespan)
 
 _origins = allowed_origins()
 if _origins == ["*"]:
