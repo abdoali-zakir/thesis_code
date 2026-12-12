@@ -145,6 +145,39 @@ def auc_stat(cohort: str, model: str, stratum: str = "all", metric: str = "auc")
     return float(s["mean"]), float(s.get("std") or 0.0), int(m.get("n_seeds", 1))
 
 
+SHORT = {
+    "lag_lightgbm": "lag LGB", "tabemb_title_abs": "LGB+title/abs", "tabemb_keyword": "LGB+kw",
+    "tabemb_trajectory": "LGB+traj", "tabemb_both": "LGB+kw+traj", "stage2a_degree": "LGB+Δdeg",
+    "baseline_stageBC": "ThB LGB", "gnn": "ThB SAGE", "stage1_single_clean": "single_clean",
+    "stage1_pooled": "pooled", "stage1_concat": "concat", "stage3_recency": "decay α", "gcn": "GCN",
+    "gat": "GAT", "sage_cites": "sage_cites", "stage2a_single": "Δcent hetero", "stage2a_sage_cites": "Δcent sage",
+    "emb_kw_sage": "sage+kw", "emb_traj_sage": "sage+traj", "emb_both_sage": "sage+kw+traj",
+    "emb_title_sage": "sage+title", "gat_recency_control": "GATv2 ctrl", "gat_recency_alpha": "GATv2 α",
+    "gat_recency_t2v": "GATv2 T2V",
+}
+TABULAR = lambda k: k.startswith("lag") or k.startswith("tabemb") or k in ("baseline_stageBC", "stage2a_degree")
+
+
+def comparison_counts() -> dict:
+    ab = ablation()
+    rows = ab["rows"]
+    c = {
+        "total": len(rows),
+        "primary": sum(r["comparison_role"] == "primary" for r in rows),
+        "exploratory": sum(r["comparison_role"] == "exploratory" for r in rows),
+        "auc": sum(r["metric"] == "auc" for r in rows),
+        "rmsle": sum(r["metric"] == "rmsle" for r in rows),
+        "auc_five_seed": sum(r["metric"] == "auc" and r.get("std_delta") is not None for r in rows),
+        "auc_primary": sum(r["metric"] == "auc" and r["comparison_role"] == "primary" for r in rows),
+    }
+    c["auc_bootstrap"] = c["auc"] - c["auc_five_seed"]
+    c["auc_five_seed_primary"] = sum(r["metric"] == "auc" and r.get("std_delta") is not None
+                                     and r["comparison_role"] == "primary" for r in rows)
+    assert c["total"] == ab["n_comparisons"] and c["primary"] == ab["n_primary_comparisons"]
+    assert c["exploratory"] == ab["n_exploratory_comparisons"]
+    return c
+
+
 def save(fig, stem: str) -> list[Path]:
     OUT.mkdir(parents=True, exist_ok=True)
     png, pdf = OUT / f"{stem}.png", OUT / f"{stem}.pdf"
@@ -220,7 +253,8 @@ def f3_1():
         (xs[2] + w / 2, f"2024 snapshot: {fmt_int(sc['n_papers'])} papers,\n"
                         f"{fmt_int(sc['n_cites'])} cites edges,\nno Neo4j read"),
         (xs[3] + w / 2, f"{n_models} Track A models\nin ablation.json"),
-        (xs[4] + w / 2, f"{ab['n_comparisons']} paired comparisons\n({ab['n_primary_comparisons']} primary)"),
+        (xs[4] + w / 2, (lambda c: f"{c['total']} paired comparisons\n({c['primary']} primary, {c['exploratory']} exploratory;\n"
+                                   f"{c['auc']} AUC, {c['rmsle']} Track B RMSLE)")(comparison_counts())),
     ]
     for x, t in notes:
         ax.text(x, y - 0.25, t, ha="center", va="top", fontsize=9, color="#555555")
@@ -342,15 +376,21 @@ def f3_3():
     df = pd.read_csv(MOD / "lag_lightgbm_predictions.csv")
     assert ((df.predicted_prob_lag >= thr).astype(int) == df.predicted_will_gain_lag).all()
     pick = None
+    n_pre = 0
     for r in df.sort_values("paper_id").itertuples():
         p = sub.get(r.paper_id)
-        if not p or p["year"] != 2023 or len(p["title"]) > 90:
+        if not p or not p["year"]:
             continue
-        if tl_cum(r.paper_id, 2024) >= 3 and tl_count(r.paper_id, 2025) >= 1:
+        pre = any(int(y) < p["year"] for y in (timeline().get(r.paper_id) or {}))
+        n_pre += pre
+        if pick is not None or pre or p["year"] != 2023 or len(p["title"]) > 90:
+            continue
+        if tl_count(r.paper_id, 2024) >= 3 and tl_count(r.paper_id, 2025) >= 1:
             pick = (r, p)
-            break
+    _CACHE["n_val_pre_pub"] = (n_pre, len(df))
+    print(f"  validation papers with citation events dated before their publication year: {n_pre} of {len(df)}")
     if pick is None:
-        raise LookupError("no Track A paper published 2023 with >=3 cites by 2024 and >=1 in 2025")
+        raise LookupError("no Track A paper published 2023, no pre-publication events, >=3 cites in 2024, >=1 in 2025")
     r, p = pick
     assert int(r.actual_growth) == tl_count(r.paper_id, 2025)
     lags = dict(zip(LAG_FEATURE_NAMES, lag_row(timeline(), r.paper_id, p["year"], 2024)))
@@ -372,8 +412,7 @@ def f3_3():
             fontsize=10)
 
     axb = fig.add_subplot(gs[1, 0])
-    first = min([p["year"]] + [int(y) for y in (timeline().get(r.paper_id) or {})])
-    yrs = list(range(first, 2025))
+    yrs = list(range(p["year"], 2025))
     vals = [tl_count(r.paper_id, y) for y in yrs]
     axb.bar(yrs, vals, color=C["sky"], edgecolor=C["ink"], lw=0.6, width=0.6, label="observed (input)")
     axb.bar([2025], [tl_count(r.paper_id, 2025)], color="white", edgecolor=C["vermillion"], lw=1.5,
@@ -391,9 +430,11 @@ def f3_3():
     rows = [
         ("Published (stratum)", f"{p['year']} (age {2025 - p['year']})"),
         ("Citations by 2024", str(tl_cum(r.paper_id, 2024))),
+        ("Citations in 2024", str(tl_count(r.paper_id, 2024))),
         ("lag_count_T (2024)", f(lags["lag_count_T"])),
         ("lag_count_Tm1 (2023)", f(lags["lag_count_Tm1"])),
-        ("lag_ratio", f(round(lags["lag_ratio"], 3)) if not math.isnan(lags["lag_ratio"]) else "NaN"),
+        ("lag_ratio", f(round(lags["lag_ratio"], 3)) if not math.isnan(lags["lag_ratio"])
+         else ("undefined (not published in 2023)" if math.isnan(lags["lag_count_Tm1"]) else "undefined (0 in 2023)")),
         ("tm1 / ratio missing", f"{int(lags['lag_tm1_missing'])} / {int(lags['lag_ratio_missing'])}"),
         ("Seed-0 P(will gain)", f"{r.predicted_prob_lag:.3f}"),
         (f"Above threshold {thr:g}?", "yes" if r.predicted_will_gain_lag else "no"),
@@ -414,7 +455,8 @@ def f3_3():
     return save(fig, "two_stage_example"), (
         "Two-stage prediction: a classifier estimates the probability of gaining at least one citation "
         f"in 2025, a threshold of {thr:g} gates it, and a regressor trained on gaining papers sets the count. "
-        f"Below, the first Track A validation paper by id that meets the example criteria (“{short(p['title'], 60)}”, "
+        f"Below, the first Track A validation paper by id that was published in 2023, has no citation events "
+        f"dated before publication, at least 3 citations in 2024 and at least 1 in 2025 (“{short(p['title'], 60)}”, "
         f"{p['year']}) with its lag features and the seed-0 lag LightGBM output "
         f"(P = {r.predicted_prob_lag:.3f}, predicted {r.predicted_growth_lag:.2f}, actual {int(r.actual_growth)}).")
 
@@ -612,82 +654,104 @@ def f4_2():
 
 
 # ======================================================================= F5.1
-STAGE_GROUP = [
-    ("Thesis B", lambda s: s in THESIS_B),
-    ("Tabular", lambda s: s.startswith("lag_lightgbm") or s.startswith("tabemb") or s == "stage2a_degree"),
-    ("Stage 1 snapshots", lambda s: s.startswith("stage1_")),
-    ("Stage 2a centrality", lambda s: s.startswith("stage2a")),
-    ("Stage 2 text / keyword", lambda s: s.startswith("emb_") or s.startswith("tabemb")),
-    ("Stage 3 recency", lambda s: s.startswith("stage3") or s.startswith("gat_recency")),
-    ("Controls (aggregator, author edges)", lambda s: s in ("gcn", "gat", "sage_cites")),
-]
+def _maxdepth(edges) -> int:
+    parents = defaultdict(list)
+    for p_, c_ in edges:
+        parents[c_].append(p_)
+    memo: dict = {}
+
+    def dep(n):
+        if n not in memo:
+            memo[n] = 0 if not parents.get(n) else 1 + max(dep(p_) for p_ in parents[n])
+        return memo[n]
+    return max(dep(n) for e in edges for n in e)
 
 
-def f5_1():
-    rows = [r for r in ablation()["rows"] if r["cohort"] in ("track_a", "track_a_mature")]
-    outc: dict = {}
-    edges = set()
-    for r in rows:
-        child, par = norm(r["stage"]), norm(r["parent"])
-        edges.add((par, child))
-        o = r.get("outcome") or "reference"
-        outc.setdefault(child, {})[r["cohort"]] = o if not (child == "gat" and par == "gcn") else outc.get(child, {}).get(r["cohort"], o)
+LAD_W, LAD_DX = 4.0, 4.8
+
+
+def _ladder(ax, edges, outc, W=LAD_W, H=0.62, dx=LAD_DX):
     nodes = sorted({n for e in edges for n in e})
     parents = defaultdict(list)
-    for p, c in edges:
-        parents[c].append(p)
+    for p_, c_ in edges:
+        parents[c_].append(p_)
     depth: dict = {}
 
-    def dep(n, seen=()):
-        if n in depth:
-            return depth[n]
-        ps = [p for p in parents.get(n, []) if p not in seen]
-        depth[n] = 0 if not ps else 1 + max(dep(p, seen + (n,)) for p in ps)
+    def dep(n):
+        if n not in depth:
+            depth[n] = 0 if not parents.get(n) else 1 + max(dep(p_) for p_ in parents[n])
         return depth[n]
     for n in nodes:
         dep(n)
-    # gat has parents sage_cites and gcn; keep it one level below its deeper parent
     cols = defaultdict(list)
     for n in nodes:
         cols[depth[n]].append(n)
-    order_key = lambda n: (min((depth[p] for p in parents.get(n, [])), default=-1), sorted(parents.get(n, [""]))[0], n)
-    pos = {}
-    maxrows = max(len(v) for v in cols.values())
-    W, H = 2.9, 0.62
-    for d, ns in cols.items():
-        ns.sort(key=order_key)
+    idx: dict = {}
+    for d in sorted(cols):
+        ns = cols[d]
+        if d == 0:
+            ns.sort()
+        else:
+            # barycentre of parents' row index keeps arrows from crossing
+            ns.sort(key=lambda n: (np.mean([idx[p_] for p_ in parents[n]]), len(parents[n]), n))
         for i, n in enumerate(ns):
-            pos[n] = (d * 3.7, (maxrows - 1) / 2 * 1.0 - (i - (len(ns) - 1) / 2) * 1.0)
-    xmax = max(x for x, _ in pos.values()) + W + 0.2
-    ymin = min(y for _, y in pos.values()) - 1.0
-    ymax = max(y for _, y in pos.values()) + 1.0
-    fig, ax = plt.subplots(figsize=(15, 0.62 * (ymax - ymin) + 1.2))
-    ax.set_xlim(-0.2, xmax); ax.set_ylim(ymin, ymax); ax.axis("off")
-    for p, c in sorted(edges):
-        (x0, y0), (x1, y1) = pos[p], pos[c]
+            idx[n] = i - (len(ns) - 1) / 2
+    pos = {n: (depth[n] * dx, -idx[n] * 1.0) for n in nodes}
+    for p_, c_ in sorted(edges):
+        (x0, y0), (x1, y1) = pos[p_], pos[c_]
         arrow(ax, (x0 + W, y0), (x1, y1), color="#777777", lw=1.0, ms=10)
     for n, (x, y) in pos.items():
         o = outc.get(n, {})
-        ta = o.get("track_a", "reference" if n in THESIS_B or n not in outc else None)
+        ta = o.get("track_a")
         ma = o.get("track_a_mature")
-        main = ta or ma or "reference"
-        fc = OUTCOME_COL[main]
-        box(ax, x, y - H / 2, W, H, pretty(n), fc=fc, ec=C["ink"], fs=9.5,
+        main = ta or "reference"
+        box(ax, x, y - H / 2, W, H, pretty(n), fc=OUTCOME_COL[main], ec=C["ink"], fs=9,
             tc="white" if main in ("worse", "reference", "improved") else C["ink"])
         if ma and ma != "reference":
-            ax.add_patch(plt.Circle((x + W - 0.05, y + H / 2), 0.13, fc=OUTCOME_COL[ma], ec=C["ink"],
+            ax.add_patch(plt.Circle((x + W - 0.05, y + H / 2), 0.14, fc=OUTCOME_COL[ma], ec=C["ink"],
                                     lw=0.8, zorder=5))
             ax.text(x + W - 0.05, y + H / 2, "M", ha="center", va="center", fontsize=7,
                     color="white" if ma != "no difference" else C["ink"], zorder=6)
+    xs = [x for x, _ in pos.values()]; ys = [y for _, y in pos.values()]
+    ax.set_xlim(min(xs) - 0.2, max(xs) + W + 0.3)
+    ax.set_ylim(min(ys) - 0.9, max(ys) + 0.9)
+    ax.axis("off")
+    return max(len(v) for v in cols.values())
+
+
+def f5_1():
+    rows = [r for r in ablation()["rows"] if r["cohort"] in ("track_a", "track_a_mature") and r["metric"] == "auc"]
+    outc: dict = {}
+    tab_edges, gnn_edges = set(), set()
+    for r in rows:
+        child, par = norm(r["stage"]), norm(r["parent"])
+        o = r.get("outcome") or None
+        # a model compared to two parents keeps its first-listed (primary) outcome
+        outc.setdefault(child, {}).setdefault(r["cohort"], o)
+        if TABULAR(child):
+            if not TABULAR(par) and par not in THESIS_B:
+                continue  # lag LightGBM vs single_clean (mature, exploratory): noted in the caption
+            tab_edges.add((par, child))
+        else:
+            gnn_edges.add((par, child))
+    spans = [_maxdepth(e) * LAD_DX + LAD_W + 0.5 for e in (tab_edges, gnn_edges)]
+    fig = plt.figure(figsize=(0.62 * sum(spans), 7.5))
+    gs = fig.add_gridspec(1, 2, width_ratios=spans, wspace=0.04)
+    ax1, ax2 = fig.add_subplot(gs[0]), fig.add_subplot(gs[1])
+    _ladder(ax1, tab_edges, outc)
+    _ladder(ax2, gnn_edges, outc)
+    ax1.text(0.0, 1.0, "Tabular probes (parent: lag LightGBM)", transform=ax1.transAxes, weight="bold", va="bottom")
+    ax2.text(0.0, 1.0, "Graph models (parent: single_clean / sage_cites)", transform=ax2.transAxes, weight="bold", va="bottom")
     handles = [Patch(fc=OUTCOME_COL[k], ec=C["ink"], label=k) for k in ("improved", "worse", "no difference", "reference")]
     handles.append(Line2D([], [], marker="o", ls="", mfc="white", mec=C["ink"], ms=9,
                           label="M badge = mature-holdout outcome"))
-    ax.legend(handles=handles, loc="lower right", frameon=False, ncol=5, fontsize=10,
-              bbox_to_anchor=(1.0, -0.02))
+    fig.legend(handles=handles, loc="lower center", frameon=False, ncol=5, fontsize=10, bbox_to_anchor=(0.5, 0.0))
+    lag_m = outc.get("lag_lightgbm", {}).get("track_a_mature")
     return save(fig, "stage_ladder"), (
-        "Stage ladder. Each box is a model and each arrow points from the parent it was compared against; "
-        "box colour is the Track A outcome under the paired rule and the M badge is the mature-holdout outcome "
-        "(docs/results/ablation.json). Reference boxes are parents or single-run Thesis B models.")
+        "Stage ladder, tabular probes (left) and graph models (right). Each arrow points from the parent a model "
+        "was compared against; box colour is the Track A outcome under the paired rule and the M badge the "
+        "mature-holdout outcome (docs/results/ablation.json). Reference boxes are parents or single-run Thesis B "
+        f"models; lag LightGBM's M badge ({lag_m}) is its exploratory mature comparison against single_clean.")
 
 
 # ======================================================================= F6.1
@@ -818,7 +882,9 @@ def f7_2():
 
 
 # ======================================================================= F7.3
-def group_of(stage: str) -> str:
+def group_of(stage: str, parent: str = "") -> str:
+    if norm(parent) in THESIS_B:
+        return "Thesis B reference (seed-0 bootstrap)"
     if stage in ("stage1_pooled", "stage1_concat"):
         return "Stage 1 snapshots"
     if stage.startswith("stage2a"):
@@ -831,26 +897,33 @@ def group_of(stage: str) -> str:
 
 
 def f7_3():
-    rows = [r for r in ablation()["rows"] if r["metric"] == "auc" and r.get("std_delta") is not None
-            and r.get("mean_delta") is not None]
-    groups = ["Stage 1 snapshots", "Stage 2a centrality", "Stage 2 text / keyword", "Stage 3 recency", "Controls"]
-    rows.sort(key=lambda r: (groups.index(group_of(r["stage"])), r["stage"], norm(r["parent"]), r["cohort"]))
+    cc = comparison_counts()
+    rows = [r for r in ablation()["rows"] if r["metric"] == "auc" and r.get("mean_delta") is not None]
+    assert len(rows) == cc["auc"]
+    groups = ["Thesis B reference (seed-0 bootstrap)", "Stage 1 snapshots", "Stage 2a centrality", "Stage 2 text / keyword", "Stage 3 recency", "Controls"]
+    rows.sort(key=lambda r: (groups.index(group_of(r["stage"], r["parent"])), r["stage"], norm(r["parent"]), r["cohort"]))
     fig, ax = plt.subplots(figsize=(11, 0.3 * len(rows) + 2.0))
     y = len(rows) + len(groups)
     yt, yl = [], []
     cur = None
     for r in rows:
-        g = group_of(r["stage"])
+        g = group_of(r["stage"], r["parent"])
         if g != cur:
             y -= 1
             ax.text(-0.005, y, g, transform=matplotlib.transforms.blended_transform_factory(ax.transAxes, ax.transData),
                     ha="right", va="center", weight="bold", fontsize=10)
             cur = g
         y -= 1
-        m, s = float(r["mean_delta"]), float(r["std_delta"])
-        col = OUTCOME_COL.get(r.get("outcome") or "reference", C["blue"])
-        mk = "o" if r["cohort"] == "track_a" else "s"
-        ax.errorbar(m, y, xerr=s, fmt=mk, color=col, ecolor=col, ms=6, capsize=2, lw=1.4,
+        m = float(r["mean_delta"])
+        if r.get("std_delta") is None:
+            lo, hi = r["bootstrap_all"]["ci95"]
+            xerr = [[m - lo], [hi - m]]
+            col, mk = OUTCOME_COL["reference"], "D"
+        else:
+            xerr = float(r["std_delta"])
+            col = OUTCOME_COL.get(r.get("outcome") or "reference", C["blue"])
+            mk = "o" if r["cohort"] == "track_a" else "s"
+        ax.errorbar(m, y, xerr=xerr, fmt=mk, color=col, ecolor=col, ms=6, capsize=2, lw=1.4,
                     mfc=col if r["comparison_role"] == "primary" else "white", mew=1.5)
         yt.append(y)
         yl.append(f"{pretty(r['stage'])} − {pretty(r['parent'])} "
@@ -863,14 +936,19 @@ def f7_3():
     h = [Line2D([], [], marker="o", ls="", color=OUTCOME_COL[k], label=k, ms=7) for k in ("improved", "worse", "no difference")]
     h += [Line2D([], [], marker="o", ls="", color=C["ink"], label="Track A (TA)", ms=7),
           Line2D([], [], marker="s", ls="", color=C["ink"], label="mature (M)", ms=7),
-          Line2D([], [], marker="o", ls="", mfc="white", mec=C["ink"], label="exploratory", ms=7)]
-    ax.legend(handles=h, loc="upper center", bbox_to_anchor=(0.4, -0.06), frameon=False, fontsize=10, ncol=6)
-    n_p = sum(r["comparison_role"] == "primary" for r in rows)
+          Line2D([], [], marker="o", ls="", mfc="white", mec=C["ink"], label="exploratory", ms=7),
+          Line2D([], [], marker="D", ls="", color=OUTCOME_COL["reference"], label="vs Thesis B: Δ, 95% CI", ms=7)]
+    ax.legend(handles=h, loc="upper center", bbox_to_anchor=(0.4, -0.05), frameon=False, fontsize=10, ncol=4)
+    note = (f"{cc['auc']} AUC comparisons shown of {cc['total']} in ablation.json "
+            f"({cc['primary']} primary, {cc['exploratory']} exploratory); "
+            f"the other {cc['rmsle']} are Track B RMSLE (Figure 7.5)")
+    ax.text(0.4, -0.115, note, transform=ax.transAxes, ha="center", va="top", fontsize=10, color="#444444")
     return save(fig, "forest_plot"), (
-        f"All {len(rows)} five-seed paired AUC comparisons ({n_p} primary, {len(rows) - n_p} exploratory) "
-        "from docs/results/ablation.json, grouped by stage; points are mean Δ, whiskers ±1 sample std, colour "
-        "the outcome under the rule |mean| > std. Thesis B comparisons (single runs, bootstrap only) and the "
-        "Track B RMSLE rows (Figure 7.5) are not shown.")
+        f"All {cc['auc']} AUC comparisons in docs/results/ablation.json ({cc['auc_primary']} primary), grouped by "
+        f"stage. {cc['auc_five_seed']} are five-seed paired tests (point = mean Δ, whiskers ±1 sample std, colour = "
+        f"outcome under |mean| > std); {cc['auc_bootstrap']} compare against the single-run Thesis B models and show "
+        f"the seed-0 bootstrap Δ with its 95% CI. With the {cc['rmsle']} Track B RMSLE comparisons (Figure 7.5) this "
+        f"makes {cc['total']} comparisons, {cc['primary']} primary and {cc['exploratory']} exploratory.")
 
 
 # ======================================================================= F7.4
@@ -927,13 +1005,23 @@ def f7_5():
     ymin, ymax = ax.get_ylim(); ax.set_ylim(ymin, ymax + (ymax - ymin) * 0.25)
     best = [min(series, key=lambda s_: s_[1][i])[0] for i in range(len(sets))]
     lg_best = [h for h, b in zip(sets, best) if b == series[2][0]]
-    other = [h for h, b in zip(sets, best) if b != series[2][0]]
-    other_m = sorted({b for b in best if b != series[2][0]})
+    paired = {"Stage 4 GNN": gnn["paired_vs_parent"], "Stage 4 GNN pooled": pool["paired_vs_parent"]}
+    notes = []
+    for h, b in zip(sets, best):
+        if b == series[2][0] or b not in paired:
+            continue
+        pv = paired[b][h]
+        d, sd = pv["mean_delta_parent_minus_child"], pv["std_delta"]
+        if pv["outcome"] == "no difference":
+            notes.append(f"at {h} the {b} mean is lower by {d:.4f}, which is within noise "
+                         f"(paired Δ {d:+.4f} ± {sd:.4f}, no difference)")
+        else:
+            notes.append(f"at {h} the {b} is lower under the paired rule (Δ {d:+.4f} ± {sd:.4f}, {pv['outcome']})")
     return save(fig, "stage4_horizons"), (
         "Track B RMSLE by horizon Y1–Y5 (five-seed mean ± std for learned models; persistence and "
         f"mean-by-age are deterministic). The multi-output lag LightGBM has the lowest mean RMSLE at "
-        f"{', '.join(lg_best)}" + (f"; at {' and '.join(other)} the {' / '.join(other_m)} has the lowest mean" if other else "") +
-        "; both learned families beat persistence and mean-by-age at every horizon.")
+        f"{', '.join(lg_best)}" + ("; " + "; ".join(notes) if notes else "") +
+        ". Both learned families beat persistence and mean-by-age at every horizon.")
 
 
 # ======================================================================= F7.6
@@ -962,7 +1050,7 @@ def f7_6():
 # ======================================================================= F7.7
 def f7_7():
     ab = ablation()
-    fig, axes = plt.subplots(1, 2, figsize=(13, 5.6))
+    fig, axes = plt.subplots(1, 2, figsize=(14, 7.5), gridspec_kw={"wspace": 0.28})
     for ax, coh, lab in [(axes[0], "track_a", "Track A"), (axes[1], "track_a_mature", "Mature holdout")]:
         pts = []
         for k in ab["models"][coh]:
@@ -970,40 +1058,41 @@ def f7_7():
             if a and r:
                 pts.append((k, a[0], r[0]))
         for k, a, r in pts:
-            tab = k.startswith("lag") or k.startswith("tabemb") or k in ("baseline_stageBC", "stage2a_degree")
-            mk = "o" if k not in THESIS_B else "D"
-            ax.scatter(a, r, s=55, marker=mk, color=C["blue"] if tab else C["orange"],
-                       edgecolor=C["ink"], lw=0.6, zorder=3)
-        # simple label placement: alternate offsets sorted by x
-        key = ["lag_lightgbm", "tabemb_title_abs", "sage_cites", "stage1_single_clean", "stage1_pooled",
-               "gcn", "gat", "stage3_recency", "baseline_stageBC", "gnn"]
-        lab_pts = sorted([p_ for p_ in pts if p_[0] in key], key=lambda p_: p_[2])
+            ax.scatter(a, r, s=45, marker="D" if k in THESIS_B else "o",
+                       color=C["blue"] if TABULAR(k) else C["orange"], edgecolor=C["ink"], lw=0.6, zorder=3)
         xs_ = [p_[1] for p_ in pts]; ys_ = [p_[2] for p_ in pts]
         xr = max(xs_) - min(xs_); yr = max(ys_) - min(ys_)
-        xcol = max(xs_) + xr * 0.12
-        gap = yr * 0.075
-        ylab = []
-        for _, _, r in lab_pts:
-            yl = r if not ylab else max(r, ylab[-1] + gap)
-            ylab.append(yl)
-        shift = max(0.0, ylab[-1] - max(ys_)) if ylab else 0.0
-        ylab = [y_ - shift * 0.5 for y_ in ylab]
-        for (k, a, r), yl in zip(lab_pts, ylab):
-            ax.annotate(pretty(k), (a, r), xytext=(xcol, yl), textcoords="data", fontsize=9, va="center",
-                        ha="left", color="#222222", arrowprops=dict(arrowstyle="-", color="#999999", lw=0.6))
-        ax.set_xlim(min(xs_) - xr * 0.05, max(xs_) + xr * 0.75)
-        ax.set_ylim(min(ys_) - yr * 0.08, max(ys_) + yr * 0.08)
+        y0, y1 = min(ys_) - yr * 0.04, max(ys_) + yr * 0.04
+        # every point gets a label in a column to the right, evenly spaced in point-y order
+        xcol = max(xs_) + xr * 0.18
+        # assign points to label slots by minimum total leader length (in axes-scaled units); a
+        # minimum-length matching never has crossing leaders
+        from scipy.optimize import linear_sum_assignment
+        slots = [y0 + (y1 - y0) * i / max(1, len(pts) - 1) for i in range(len(pts))]
+        xspan, yspan = xr * 1.53, (y1 - y0) * 1.08
+        cost = np.array([[math.hypot((xcol - a) / xspan, 1.2 * (yl - r) / yspan) for yl in slots]
+                         for _, a, r in pts])
+        ri, ci = linear_sum_assignment(cost)
+        for i_, j_ in zip(ri, ci):
+            k, a, r = pts[i_]
+            yl = slots[j_]
+            ax.annotate(SHORT.get(k, k), (a, r), xytext=(xcol, yl), textcoords="data", fontsize=8.5,
+                        va="center", ha="left", color="#222222",
+                        arrowprops=dict(arrowstyle="-", color="#AAAAAA", lw=0.5, shrinkA=0, shrinkB=3))
+        ax.set_xlim(min(xs_) - xr * 0.05, max(xs_) + xr * 0.48)
+        ax.set_ylim(y0 - yr * 0.04, y1 + yr * 0.04)
         ax.set_xlabel(f"{lab} AUC (higher better)")
         ax.set_ylabel(f"{lab} RMSLE (lower better)")
         ax.grid(color="#F0F0F0"); ax.set_axisbelow(True)
-    axes[0].legend(handles=[Line2D([], [], marker="o", ls="", mfc=C["blue"], mec=C["ink"], label="tabular (LightGBM)"),
-                            Line2D([], [], marker="o", ls="", mfc=C["orange"], mec=C["ink"], label="graph (GNN)"),
-                            Line2D([], [], marker="D", ls="", mfc="white", mec=C["ink"], label="Thesis B single run")],
-                   frameon=False, loc="upper center", bbox_to_anchor=(1.1, -0.12), ncol=3, fontsize=10)
+    fig.legend(handles=[Line2D([], [], marker="o", ls="", mfc=C["blue"], mec=C["ink"], label="tabular (LightGBM)"),
+                        Line2D([], [], marker="o", ls="", mfc=C["orange"], mec=C["ink"], label="graph (GNN)"),
+                        Line2D([], [], marker="D", ls="", mfc="white", mec=C["ink"], label="Thesis B single run (ThB)")],
+               frameon=False, loc="lower center", bbox_to_anchor=(0.5, -0.03), ncol=3, fontsize=10)
     return save(fig, "auc_vs_rmsle"), (
-        "Five-seed mean AUC against RMSLE for every model on Track A (left) and the mature holdout (right). "
-        "Better models sit to the lower right; only key models are labelled (every value is in ablation.json). "
-        "AUC and RMSLE do not always agree on the ordering.")
+        "Mean AUC against mean RMSLE for every model in ablation.json on Track A (left) and the mature holdout "
+        "(right); better models sit to the lower right. Labels use short names (LGB = lag LightGBM, kw = keyword, "
+        "traj = trajectory, Δcent = centrality change, ThB = Thesis B). AUC and RMSLE do not always agree on the "
+        "ordering.")
 
 
 # ======================================================================= F7.8
@@ -1043,6 +1132,7 @@ def f7_8():
     t.auto_set_font_size(False); t.set_fontsize(10); t.scale(1, 1.7)
     for (i, j), c in t.get_celld().items():
         c.set_edgecolor("#BBBBBB")
+        c.PAD = 0.03 if j != 1 else 0.012
         c.get_text().set_ha("left")
         if i == 0:
             c.set_height(c.get_height() * 1.6)
@@ -1085,26 +1175,149 @@ def f7_9():
         "the few highly cited papers.".replace("12,885", f"{len(lg):,}"))
 
 
+# ======================================================================= numbers
+REQUESTED = [
+    ("lag LightGBM", "lag_lightgbm"), ("LightGBM light grid", None), ("LightGBM + title/abstract", "tabemb_title_abs"),
+    ("keyword k20", None), ("keyword k50", None), ("trajectory probe", "tabemb_trajectory"),
+    ("degree", "stage2a_degree"), ("author", None), ("degree+author", None),
+    ("single_clean", "stage1_single_clean"), ("pooled", "stage1_pooled"), ("concat", "stage1_concat"),
+    ("recency decay", "stage3_recency"), ("GATv2 control", "gat_recency_control"),
+    ("GATv2 learned alpha", "gat_recency_alpha"), ("sage_cites", "sage_cites"), ("sage_cites h128", None),
+    ("stage2a single", "stage2a_single"), ("stage2a sage_cites", "stage2a_sage_cites"), ("GCN", "gcn"), ("GAT", "gat"),
+]
+
+
+def _ms(v, nd=4):
+    return "—" if v is None else f"{v[0]:.{nd}f} ± {v[1]:.{nd}f}"
+
+
+def _outside_values() -> dict:
+    """Five-seed results that live outside ablation.json, read from their own metric files."""
+    out = {}
+    for k, base in (("LightGBM light grid", "lag_leaves15_lr0p05"),):
+        a = jload(MOD / "sensitivity" / f"{base}_track_a.json")["summary"]["all"]
+        m = jload(MOD / "sensitivity" / f"{base}_mature.json")["summary"]["all"]
+        out[k] = (f"models/cdchgn_style/sensitivity/{base}_*.json",
+                  f"TA AUC {_ms((a['auc']['mean'], a['auc']['std']))}, M AUC {_ms((m['auc']['mean'], m['auc']['std']))}")
+    a = jload(MOD / "stage1_sage_sens_h128_lr0p001_d0p0" / "metrics.json")["summary"]["all"]
+    m = jload(MOD / "stage1_sage_sens_h128_lr0p001_d0p0_mature" / "metrics.json")["summary"]["all"]
+    out["sage_cites h128"] = ("models/cdchgn_style/stage1_sage_sens_h128_lr0p001_d0p0{,_mature}/metrics.json",
+                              f"TA AUC {_ms((a['auc']['mean'], a['auc']['std']))}, M AUC {_ms((m['auc']['mean'], m['auc']['std']))}")
+    kw = jload(MOD / "keyword_probe_metrics.json")["cohorts"]
+    for kk in ("20", "50"):
+        ta, ma = kw["track_a"][kk], kw["track_a_mature"][kk]
+        pa, pm = ta["paired_vs_parent"]["all/auc"], ma["paired_vs_parent"]["all/auc"]
+        out[f"keyword k{kk}"] = ("models/cdchgn_style/keyword_probe_metrics.json",
+                                 f"TA AUC {_ms((ta['summary']['all']['auc']['mean'], ta['summary']['all']['auc']['std']))}, "
+                                 f"Δ vs lag {pa['mean_delta']:+.4f} ± {pa['std_delta']:.4f}; "
+                                 f"M AUC {_ms((ma['summary']['all']['auc']['mean'], ma['summary']['all']['auc']['std']))}, "
+                                 f"Δ vs lag {pm['mean_delta']:+.4f} ± {pm['std_delta']:.4f}")
+    s2 = jload(MOD / "stage2a_probe_metrics.json")
+    for name, kk in (("author", "author"), ("degree+author", "degree_author")):
+        sm = s2["results"][kk]["summary"]["all"]["auc"]
+        pv = s2["paired_vs_parent"][kk]["all/auc"]
+        out[name] = ("models/cdchgn_style/stage2a_probe_metrics.json",
+                     f"TA AUC {_ms((sm['mean'], sm['std']))}, Δ vs lag {pv['mean_delta']:+.4f} ± {pv['std_delta']:.4f} "
+                     "(Track A only)")
+    return out
+
+
+def numbers_report() -> Path:
+    ab = ablation()
+    cc = comparison_counts()
+    keys = list(dict.fromkeys(list(ab["models"]["track_a"]) + list(ab["models"]["track_a_mature"])))
+    five = [k for k in keys if max(ab["models"][c].get(k, {}).get("n_seeds", 0) for c in ab["models"]) == 5]
+    single = [k for k in keys if k not in five]
+    rows_by = defaultdict(list)
+    for r in ab["rows"]:
+        if r["metric"] == "auc":
+            rows_by[(r["stage"], norm(r["parent"]))].append(r)
+    hdr = ("| # | id | name | parent | TA AUC | M AUC | TA RMSLE | M RMSLE | Δ AUC TA | Δ AUC M | outcome TA / M | role |\n"
+           "|---|---|---|---|---|---|---|---|---|---|---|---|")
+    lines = [hdr]
+    n = 0
+    for k in five:
+        ta, ma = auc_stat("track_a", k), auc_stat("track_a_mature", k)
+        tr, mr = auc_stat("track_a", k, metric="rmsle"), auc_stat("track_a_mature", k, metric="rmsle")
+        parents = [par for (st, par) in rows_by if st == k] or ["—"]
+        n += 1
+        for j, par in enumerate(parents):
+            rs = {r["cohort"]: r for r in rows_by.get((k, par), [])}
+
+            def d(c):
+                r = rs.get(c)
+                if not r:
+                    return "—"
+                if r.get("std_delta") is None:
+                    return f"{r['mean_delta']:+.4f} (seed-0 boot)"
+                return f"{r['mean_delta']:+.4f} ± {r['std_delta']:.4f}"
+            out = " / ".join((rs[c].get("outcome") or "bootstrap only") if c in rs else "—"
+                             for c in ("track_a", "track_a_mature"))
+            role = ", ".join(sorted({r["comparison_role"] for r in rs.values()})) or "—"
+            first = j == 0
+            lines.append(f"| {n if first else ''} | {k if first else ''} | {pretty(k) if first else ''} | {pretty(par)} | "
+                         f"{_ms(ta) if first else ''} | {_ms(ma) if first else ''} | {_ms(tr) if first else ''} | "
+                         f"{_ms(mr) if first else ''} | {d('track_a')} | {d('track_a_mature')} | {out} | {role} |")
+    in_ab = set(five)
+    miss = [(name, key) for name, key in REQUESTED if key is None or key not in in_ab]
+    extra = [k for k in five if k not in {key for _, key in REQUESTED}]
+    outside = _outside_values()
+    npre, nval = _CACHE.get("n_val_pre_pub", (None, None))
+    md = ["# Report numbers (read from disk by make_all_figures.py)", "",
+          f"## Five-seed models in docs/results/ablation.json ({len(five)})", "",
+          "TA = Track A, M = mature holdout. Δ AUC is child − parent, paired over seeds 0–4 (mean ± sample std). "
+          "Rows vs Thesis B are the seed-0 bootstrap because Thesis B is a single run. "
+          f"Single-run models in ablation.json, not counted here: {', '.join(pretty(k) for k in single)}.", "",
+          *lines, "",
+          "## Requested models that are NOT in ablation.json", "",
+          "| requested | where the five-seed numbers are | values |", "|---|---|---|",
+          *[f"| {name} | {outside.get(name, ('?', ''))[0]} | {outside.get(name, ('', '—'))[1]} |" for name, _ in miss], "",
+          "Models in ablation.json that were not on the requested list: "
+          + ", ".join(f"{pretty(k)} (`{k}`)" for k in extra) + ". "
+          "Note: `tabemb_keyword` is the keyword block of the tabular-embedding probe, not the k20/k50 keyword probe.", "",
+          "## Comparison counts", "",
+          f"- Total paired comparisons: **{cc['total']}**",
+          f"- Primary: **{cc['primary']}**, exploratory: **{cc['exploratory']}**",
+          f"- AUC: **{cc['auc']}** ({cc['auc_primary']} primary) = {cc['auc_five_seed']} five-seed paired + "
+          f"{cc['auc_bootstrap']} vs single-run Thesis B (seed-0 bootstrap)",
+          f"- RMSLE (Track B, Stage 4): **{cc['rmsle']}** (both primary)", "",
+          f"The earlier pipeline.png quoted {cc['total']}/{cc['primary']} (all comparisons) while forest_plot.png quoted "
+          f"{cc['auc_five_seed']}/{cc['auc_five_seed_primary']}: the forest plot left out the {cc['auc_bootstrap']} "
+          f"Thesis B bootstrap rows (all primary) and the {cc['rmsle']} Track B RMSLE rows (both primary), i.e. "
+          f"{cc['total']} − {cc['auc_bootstrap']} − {cc['rmsle']} = {cc['auc_five_seed']} and "
+          f"{cc['primary']} − {cc['auc_bootstrap']} − {cc['rmsle']} = {cc['auc_five_seed_primary']}. "
+          f"Both figures now state {cc['total']} comparisons ({cc['primary']} primary, {cc['exploratory']} exploratory); "
+          f"the forest plot shows all {cc['auc']} AUC comparisons, including the Thesis B rows with bootstrap CIs.", "",
+          "## Data check", "",
+          f"- Track A validation papers with citation events dated before their publication year: "
+          f"**{npre} of {nval}**.", ""]
+    path = OUT / "report_numbers.md"
+    OUT.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(md), encoding="utf-8")
+    print("\n".join(md))
+    return path
+
+
 # ======================================================================= main
 FIGS = [
-    ("3.1", "pipeline", "§3 Data and Task", f3_1),
-    ("3.2", "graph_schema", "§3 Data and Task (Snapshots, §4)", f3_2),
-    ("3.3", "two_stage_example", "§3 Data and Task — Tasks (Track A two-stage)", f3_3),
-    ("3.4", "recency_example", "§5 Models and Stages — Recency decay", f3_4),
-    ("3.5", "decision_rule_example", "§4 Evaluation Protocol — Seeds and acceptance rule", f3_5),
-    ("4.1", "split_timeline", "§4 Evaluation Protocol — splits", f4_1),
-    ("4.2", "label_counts", "§3 Data and Task — Labels", f4_2),
-    ("5.1", "stage_ladder", "§5 Models and Stages — Stage order", f5_1),
-    ("6.1", "architecture", "§6 System", f6_1),
-    ("7.1", "ranking", "§7.2 Overall ranking", f7_1),
-    ("7.2", "tuned_vs_default", "§7.2 Overall ranking — Tuned versus default", f7_2),
-    ("7.3", "forest_plot", "§7.3–7.6 stage results (or §7.9 summary)", f7_3),
-    ("7.4", "age_strata", "§7.8 Age strata", f7_4),
-    ("7.5", "stage4_horizons", "§7.7 Stage 4: five-horizon prediction", f7_5),
-    ("7.6", "mature_by_year", "§7.8 Age strata (mature holdout paragraph)", f7_6),
-    ("7.7", "auc_vs_rmsle", "§7.2 Overall ranking (or §7.9)", f7_7),
-    ("7.8", "case_study", "§7.8 Age strata", f7_8),
-    ("7.9", "pred_vs_actual", "§7.8 Age strata (or §8 Discussion)", f7_9),
+    ("3.1", "pipeline", "Section 3", f3_1),
+    ("3.2", "graph_schema", "Section 3", f3_2),
+    ("3.3", "two_stage_example", "Section 3", f3_3),
+    ("3.4", "recency_example", "Section 3", f3_4),
+    ("3.5", "decision_rule_example", "Section 3", f3_5),
+    ("4.1", "split_timeline", "Section 4", f4_1),
+    ("4.2", "label_counts", "Section 4", f4_2),
+    ("5.1", "stage_ladder", "Section 5", f5_1),
+    ("6.1", "architecture", "Section 6.2", f6_1),
+    ("7.1", "ranking", "Section 7.2", f7_1),
+    ("7.2", "tuned_vs_default", "Section 7.2", f7_2),
+    ("7.3", "forest_plot", "Section 7.4", f7_3),
+    ("7.4", "age_strata", "Section 7.8", f7_4),
+    ("7.5", "stage4_horizons", "Section 7.7", f7_5),
+    ("7.6", "mature_by_year", "Section 7.8", f7_6),
+    ("7.7", "auc_vs_rmsle", "Section 7.2", f7_7),
+    ("7.8", "case_study", "Section 7.8", f7_8),
+    ("7.9", "pred_vs_actual", "Section 7.8", f7_9),
 ]
 
 
@@ -1126,6 +1339,9 @@ def main() -> int:
     skipped.append(("6.1", "app_authors / app_predictions / app_ablation",
                     "screenshots not taken by this script (need the app at localhost:3000 and Playwright)"))
     if not only:
+        if "n_val_pre_pub" not in _CACHE:
+            f3_3()
+        written.append(numbers_report())
         lines = ["# Final report figures — captions", "",
                  "Generated by `scripts/report/make_all_figures.py` from files on disk "
                  "(docs/results/, models/cdchgn_style/, data/). Each figure is saved as PNG (300 dpi) and PDF.", ""]
