@@ -2,7 +2,8 @@
 """
 MALE and RMSLE, copied from CDCHGN.
 
-Source (not modified, not imported): THESIS_CODE_BASE/CDCHGN/DGNI/DGNI.py
+Source (not modified, not imported): DGNI/DGNI.py in the CDCHGN code,
+upstream https://github.com/GudonKing/DHGNN
 
     def mean_absolute_log_error(y_pred, y_true):            # line 356
         return np.mean(np.abs(np.log1p(y_pred) - np.log1p(y_true)))
