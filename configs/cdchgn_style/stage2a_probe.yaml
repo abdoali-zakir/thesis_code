@@ -1,0 +1,36 @@
+# Stage 2a tabular probe (CPU). Decides whether degree-centrality / author features are worth
+# running inside the GNN or recorded as a null (docs/cdchgn_plan.md, Stage 2a correlation gate).
+#
+# Parent  = lag LightGBM (Thesis B tabular + lag block), rebuilt here from snapshot 2024 tensors.
+# Children add, one block at a time and then together:
+#   degree:  core_in_deg_T, core_in_deg_T / citation_count_through_T (NaN + indicator when count is 0)
+#   author:  T-limited aggregates over a paper's authors, computed from snapshot-2024 writes edges,
+#            excluding the focal paper from each author's totals:
+#              auth_n_papers_mean / _max      papers per author with pub year <= T
+#              auth_cites_mean   / _max       timeline citations through T of the author's other papers
+#              auth_core_indeg_mean           core in-degree of the author's other papers
+#              auth_n_coauthors_mean          distinct co-authors on papers <= T
+# Same seeds as lag_lightgbm; paired deltas vs parent; accept if mean delta > std of deltas.
+
+name: stage2a_probe
+snapshot_config: configs/cdchgn_style/stage1.yaml
+T: 2024
+
+model:                      # identical to configs/cdchgn_style/lag_lightgbm.yaml
+  classifier: {n_estimators: 200, learning_rate: 0.1, num_leaves: 31, class_weight: balanced,
+               feature_fraction: 0.9, bagging_fraction: 0.9, bagging_freq: 1}
+  regressor:  {n_estimators: 200, learning_rate: 0.1, num_leaves: 31,
+               feature_fraction: 0.9, bagging_fraction: 0.9, bagging_freq: 1}
+seeds: [0, 1, 2, 3, 4]
+
+variants: [parent_lag, degree, author, degree_author]
+correlation_gate: 0.9       # from the plan: do not train a raw feature whose |corr| with the citation count exceeds this
+
+report:
+  age_strata: {0: "age_1y (pub 2024)", 1: "age_2y (pub 2023)"}
+
+output:
+  dir: models/cdchgn_style
+  metrics_json: stage2a_probe_metrics.json
+  results_md: docs/results/stage2a_probe.md
+  predictions_csv_prefix: stage2a_probe_   # <prefix><variant>_predictions.csv, seed 0

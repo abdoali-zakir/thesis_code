@@ -62,6 +62,7 @@ async function request(path, { signal } = {}) {
 
 export const api = {
     health: (opts) => request("/api/health", opts),
+    listModels: (opts) => request("/api/models", opts),
     stats: (opts) => request("/api/stats", opts),
     searchAuthors: (q, limit = 10, opts) =>
         request(

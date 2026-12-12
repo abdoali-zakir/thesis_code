@@ -1,6 +1,6 @@
 import React from "react";
 import { PREDICTION } from "@/constants/testIds";
-import { Target, Activity, Crosshair, Percent } from "lucide-react";
+import { Target, Crosshair } from "lucide-react";
 
 const MetricCard = ({ label, value, sub, icon: Icon, testId, unit }) => (
     <div className="bg-card p-5 flex flex-col justify-between min-h-[128px] relative overflow-hidden">
@@ -14,7 +14,7 @@ const MetricCard = ({ label, value, sub, icon: Icon, testId, unit }) => (
         <div className="mt-3">
             <span
                 data-testid={testId}
-                className="font-mono text-4xl md:text-5xl tracking-tighter text-foreground"
+                className="font-mono text-2xl md:text-3xl tracking-tight text-foreground"
             >
                 {value}
             </span>
@@ -33,6 +33,13 @@ const MetricCard = ({ label, value, sub, icon: Icon, testId, unit }) => (
 const fmt = (n, digits = 3) =>
     typeof n === "number" && Number.isFinite(n) ? n.toFixed(digits) : "—";
 
+function fmtMeanStd(block, nSeeds) {
+    if (!block || !Number.isFinite(Number(block.mean))) return "—";
+    const mean = Number(block.mean).toFixed(4);
+    if (!nSeeds || nSeeds <= 1 || !Number(block.std)) return mean;
+    return `${mean} ± ${Number(block.std).toFixed(4)}`;
+}
+
 /**
  * @param {{
  *   metrics: {
@@ -42,43 +49,45 @@ const fmt = (n, digits = 3) =>
  *     classifier_auc?: number,
  *     classifier_f1?: number,
  *   },
- *   modelLabel: string
+ *   modelLabel: string,
+ *   detail?: string,
+ *   trackA?: { nSeeds: number, auc?: {mean: number, std: number}, rmsle?: {mean: number, std: number} } | null,
  * }} props
  */
-export const MetricCards = ({ metrics, modelLabel }) => {
+export const MetricCards = ({ metrics, modelLabel, detail, trackA }) => {
+    const nSeeds = trackA?.nSeeds || 0;
+    const seedLine =
+        nSeeds > 1
+            ? `Five-seed mean · Track A · ${modelLabel}`
+            : `Single run · Track A · ${modelLabel}`;
     return (
         <div className="space-y-2">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border border border-border rounded-md overflow-hidden">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-border border border-border rounded-md overflow-hidden">
                 <MetricCard
                     label="Classifier AUC"
-                    value={fmt(metrics.classifier_auc, 3)}
-                    sub={`Will-gain ranking · ${modelLabel} · full val`}
+                    value={fmtMeanStd(trackA?.auc, nSeeds)}
+                    unit={nSeeds > 1 ? `(${nSeeds} seeds)` : nSeeds === 1 ? "(1 run)" : undefined}
+                    sub={seedLine}
                     icon={Crosshair}
                     testId={PREDICTION.metricAuc}
                 />
                 <MetricCard
-                    label="Classifier F1"
-                    value={fmt(metrics.classifier_f1, 3)}
-                    sub="Will-gain classification · full val"
-                    icon={Percent}
-                    testId={PREDICTION.metricF1}
-                />
-                <MetricCard
-                    label="MAE"
-                    value={fmt(metrics.mae, 2)}
-                    unit="citations"
-                    sub={`Growth magnitude · ${modelLabel}`}
+                    label="RMSLE"
+                    value={fmtMeanStd(trackA?.rmsle, nSeeds)}
+                    unit={nSeeds > 1 ? `(${nSeeds} seeds)` : nSeeds === 1 ? "(1 run)" : undefined}
+                    sub={seedLine}
                     icon={Target}
                     testId={PREDICTION.metricMae}
                 />
             </div>
             <div className="flex flex-wrap gap-x-6 gap-y-1 px-1 text-xs text-muted-foreground font-mono">
                 <span data-testid={PREDICTION.metricR2}>
-                    R² {fmt(metrics.r2, 3)}
+                    Seed 0 R² {fmt(metrics.r2, 3)}
                 </span>
                 <span data-testid={PREDICTION.metricValidation}>
                     Validation set {Number(metrics.n || 0).toLocaleString("en-US")} papers
                 </span>
+                {detail ? <span>{detail}</span> : null}
             </div>
         </div>
     );

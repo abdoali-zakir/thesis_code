@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the thesis below."
+title: "Future Citation Prediction on Academic Graphs: Testing CDCHGN-Style Temporal Additions on DBLP"
+type: software
+authors:
+  - family-names: Zakir
+    given-names: Abdoali
+    affiliation: "UNSW Sydney"
+repository-code: "https://github.com/abdoali-zakir/thesis_code"
+version: thesis-c-public
+date-released: 2026-12-12
+license: MIT
+preferred-citation:
+  type: thesis
+  title: "Future Citation Prediction on Academic Graphs: Testing CDCHGN-Style Temporal Additions on DBLP"
+  authors:
+    - family-names: Zakir
+      given-names: Abdoali
+  institution:
+    name: "UNSW Sydney"
+  year: 2026
+  repository-code: "https://github.com/abdoali-zakir/thesis_code"

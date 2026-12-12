@@ -1,0 +1,66 @@
+# Lag LightGBM baseline (docs/cdchgn_plan.md, "Metrics and buckets in weeks 1-2").
+# Track A, origin 2024, label = citation count in 2025 (one-year bucket).
+# Additional baseline for Stage 1. Does not replace scripts/04_train_baseline.py.
+
+name: lag_lightgbm
+
+data:
+  subset: data/subset.jsonl
+  timeline: data/true_citation_timeline.json
+
+split:                      # same cohort holdout as Thesis B
+  origin: 2024              # features use citer years <= origin
+  label_year: 2025          # label = count in this single calendar year
+  train_max_pub_year: 2022
+  val_pub_years: [2023, 2024]
+
+features:
+  thesis_b_tabular: true    # paper_age_years, citation_count_by_2024, num_authors,
+                            # num_references_this_paper_makes, expected_growth_for_age, venue one-hots
+                            # (built by importing scripts/04_train_baseline.py helpers, unmodified)
+  lags:
+    count_at_origin: true   # cites in calendar year 2024
+    count_at_origin_minus_1: true   # cites in calendar year 2023
+    ratio: true             # count_2024 / count_2023
+  # Missing-lag rule. A paper published in 2024 did not exist in 2023: its 2023 count and
+  # the ratio are NaN, and lag_tm1_missing = 1. A paper that existed in 2023 with 0 cites
+  # there keeps count_2023 = 0 but the ratio is NaN (no division by zero), lag_ratio_missing = 1.
+  # Neither NaN is ever filled from citation_count_by_2024. LightGBM handles NaN natively.
+  missing_indicator: true
+
+leakage_check:
+  enabled: true             # rebuild lag features after deleting every timeline year > origin;
+                            # the matrices must be identical, else abort
+
+model:
+  classifier:               # will_gain = (count_2025 > 0); primary metric AUC
+    n_estimators: 200
+    learning_rate: 0.1
+    num_leaves: 31
+    class_weight: balanced
+    feature_fraction: 0.9   # without subsampling LightGBM ignores the seed
+    bagging_fraction: 0.9
+    bagging_freq: 1
+  regressor:                # magnitude on growth > 0 rows, as in Thesis B Stage C
+    n_estimators: 200
+    learning_rate: 0.1
+    num_leaves: 31
+    feature_fraction: 0.9
+    bagging_fraction: 0.9
+    bagging_freq: 1
+
+seeds: [0, 1, 2, 3, 4]
+ablation_without_lags: true # same seeds, same tabular features, lag block removed
+
+report:
+  age_strata:               # paper_age_years at origin -> label
+    0: "age_1y (pub 2024)"
+    1: "age_2y (pub 2023)"
+  compare_thesis_b: true    # score predicted_prob_stageB / predicted_prob_gnn on the same ids
+
+output:
+  dir: models/cdchgn_style
+  predictions_csv: lag_lightgbm_predictions.csv   # seed 0 predictions, Thesis B column layout
+  ablation_predictions_csv: lag_lightgbm_nolag_predictions.csv   # seed 0, tabular-only ablation
+  metrics_json: lag_lightgbm_metrics.json
+  results_md: docs/results/lag_lightgbm.md

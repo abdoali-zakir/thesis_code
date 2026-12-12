@@ -1,0 +1,431 @@
+# Stage 1 snapshots (docs/cdchgn_plan.md, "Stage 1 done when").
+# Snapshot T contains only papers with publication year <= T, cites edges with citer year <= T,
+# and labels equal to the citation count in calendar year T+1. Built from subset.jsonl and the
+# timeline only, never from Neo4j.
+
+name: stage1
+
+data:
+  subset: data/subset.jsonl
+  timeline: data/true_citation_timeline.json
+
+snapshots:
+  years: [2020, 2021, 2022, 2023, 2024]
+  out_dir: data/snapshots
+  # Cohort rule at snapshot T, matching Thesis B at T = 2024 (train pub <= 2022, val pub in {2023, 2024}):
+  train_max_pub_offset: 2      # train cohort = pub year <= T - 2
+  val_pub_offsets: [1, 0]      # val cohort   = pub year in {T - 1, T}
+
+features:
+  # Definitions identical to scripts/04_train_baseline.py build_feature_matrix, evaluated at T
+  # instead of 2024. Thesis B's `citation_count_by_2024` is stored as `citation_count_through_T`
+  # (cumulative, timeline-based; mapping in the sidecar), `paper_age_years` becomes T - pub year, and
+  # `expected_growth_for_age` is fit on the snapshot's own train cohort using the T+1 label.
+  thesis_b_columns: true
+  # Extra per-paper tensors stored outside the feature matrix (for Stage 2a and the step-5 diff):
+  #   cites_year_T     single-year bucket at T
+  #   core_in_deg_T    in-degree from the snapshot's own cites edges (core-to-core, citer year <= T)
+  #   core_out_refs_T  out-references to core papers with pub year <= T
+  extra_tensors: true
+
+debug:
+  enabled: false
+  n_papers: 5000               # first N papers by file order
+  years: [2023, 2024]
+
+# ---------------------------------------------------------------------------------------------
+# Stage 1 training (scripts/temporal/train.py). Thesis B settings from scripts/05_train_gnn.py:
+# hidden 64, author_dim 32, Adam lr 1e-3, full-batch model(data) every epoch, loss = BCE(pos_weight)
+# + masked MSE on growth>0 train rows, best-val-AUC checkpoint restore, will_gain threshold from the
+# val F1 sweep (0.05..0.95). 80 epochs is what the shipped Thesis B checkpoint used (best epoch 51).
+#
+# Selection protocol (slice 4, step 1):
+#   selection: val   Thesis B: checkpoint = best validation-cohort AUC, threshold = validation F1 sweep.
+#                    Slice 3 results (models/cdchgn_style/stage1_*_valsel) used this.
+#   selection: tune  checkpoint and threshold chosen on a fixed 10% tuning slice carved out of the
+#                    cohort's training papers (cohorts.tune_fraction / tune_seed); the validation
+#                    cohort is scored once, after training. Default from slice 4 on.
+training:
+  hidden: 64
+  author_dim: 32
+  lr: 0.001
+  epochs: 80
+  seeds: [0, 1, 2, 3, 4]
+  device: auto                 # auto | cpu | cuda
+  selection: tune              # tune | val
+  thesis_b_reference_auc: 0.726
+  reproduction_tolerance: 0.005
+  neighbour_sampling: false    # only after a recorded OOM (models/cdchgn_style/<variant>/oom.json)
+  gat_heads: 4                 # PaperGATv2 attention heads (hidden must be divisible by heads)
+
+# Cohorts (scripts/temporal/cohorts.py). Id lists are a deterministic function of these seeds over
+# the sorted eligible paper ids; resolved lists are written to <dir> and hashed into metrics.json.
+cohorts:
+  dir: data/snapshots/cohorts
+  tune_fraction: 0.10
+  tune_seed: 20241
+  track_a: {}                  # snapshot masks: train pub <= T-2, val pub in {T-1, T}
+  track_a_mature:              # step 4: mature-cohort holdout, origin 2024, label 2025
+    holdout_pub_years: [2018, 2019, 2020, 2021]
+    holdout_fraction: 0.15
+    holdout_seed: 18212
+    # train = pub <= 2022 minus holdout (tuning slice carved from it); pub 2023/2024 papers unmasked
+
+# Stage 3 (step 5): cites edges weighted exp(-alpha * (T - citing paper year)) inside a weighted-mean
+# aggregation; alpha chosen on the tuning slice from the grid, parent single_clean.
+stage3:
+  alpha_grid: [0.1, 0.5, 1.0]
+
+variants:
+  single_compat:               # (a) snapshot 2024 + Thesis B's 2025-published shell nodes and their author links
+    snapshots: [2024]
+    shell_nodes: true
+    model: single
+  single_clean:                # (b) snapshot 2024 as built
+    snapshots: [2024]
+    shell_nodes: false
+    model: single
+  pooled:                      # Stage 1: shared encoder, mean-pool over snapshots where the paper exists
+    snapshots: [2020, 2021, 2022, 2023, 2024]
+    shell_nodes: false
+    model: pooled
+    parent: single_clean
+  concat:                      # step 3, variant 1b: [h_T, mean of earlier-snapshot states, missing flag]
+    snapshots: [2020, 2021, 2022, 2023, 2024]
+    shell_nodes: false
+    model: concat
+    parent: single_clean
+  decay:                       # step 5, Stage 3 on snapshot 2024: exp(-alpha*age) weighted-mean cites aggregation
+    snapshots: [2024]
+    shell_nodes: false
+    model: single
+    cites_decay: true          # alpha fixed per run via --alpha (selection script picks it on the tuning slice)
+    parent: single_clean
+  # --- mature cohort (step 4) ------------------------------------------------------------------
+  single_clean_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: single
+    cohort: track_a_mature
+  pooled_mature:
+    snapshots: [2020, 2021, 2022, 2023, 2024]
+    shell_nodes: false
+    model: pooled
+    cohort: track_a_mature
+    parent: single_clean_mature
+  concat_mature:
+    snapshots: [2020, 2021, 2022, 2023, 2024]
+    shell_nodes: false
+    model: concat
+    cohort: track_a_mature
+    parent: single_clean_mature
+  sage_cites:                  # control: 2-layer SAGE on the paper-paper cites graph, no author edges
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    parent: single_clean
+  sage_cites_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    cohort: track_a_mature
+    parent: single_clean_mature
+  gcn:                         # CORE week 2: 2-layer GCN on the snapshot-2024 paper-paper cites graph
+    snapshots: [2024]
+    shell_nodes: false
+    model: gcn
+    parent: single_clean
+  gcn_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: gcn
+    cohort: track_a_mature
+    parent: single_clean_mature
+  decay_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: single
+    cites_decay: true
+    cohort: track_a_mature
+    parent: single_clean_mature
+  # --- Stage 2a inside the GNN (degree + author features on paper.x) ---------------------------
+  stage2a_single:
+    snapshots: [2024]
+    shell_nodes: false
+    model: single
+    stage2a_features: true
+    stage2a_mode: full
+    parent: single_clean
+    comparison_role: primary
+  stage2a_single_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: single
+    stage2a_features: true
+    stage2a_mode: full
+    cohort: track_a_mature
+    parent: single_clean_mature
+    comparison_role: primary
+  stage2a_sage_cites:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    stage2a_features: true
+    stage2a_mode: full
+    parent: sage_cites
+    comparison_role: primary
+  stage2a_sage_cites_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    stage2a_features: true
+    stage2a_mode: full
+    cohort: track_a_mature
+    parent: sage_cites_mature
+    comparison_role: primary
+  # Sanity-ladder controls (Track A, single_clean parent)
+  stage2a_zeros:
+    snapshots: [2024]
+    shell_nodes: false
+    model: single
+    stage2a_features: true
+    stage2a_mode: zeros
+    parent: single_clean
+    comparison_role: exploratory
+  stage2a_noise:
+    snapshots: [2024]
+    shell_nodes: false
+    model: single
+    stage2a_features: true
+    stage2a_mode: noise
+    parent: single_clean
+    comparison_role: exploratory
+  stage2a_log_deg:
+    snapshots: [2024]
+    shell_nodes: false
+    model: single
+    stage2a_features: true
+    stage2a_mode: log_deg
+    parent: single_clean
+    comparison_role: exploratory
+  stage2a_delta:
+    snapshots: [2024]
+    shell_nodes: false
+    model: single
+    stage2a_features: true
+    stage2a_mode: delta
+    parent: single_clean
+    comparison_role: exploratory
+  stage2a_author:
+    snapshots: [2024]
+    shell_nodes: false
+    model: single
+    stage2a_features: true
+    stage2a_mode: author
+    parent: single_clean
+    comparison_role: exploratory
+  # --- GAT baseline (paper-paper cites only) --------------------------------------------------
+  gat:
+    snapshots: [2024]
+    shell_nodes: false
+    model: gat
+    parents:
+      - {name: sage_cites, role: primary}
+      - {name: gcn, role: primary}
+  gat_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: gat
+    cohort: track_a_mature
+    parents:
+      - {name: sage_cites_mature, role: primary}
+      - {name: gcn_mature, role: primary}
+  # --- Embed / cluster blocks on sage_cites only (parent: sage_cites) ------------------------
+  # keyword / trajectory / both / title_abs + matching zero-column controls
+  emb_kw_sage:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: keyword
+    parent: sage_cites
+    comparison_role: primary
+  emb_kw_sage_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: keyword
+    cohort: track_a_mature
+    parent: sage_cites_mature
+    comparison_role: primary
+  emb_kw_zeros_sage:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: zeros_keyword
+    parent: sage_cites
+    comparison_role: exploratory
+  emb_kw_zeros_sage_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: zeros_keyword
+    cohort: track_a_mature
+    parent: sage_cites_mature
+    comparison_role: exploratory
+  emb_traj_sage:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: trajectory
+    parent: sage_cites
+    comparison_role: primary
+  emb_traj_sage_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: trajectory
+    cohort: track_a_mature
+    parent: sage_cites_mature
+    comparison_role: primary
+  emb_traj_zeros_sage:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: zeros_trajectory
+    parent: sage_cites
+    comparison_role: exploratory
+  emb_traj_zeros_sage_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: zeros_trajectory
+    cohort: track_a_mature
+    parent: sage_cites_mature
+    comparison_role: exploratory
+  emb_both_sage:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: both
+    parent: sage_cites
+    comparison_role: primary
+  emb_both_sage_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: both
+    cohort: track_a_mature
+    parent: sage_cites_mature
+    comparison_role: primary
+  emb_both_zeros_sage:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: zeros_both
+    parent: sage_cites
+    comparison_role: exploratory
+  emb_both_zeros_sage_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: zeros_both
+    cohort: track_a_mature
+    parent: sage_cites_mature
+    comparison_role: exploratory
+  emb_title_sage:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: title_abs
+    parent: sage_cites
+    comparison_role: primary
+  emb_title_sage_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: title_abs
+    cohort: track_a_mature
+    parent: sage_cites_mature
+    comparison_role: primary
+  emb_title_zeros_sage:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: zeros_title_abs
+    parent: sage_cites
+    comparison_role: exploratory
+  emb_title_zeros_sage_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: sage_cites
+    embed_block: zeros_title_abs
+    cohort: track_a_mature
+    parent: sage_cites_mature
+    comparison_role: exploratory
+
+  # --- Recency GATv2 (paper–paper cites only; root skip; no author edges) --------------------
+  # Scope: paper–paper only, based on the paper–paper control (sage_cites / gat) result.
+  # Age = T − citing paper publication year. Primary parent = control (0). Exploratory: sage_cites, decay.
+  gat_recency_control:           # (0) same backbone, no time term; primary parent for (i)/(ii)
+    snapshots: [2024]
+    shell_nodes: false
+    model: gat_recency_control
+    time_mode: none
+    parents:
+      - {name: sage_cites, role: exploratory}
+      - {name: decay_alpha0.1, role: exploratory, dir: stage1_decay_alpha0.1}
+  gat_recency_control_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: gat_recency_control
+    time_mode: none
+    cohort: track_a_mature
+    parents:
+      - {name: sage_cites_mature, role: exploratory}
+      - {name: decay_mature_alpha0.1, role: exploratory, dir: stage1_decay_mature_alpha0.1}
+  gat_recency_alpha:             # (i) logit bias −alpha·age; alpha per head, init 0.1
+    snapshots: [2024]
+    shell_nodes: false
+    model: gat_recency_alpha
+    time_mode: alpha_bias
+    alpha_init: 0.1
+    parents:
+      - {name: gat_recency_control, role: primary}
+      - {name: sage_cites, role: exploratory}
+      - {name: decay_alpha0.1, role: exploratory, dir: stage1_decay_alpha0.1}
+  gat_recency_alpha_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: gat_recency_alpha
+    time_mode: alpha_bias
+    alpha_init: 0.1
+    cohort: track_a_mature
+    parents:
+      - {name: gat_recency_control_mature, role: primary}
+      - {name: sage_cites_mature, role: exploratory}
+      - {name: decay_mature_alpha0.1, role: exploratory, dir: stage1_decay_mature_alpha0.1}
+  gat_recency_t2v:               # (ii) Time2Vec(age) edge features, dim 8
+    snapshots: [2024]
+    shell_nodes: false
+    model: gat_recency_t2v
+    time_mode: time2vec
+    t2v_dim: 8
+    parents:
+      - {name: gat_recency_control, role: primary}
+      - {name: sage_cites, role: exploratory}
+      - {name: decay_alpha0.1, role: exploratory, dir: stage1_decay_alpha0.1}
+  gat_recency_t2v_mature:
+    snapshots: [2024]
+    shell_nodes: false
+    model: gat_recency_t2v
+    time_mode: time2vec
+    t2v_dim: 8
+    cohort: track_a_mature
+    parents:
+      - {name: gat_recency_control_mature, role: primary}
+      - {name: sage_cites_mature, role: exploratory}
+      - {name: decay_mature_alpha0.1, role: exploratory, dir: stage1_decay_mature_alpha0.1}
+
+output:
+  dir: models/cdchgn_style     # <dir>/stage1_<variant>/{metrics.json, predictions.csv, seed0.pt, runtime.json}
+  results_md: docs/results/stage1.md

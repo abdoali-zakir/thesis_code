@@ -1,0 +1,194 @@
+{
+  "budget_hours": 1.6,
+  "elapsed_hours": 0.05545361300309499,
+  "sage_grid": [
+    {
+      "tune_auc": 0.8341574062481037,
+      "seconds": 5.294213533401489,
+      "hidden": 32,
+      "lr": 0.001,
+      "dropout": 0.0,
+      "seed": 0
+    },
+    {
+      "tune_auc": 0.8361225967527148,
+      "seconds": 3.0365655422210693,
+      "hidden": 32,
+      "lr": 0.001,
+      "dropout": 0.2,
+      "seed": 0
+    },
+    {
+      "tune_auc": 0.8500285871495833,
+      "seconds": 2.7689437866210938,
+      "hidden": 32,
+      "lr": 0.003,
+      "dropout": 0.0,
+      "seed": 0
+    },
+    {
+      "tune_auc": 0.8507159333480302,
+      "seconds": 2.9851784706115723,
+      "hidden": 32,
+      "lr": 0.003,
+      "dropout": 0.2,
+      "seed": 0
+    },
+    {
+      "tune_auc": 0.8499265541974206,
+      "seconds": 4.236145973205566,
+      "hidden": 64,
+      "lr": 0.001,
+      "dropout": 0.0,
+      "seed": 0
+    },
+    {
+      "tune_auc": 0.846611827475464,
+      "seconds": 5.598111152648926,
+      "hidden": 64,
+      "lr": 0.001,
+      "dropout": 0.2,
+      "seed": 0
+    },
+    {
+      "tune_auc": 0.8543083382045427,
+      "seconds": 4.051000595092773,
+      "hidden": 64,
+      "lr": 0.003,
+      "dropout": 0.0,
+      "seed": 0
+    },
+    {
+      "tune_auc": 0.8499878123750992,
+      "seconds": 4.437166452407837,
+      "hidden": 64,
+      "lr": 0.003,
+      "dropout": 0.2,
+      "seed": 0
+    },
+    {
+      "tune_auc": 0.8553445423636463,
+      "seconds": 7.243980646133423,
+      "hidden": 128,
+      "lr": 0.001,
+      "dropout": 0.0,
+      "seed": 0
+    },
+    {
+      "tune_auc": 0.8546187897842099,
+      "seconds": 7.7792041301727295,
+      "hidden": 128,
+      "lr": 0.001,
+      "dropout": 0.2,
+      "seed": 0
+    },
+    {
+      "tune_auc": 0.8540606170471586,
+      "seconds": 8.650702714920044,
+      "hidden": 128,
+      "lr": 0.003,
+      "dropout": 0.0,
+      "seed": 0
+    },
+    {
+      "tune_auc": 0.8546099563165823,
+      "seconds": 7.539100646972656,
+      "hidden": 128,
+      "lr": 0.003,
+      "dropout": 0.2,
+      "seed": 0
+    }
+  ],
+  "lgb_grid": [
+    {
+      "tune_auc": 0.8652855219977668,
+      "seconds": 1.0355103015899658,
+      "num_leaves": 15,
+      "learning_rate": 0.05,
+      "seed": 0
+    },
+    {
+      "tune_auc": 0.8638422742108065,
+      "seconds": 0.7627582550048828,
+      "num_leaves": 15,
+      "learning_rate": 0.1,
+      "seed": 0
+    },
+    {
+      "tune_auc": 0.8639068609415042,
+      "seconds": 1.1520867347717285,
+      "num_leaves": 31,
+      "learning_rate": 0.05,
+      "seed": 0
+    },
+    {
+      "tune_auc": 0.8616897885882351,
+      "seconds": 2.171748161315918,
+      "num_leaves": 31,
+      "learning_rate": 0.1,
+      "seed": 0
+    },
+    {
+      "tune_auc": 0.8625738394679845,
+      "seconds": 1.3228495121002197,
+      "num_leaves": 63,
+      "learning_rate": 0.05,
+      "seed": 0
+    },
+    {
+      "tune_auc": 0.8565409011314775,
+      "seconds": 1.1409366130828857,
+      "num_leaves": 63,
+      "learning_rate": 0.1,
+      "seed": 0
+    }
+  ],
+  "selected": {
+    "sage": {
+      "tune_auc": 0.8553445423636463,
+      "seconds": 7.243980646133423,
+      "hidden": 128,
+      "lr": 0.001,
+      "dropout": 0.0,
+      "seed": 0
+    },
+    "lgb": {
+      "tune_auc": 0.8652855219977668,
+      "seconds": 1.0355103015899658,
+      "num_leaves": 15,
+      "learning_rate": 0.05,
+      "seed": 0
+    },
+    "default_sage": [
+      64,
+      0.001,
+      0.0
+    ],
+    "default_lgb": [
+      31,
+      0.1
+    ]
+  },
+  "reruns": {
+    "sage": {
+      "sage_sens_h128_lr0p001_d0p0": {
+        "returncode": 0,
+        "metrics": "models/cdchgn_style/stage1_sage_sens_h128_lr0p001_d0p0/metrics.json",
+        "auc": {
+          "mean": 0.7356535024699994,
+          "std": 0.00815351408317781
+        }
+      },
+      "sage_sens_h128_lr0p001_d0p0_mature": {
+        "returncode": 0,
+        "metrics": "models/cdchgn_style/stage1_sage_sens_h128_lr0p001_d0p0_mature/metrics.json",
+        "auc": {
+          "mean": 0.783342528444549,
+          "std": 0.0013052826059857816
+        }
+      }
+    }
+  },
+  "partial": [],
+  "note": "Sensitivity only; headline defaults unchanged. Do not call the baseline tuned."
+}

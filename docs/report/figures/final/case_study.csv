@@ -1,0 +1,7 @@
+paper_id,better_model,title,age,pub_year,citations_by_2024,actual_2025,lightgbm_prob,sage_prob,lightgbm_pct_rank,sage_pct_rank
+6600f96e13fb2c6cf6acd2bc,sage_cites,Deep Learning Model for Human-Intuitive Shoeprint Reco…,1,2024,1,1,0.221,0.827,0.069,0.93
+654de4f2939a5f4082e09ae2,sage_cites,Sustainable Group Tourist Trip Planning: an Adaptive L…,1,2024,3,3,0.167,0.739,0.016,0.811
+65d54d81939a5f4082803d2b,sage_cites,A Reinforcement Learning Approach for Adaptive Trackin…,1,2024,1,1,0.208,0.753,0.043,0.835
+654de4f2939a5f4082e09aed,lag LightGBM,"Deep Learning, Numerical, and Experimental Methods to…",1,2024,1,0,0.204,0.862,0.039,0.96
+657915e2939a5f4082d66ea6,lag LightGBM,A Comparative Optimization Procedure to Evaluate Patte…,1,2024,1,0,0.112,0.795,0.001,0.896
+65a831d7939a5f40820d80af,lag LightGBM,Information Bottleneck Based Knowledge Selection for C…,1,2024,1,0,0.22,0.767,0.063,0.855

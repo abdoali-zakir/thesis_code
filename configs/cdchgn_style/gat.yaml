@@ -1,0 +1,28 @@
+# 2-layer GATv2 baseline on the snapshot-2024 paper-paper cites graph (docs/GROUND_RULES.md).
+# Hidden 64, 4 heads, no edge attributes. Primary metric: AUC.
+# Parents: sage_cites and gcn (both primary).
+#
+#   python scripts/temporal/train.py --config configs/cdchgn_style/stage1.yaml --variant gat
+#   python scripts/temporal/train.py --config configs/cdchgn_style/stage1.yaml --variant gat_mature
+
+name: gat
+extends: configs/cdchgn_style/stage1.yaml
+primary_metric: auc
+gat_heads: 4
+comparisons:
+  - child: gat
+    parent: sage_cites
+    role: primary
+    metric: auc
+  - child: gat
+    parent: gcn
+    role: primary
+    metric: auc
+  - child: gat_mature
+    parent: sage_cites_mature
+    role: primary
+    metric: auc
+  - child: gat_mature
+    parent: gcn_mature
+    role: primary
+    metric: auc

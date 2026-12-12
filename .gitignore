@@ -7,3 +7,8 @@ data/
 models/
 node_modules/
 .cache/
+venv-cuda/
+logs/
+venv*/
+.cursor/
+.claude/

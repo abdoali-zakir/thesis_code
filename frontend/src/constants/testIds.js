@@ -4,6 +4,7 @@ export const LAYOUT = {
     sidebar: "sidebar",
     sidebarNavAuthors: "sidebar-nav-authors",
     sidebarNavPredictions: "sidebar-nav-predictions",
+    sidebarNavAblation: "sidebar-nav-ablation",
     topbar: "topbar",
     topbarStats: "topbar-dataset-stats",
     topbarDemoBadge: "topbar-demo-badge",

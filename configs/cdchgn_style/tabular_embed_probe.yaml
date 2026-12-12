@@ -1,0 +1,33 @@
+# Tabular embedding / cluster blocks on lag LightGBM (docs/GROUND_RULES.md).
+# Parent: lag_lightgbm. Primary metric: AUC. comparison_role: primary for real blocks,
+# exploratory for zero-column controls.
+name: tabular_embed_probe
+parent: lag_lightgbm
+comparison_role_real: primary
+comparison_role_zeros: exploratory
+T: 2024
+seeds: [0, 1, 2, 3, 4]
+blocks:
+  - zeros_keyword
+  - keyword
+  - zeros_trajectory
+  - trajectory
+  - zeros_both
+  - both
+  - zeros_title_abs
+  - title_abs
+keyword:
+  model: all-MiniLM-L6-v2
+  ks: [20, 50]
+  emb_dim: 16
+trajectory:
+  ks: [8, 16]
+  emb_dim: 16
+title_abs:
+  model: all-MiniLM-L6-v2
+  max_tokens: 256
+  pca_dim: 32
+output:
+  dir: models/cdchgn_style
+  results_md: docs/results/tabular_embed_probe.md
+  metrics_json: tabular_embed_probe_metrics.json

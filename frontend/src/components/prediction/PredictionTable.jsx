@@ -84,7 +84,7 @@ export const PredictionTable = ({
             {/* Filter bar */}
             <div className="px-4 py-3.5 border-b border-border flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
                 <div className="flex flex-col">
-                    <span className="overline">Papers</span>
+                    <span className="overline">Seed 0 predictions</span>
                     <span className="font-mono text-lg leading-tight">
                         {rows.length.toLocaleString("en-US")}
                     </span>
@@ -170,20 +170,25 @@ export const PredictionTable = ({
                                 </div>
                             </div>
                             <div className="flex items-center gap-0 mt-2 md:mt-0">
-                                <Cell className="w-16 text-right font-mono">
+                                <Cell className="w-16 shrink-0 text-right font-mono">
                                     {r.year}
                                 </Cell>
-                                <Cell className="w-24 text-left font-mono text-muted-foreground text-xs uppercase tracking-[0.12em]">
-                                    {r.venue}
+                                <Cell className="w-24 shrink-0 overflow-hidden text-left">
+                                    <span
+                                        className="block truncate font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground"
+                                        title={r.venue || ""}
+                                    >
+                                        {r.venue}
+                                    </span>
                                 </Cell>
-                                <Cell className="w-24 text-right font-mono">
+                                <Cell className="w-24 shrink-0 text-right font-mono">
                                     {r.predicted}
                                 </Cell>
-                                <Cell className="w-24 text-right font-mono">
+                                <Cell className="w-24 shrink-0 text-right font-mono">
                                     {r.actual}
                                 </Cell>
                                 <Cell
-                                    className={`w-24 text-right font-mono ${
+                                    className={`w-24 shrink-0 text-right font-mono ${
                                         Math.abs(r.error) >= 12
                                             ? "text-teal"
                                             : "text-foreground"
